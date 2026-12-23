@@ -1,1 +1,1 @@
-Discrete: Add counting scenarios
+Discrete: Add trees notes

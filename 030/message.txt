@@ -1,1 +1,1 @@
-DSA: Add recursive path finding in grid program
+COAL: Add lab 11 notes: strings, arrays, sort and search

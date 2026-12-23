@@ -1,1 +1,1 @@
-DSA: Add hash functions practice program
+DSA: Add heaps lab final guide

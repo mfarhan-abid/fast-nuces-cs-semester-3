@@ -1,1 +1,1 @@
-DSA: Add stacks lab final guide
+Discrete: Add relations notes

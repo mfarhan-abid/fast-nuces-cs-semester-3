@@ -1,1 +1,1 @@
-DSA: Add binary search tree operations practice program
+Discrete: Add practice pack: number theory induction recurrence

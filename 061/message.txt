@@ -1,1 +1,1 @@
-DSA: Add words with merge sort practice program
+DSA: Add graph scenarios and graph practice programs

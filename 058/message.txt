@@ -1,1 +1,1 @@
-Discrete: Add practice pack: logic and proofs
+Discrete: Add practice pack: counting

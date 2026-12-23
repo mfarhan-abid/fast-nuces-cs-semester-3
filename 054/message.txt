@@ -1,1 +1,1 @@
-DSA: Add hashing with chaining practice program
+DSA: Add binary search tree and AVL tree practice programs

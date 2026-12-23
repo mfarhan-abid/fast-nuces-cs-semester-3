@@ -1,1 +1,1 @@
-DSA: Add simple binary tree program
+Discrete: Add recurrence relations notes

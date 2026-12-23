@@ -1,1 +1,1 @@
-DSA: Add bst to heap conversion program
+DSA: Add lab 3 solutions

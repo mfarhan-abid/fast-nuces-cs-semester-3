@@ -1,1 +1,1 @@
-COAL: Add lab 10 notes: advanced procedures
+DSA: Add stacks lab final guide

@@ -1,1 +1,1 @@
-Discrete: Add relations notes
+COAL: Add compiled lab solutions

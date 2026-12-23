@@ -1,1 +1,1 @@
-DSA: Add hashing with open addressing practice program
+Discrete: Add practice pack: graphs and trees

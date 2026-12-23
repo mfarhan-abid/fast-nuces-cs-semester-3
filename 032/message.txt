@@ -1,1 +1,1 @@
-DSA: Add binary search tree program
+DSA: Add bst to heap conversion program

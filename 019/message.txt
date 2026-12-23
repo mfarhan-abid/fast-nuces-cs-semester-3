@@ -1,1 +1,1 @@
-DSA: Add queue using array program
+COAL: Add lab 10 notes: advanced procedures

@@ -1,1 +1,1 @@
-DSA: Add hashing program
+DSA: Add lab 4 solutions

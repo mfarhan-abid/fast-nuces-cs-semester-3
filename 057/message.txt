@@ -1,1 +1,1 @@
-DSA: Add records with quick sort practice program
+DSA: Add Dijkstra and advanced graphs programs

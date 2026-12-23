@@ -1,1 +1,1 @@
-DSA: Add graphs traces program
+DSA: Add heaps guide

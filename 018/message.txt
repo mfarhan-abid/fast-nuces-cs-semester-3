@@ -1,1 +1,1 @@
-DSA: Add circular queues program
+DSA: Add queue programs using array and linked list

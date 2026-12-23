@@ -1,1 +1,1 @@
-Discrete: Add counting and pigeonhole notes
+DSA: Add lab 7 solutions

@@ -1,1 +1,1 @@
-DSA: Add graphs practice program
+DSA: Add practice questions with solutions

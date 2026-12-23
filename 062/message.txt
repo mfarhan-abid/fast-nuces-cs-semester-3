@@ -1,1 +1,1 @@
-Discrete: Add trees notes
+DSA: Add algorithm practice and tracing programs

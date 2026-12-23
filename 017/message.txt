@@ -1,1 +1,1 @@
-DSA: Add linked list program
+DSA: Add circular queues program
