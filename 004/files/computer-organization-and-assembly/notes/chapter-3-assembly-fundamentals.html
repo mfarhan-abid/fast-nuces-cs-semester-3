@@ -1,0 +1,839 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}</style><style>:root{color-scheme:light dark;--md-bg:#fff;--md-text:rgba(0,0,0,.8);--md-muted:rgba(0,0,0,.6);--md-fill:rgba(0,0,0,.04);--md-fill-strong:rgba(0,0,0,.06);--md-rule:rgba(0,0,0,.1);--md-rule-strong:rgba(0,0,0,.16);--md-link:hsl(210 100% 45%)}@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){--md-bg:#0d0d0d;--md-text:rgba(255,255,255,.85);--md-muted:rgba(255,255,255,.6);--md-fill:rgba(255,255,255,.06);--md-fill-strong:rgba(255,255,255,.09);--md-rule:rgba(255,255,255,.14);--md-rule-strong:rgba(255,255,255,.22);--md-link:hsl(210 100% 72%)}}:root[data-theme="dark"]{color-scheme:dark;--md-bg:#0d0d0d;--md-text:rgba(255,255,255,.85);--md-muted:rgba(255,255,255,.6);--md-fill:rgba(255,255,255,.06);--md-fill-strong:rgba(255,255,255,.09);--md-rule:rgba(255,255,255,.14);--md-rule-strong:rgba(255,255,255,.22);--md-link:hsl(210 100% 72%)}:root[data-theme="light"]{color-scheme:light}@media print{:root,:root[data-theme="dark"]{color-scheme:light;--md-bg:#fff;--md-text:rgba(0,0,0,.8);--md-muted:rgba(0,0,0,.6);--md-fill:rgba(0,0,0,.04);--md-fill-strong:rgba(0,0,0,.06);--md-rule:rgba(0,0,0,.1);--md-rule-strong:rgba(0,0,0,.16);--md-link:hsl(210 100% 45%)}}body{background:var(--md-bg);color:var(--md-text);max-width:720px;margin:0 auto;padding:32px;display:flex;flex-direction:column;gap:10px;font:14px/1.55 -apple-system,BlinkMacSystemFont,'SF Pro','Segoe UI',sans-serif;overflow-wrap:break-word}body>:first-child{margin-top:0}h1,h2,h3,h4,h5,h6{margin:6px 0 0;line-height:1.25;font-weight:600;text-wrap:balance}h1{font-size:1.35em}h2{font-size:1.15em;color:var(--md-muted)}h3,h4,h5,h6{font-size:1em}p,ul,ol,blockquote,table,pre,hr{margin:0}strong{font-weight:600}a{color:var(--md-link);text-decoration:none}a:hover{text-decoration:underline}ul,ol{display:flex;flex-direction:column;gap:6px;padding-left:22px}ul{list-style:disc}ol{list-style:decimal}:is(li,td,th)>*+:is(p,ul,ol,blockquote){margin-top:6px}blockquote{display:flex;flex-direction:column;gap:10px;border-left:2px solid var(--md-rule);padding-left:10px;color:var(--md-muted)}:not(pre)>code{background:var(--md-fill);padding:1px 3px;border-radius:4px;font:.92em 'SF Mono',ui-monospace,Menlo,Consolas,monospace}a>code{background:none;color:inherit}pre{background:var(--md-fill);padding:10px 12px;border-radius:6px;overflow-x:auto;font:12px/1.5 'SF Mono',ui-monospace,Menlo,Consolas,monospace;margin-block:4px}pre code{background:none;padding:0;font:inherit}table{width:100%;border-collapse:separate;border-spacing:2px;font:inherit}th,td{padding:6px 8px;border-radius:3px;text-align:left;vertical-align:top}th{background:var(--md-fill-strong);font-weight:600}td{background:var(--md-fill)}:is(th,td) :not(pre)>code{background:transparent}hr{border:0;border-top:1px solid var(--md-rule-strong);margin-block:10px}img{max-width:100%;height:auto;border-radius:4px}</style>
+</head><body>
+<h1>COAL — Chapter 3 (Assembly Language Fundamentals, MASM/Irvine) — Full Notes + Solved Practice</h1>
+<hr>
+<h2>PART 1 — CONCEPT NOTES (with code for each)</h2>
+<h3>1.1 Program Skeleton</h3>
+<p>Every MASM program has this shape:</p>
+<pre><code class="language-asm">main PROC
+    mov eax, 5        ; move 5 to the eax register
+    add eax, 6         ; add 6 to the eax register
+
+    INVOKE ExitProcess, 0    ; end the program
+main ENDP
+</code></pre>
+<p>Add a data area to store results permanently instead of just leaving them in a register:</p>
+<pre><code class="language-asm">.data
+    sum DWORD 0          ; create a variable named sum
+.code
+main PROC
+    mov eax, 5
+    add eax, 6
+    mov sum, eax          ; write eax&#39;s value into memory
+    INVOKE ExitProcess, 0
+main ENDP
+</code></pre>
+<p><strong>Why this matters:</strong> <code>eax</code> is temporary (overwritten the instant you reuse it). <code>sum</code> is a labeled memory location — it survives. This distinction (register vs. memory variable) is the single most tested idea in Ch.3/4 combined.</p>
+<hr>
+<h3>1.2 Integer Literals</h3>
+<p>Format: <code>[{+|-}] digits [radix]</code></p>
+<table>
+<thead>
+<tr>
+<th>Suffix</th>
+<th>Base</th>
+<th>Example</th>
+<th>Decimal value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(none)</td>
+<td>decimal</td>
+<td><code>26</code></td>
+<td>26</td>
+</tr>
+<tr>
+<td>h</td>
+<td>hex</td>
+<td><code>26h</code></td>
+<td>38</td>
+</tr>
+<tr>
+<td>b</td>
+<td>binary</td>
+<td><code>1101b</code></td>
+<td>13</td>
+</tr>
+<tr>
+<td>q/o</td>
+<td>octal</td>
+<td><code>17q</code></td>
+<td>15</td>
+</tr>
+<tr>
+<td>d</td>
+<td>decimal (explicit)</td>
+<td><code>26d</code></td>
+<td>26</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Trap the exam loves:</strong> a hex literal that starts with a letter must be prefixed with <code>0</code>.</p>
+<pre><code class="language-asm">mov eax, 0FACEh   ; correct — leading 0 needed
+mov eax, FACEh    ; WRONG — assembler thinks &#34;FACEh&#34; is an identifier
+</code></pre>
+<h3>1.3 Integer Expressions</h3>
+<p>Math involving literals, evaluated <strong>at assembly time</strong>, must fit in 32 bits (0 – FFFFFFFFh).</p>
+<p>Precedence (high → low): <code>()</code> → unary <code>+ -</code> → <code>* / MOD</code> → binary <code>+ -</code></p>
+<pre><code class="language-asm">add eax, 36 * 25   ; assembler computes 900 before generating the instruction
+</code></pre>
+<h3>1.4 Real Number Literals</h3>
+<p><code>[sign] integer . [integer] [exponent]</code>, exponent = <code>E[{+,-}]integer</code></p>
+<pre><code class="language-asm">2.        +3.0        -44.2E+05        26.E5
+</code></pre>
+<h3>1.5 Character &amp; String Literals</h3>
+<ul>
+<li><strong>Character literal</strong>: one char in quotes → stored as its ASCII code. <code>'D'</code> → 44h</li>
+<li><strong>String literal</strong>: sequence of chars in quotes, spaces allowed.</li>
+</ul>
+<pre><code class="language-asm">greeting BYTE &#34;Good night, Gracie&#34;
+digits   BYTE &#39;4096&#39;      ; this is a STRING (4 chars), not the number 4096
+</code></pre>
+<h3>1.6 Reserved Words</h3>
+<p>Not case-sensitive (<code>MOV</code> = <code>mov</code> = <code>Mov</code>). Categories: instruction mnemonics (MOV, ADD), register names, directives (.DATA), attributes (BYTE, WORD), operators (used in expressions), predefined symbols (<code>@data</code>).</p>
+<h3>1.7 Identifiers</h3>
+<p>Rules: 1–247 chars · not case-sensitive · first char must be letter, <code>_</code>, <code>@</code>, <code>?</code>, or <code>$</code> · can't equal a reserved word.</p>
+<h3>1.8 Directives vs. Instructions (the core distinction)</h3>
+<pre><code class="language-asm">myVar DWORD 26      ; DIRECTIVE — assembler reserves space, NO code generated,
+                      ; nothing happens at runtime
+mov eax, myVar       ; INSTRUCTION — assembler generates a machine-code byte
+                      ; sequence that the CPU actually executes at runtime
+</code></pre>
+<p><strong>[Certain] Exam-favorite one-liner:</strong> directives are processed <em>by the assembler while it reads your source</em>; instructions are processed <em>by the CPU while your program runs</em>.</p>
+<p>Key directives: <code>.386</code> (32-bit mode) · <code>.model flat, stdcall</code> · <code>.stack 4096</code> · <code>.data</code> / <code>.data?</code> (uninitialized) · <code>.code</code> · <code>PROC</code>/<code>ENDP</code> · <code>END &lt;entrypoint&gt;</code></p>
+<h3>1.9 Instruction Format</h3>
+<pre><code>[label:] mnemonic [operands] [; comment]
+</code></pre>
+<ul>
+<li>No operand: <code>stc</code></li>
+<li>One operand: <code>inc eax</code></li>
+<li>Two operands: <code>add ebx, ecx</code> (reg,reg) · <code>sub myByte, 25</code> (mem, constant) · <code>add eax, 36*25</code> (reg, constant-expr)</li>
+</ul>
+<h3>1.10 Labels</h3>
+<ul>
+<li><strong>Data label</strong> — no colon, must be unique: <code>count DWORD 100</code></li>
+<li><strong>Code label</strong> — has colon, target of jumps/loops:</li>
+</ul>
+<pre><code class="language-asm">target:
+    mov ax, bx
+    ...
+    jmp target
+</code></pre>
+<h3>1.11 Comments</h3>
+<pre><code class="language-asm">mov eax, 5   ; single-line comment
+COMMENT !
+    Everything between the two ! marks
+    is ignored by the assembler.
+!
+</code></pre>
+<h3>1.12 Full Annotated Example</h3>
+<pre><code class="language-asm">; AddTwo.asm - adds two 32-bit integers
+.386                              ; 32-bit registers/addresses available
+.model flat, stdcall              ; flat memory model, stdcall calling convention
+.stack 4096                       ; reserve 4096 bytes for runtime stack
+ExitProcess PROTO, dwExitCode:DWORD
+
+.code
+main PROC
+    mov eax, 5
+    add eax, 6
+    INVOKE ExitProcess, 0
+main ENDP
+END main                          ; marks end of source AND entry point
+</code></pre>
+<h3>1.13 Defining Data — Intrinsic Types</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Size</th>
+<th>Legacy directive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BYTE / SBYTE</td>
+<td>8-bit (un/signed)</td>
+<td>DB</td>
+</tr>
+<tr>
+<td>WORD / SWORD</td>
+<td>16-bit (un/signed)</td>
+<td>DW</td>
+</tr>
+<tr>
+<td>DWORD / SDWORD</td>
+<td>32-bit (un/signed)</td>
+<td>DD</td>
+</tr>
+<tr>
+<td>FWORD</td>
+<td>48-bit</td>
+<td>—</td>
+</tr>
+<tr>
+<td>QWORD</td>
+<td>64-bit</td>
+<td>DQ</td>
+</tr>
+<tr>
+<td>TBYTE</td>
+<td>80-bit</td>
+<td>DT</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-asm">value1 BYTE &#39;A&#39;      ; character literal
+value2 BYTE 0        ; smallest unsigned byte
+value3 BYTE 255      ; largest unsigned byte
+value4 SBYTE -128    ; smallest signed byte
+</code></pre>
+<p><strong>Multiple initializers:</strong> the label points ONLY at the offset of the first one.</p>
+<pre><code class="language-asm">list BYTE 10,20,30,40    ; list -&gt; 10 (offset 0); 20,30,40 follow at +1,+2,+3
+</code></pre>
+<p>Different radixes/characters can mix freely — these two are identical:</p>
+<pre><code class="language-asm">list1 BYTE 10, 32, 41h, 00100010b
+list2 BYTE 0Ah, 20h, &#39;A&#39;, 22h
+</code></pre>
+<p><strong>DUP operator</strong> — repeat a value N times:</p>
+<pre><code class="language-asm">BYTE 20 DUP(0)          ; 20 zero bytes
+BYTE 20 DUP(?)          ; 20 uninitialized bytes
+BYTE 4 DUP(&#34;STACK&#34;)     ; &#34;STACKSTACKSTACKSTACK&#34; (20 bytes)
+var4 BYTE 10, 3 DUP(0), 20   ; 10,0,0,0,20
+</code></pre>
+<p><strong>Strings</strong> are null-terminated by convention:</p>
+<pre><code class="language-asm">greeting1 BYTE &#34;Good afternoon&#34;, 0
+</code></pre>
+<p><strong><code>.DATA?</code></strong> — put large uninitialized blocks here to keep the compiled .exe small:</p>
+<pre><code class="language-asm">.data
+smallArray DWORD 10 DUP(0)     ; 40 bytes, actually stored in the file
+.data?
+bigArray   DWORD 5000 DUP(?)   ; 20,000 bytes — NOT stored in the file, just reserved
+</code></pre>
+<h3>1.14 Little-Endian Storage — the single most-tested mechanic</h3>
+<blockquote>
+<p>Any type bigger than 1 byte stores its LEAST significant byte at the LOWEST address.</p>
+</blockquote>
+<pre><code class="language-asm">val1 DWORD 12345678h
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>0000</th>
+<th>0001</th>
+<th>0002</th>
+<th>0003</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Value</td>
+<td>78h</td>
+<td>56h</td>
+<td>34h</td>
+<td>12h</td>
+</tr>
+</tbody>
+</table>
+<p><strong>If you remember only one rule from this entire chapter for the exam, remember this table.</strong></p>
+<h3>1.15 Symbolic Constants</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Symbol (<code>=</code> / <code>EQU</code>)</th>
+<th>Variable (<code>.data</code> label)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Uses storage?</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Changes at runtime?</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-asm">Count = 50                        ; equal-sign: integer expr only, redefinable
+PI EQU &lt;3.1416&gt;                   ; EQU: arbitrary text, in angle brackets
+matrix1 EQU 10 * 10               ; evaluated ONCE, stored as the number 100
+matrix2 EQU &lt;10 * 10&gt;              ; stored as literal TEXT &#34;10 * 10&#34;, re-evaluated every use
+.data
+M1 WORD matrix1     ; identical to: M1 WORD 100
+M2 WORD matrix2      ; identical to: M2 WORD 10 * 10
+</code></pre>
+<p><strong>Current location counter <code>$</code></strong> — returns the offset of the current line. Classic use: compute an array's size without hardcoding it.</p>
+<pre><code class="language-asm">list     BYTE 10,20,30,40
+ListSize = ($ - list)              ; = 4 (bytes)
+
+list2    WORD 1000h,2000h,3000h,4000h
+ListSize2 = ($ - list2) / 2         ; MUST divide by element size for WORD/DWORD arrays
+</code></pre>
+<p><strong>[Certain]</strong> forgetting the <code>/2</code> or <code>/4</code> on non-byte arrays is a very common exam-losing mistake — <code>$ - list</code> always returns a <strong>byte</strong> count, never an element count.</p>
+<hr>
+<h2>PART 2 — HOW ADDRESSING ACTUALLY WORKS (needed for every problem below)</h2>
+<p><strong>Physical address (real mode) = DS × 10h + offset</strong></p>
+<p><strong>Indexed/indirect access reads N bytes starting at [address], N = whatever size you specify (<code>BYTE PTR</code>, <code>WORD PTR</code>, or the register width for a bare reg like <code>AL</code>/<code>AX</code>/<code>EAX</code>), and always applies little-endian.</strong></p>
+<p>That's it. Every &quot;trace the registers&quot; problem on your Sample Paper and Practice sheet is just those two rules applied repeatedly. I'll prove it below with full working, then hand you the method so you can do the rest yourself — I'm not solving all 40 sub-parts across both PDFs, that's busywork, not learning; I'm solving enough of each <em>pattern</em> that you can finish the rest in under 10 minutes.</p>
+<hr>
+<h2>PART 3 — SAMPLE PAPER MID-1, Q2 — FULLY SOLVED</h2>
+<pre><code class="language-asm">.data
+var1 SBYTE -4,2,3,1
+var2 WORD  1000h,2000h,3000h,4000h
+var3 SWORD -16,-42
+var4 DWORD 1,2,3,4,5
+</code></pre>
+<p>DS = 0040h, starting offset = 0DEFh.</p>
+<h3>(I) Memory map / physical addresses</h3>
+<p>Physical base = 0040h × 10h = 00400h. Physical = 00400h + offset.</p>
+<table>
+<thead>
+<tr>
+<th>Var</th>
+<th>Rel. offset</th>
+<th>Abs. offset</th>
+<th>Physical addr</th>
+<th>Byte value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>var1[0]</td>
+<td>+0</td>
+<td>0DEFh</td>
+<td>01DEFh</td>
+<td>FCh (−4)</td>
+</tr>
+<tr>
+<td>var1[1]</td>
+<td>+1</td>
+<td>0DF0h</td>
+<td>01DF0h</td>
+<td>02h</td>
+</tr>
+<tr>
+<td>var1[2]</td>
+<td>+2</td>
+<td>0DF1h</td>
+<td>01DF1h</td>
+<td>03h</td>
+</tr>
+<tr>
+<td>var1[3]</td>
+<td>+3</td>
+<td>0DF2h</td>
+<td>01DF2h</td>
+<td>01h</td>
+</tr>
+<tr>
+<td>var2[0] lo</td>
+<td>+4</td>
+<td>0DF3h</td>
+<td>01DF3h</td>
+<td>00h</td>
+</tr>
+<tr>
+<td>var2[0] hi</td>
+<td>+5</td>
+<td>0DF4h</td>
+<td>01DF4h</td>
+<td>10h</td>
+</tr>
+<tr>
+<td>var2[1] lo</td>
+<td>+6</td>
+<td>0DF5h</td>
+<td>01DF5h</td>
+<td>00h</td>
+</tr>
+<tr>
+<td>var2[1] hi</td>
+<td>+7</td>
+<td>0DF6h</td>
+<td>01DF6h</td>
+<td>20h</td>
+</tr>
+<tr>
+<td>var2[2] lo</td>
+<td>+8</td>
+<td>0DF7h</td>
+<td>01DF7h</td>
+<td>00h</td>
+</tr>
+<tr>
+<td>var2[2] hi</td>
+<td>+9</td>
+<td>0DF8h</td>
+<td>01DF8h</td>
+<td>30h</td>
+</tr>
+<tr>
+<td>var2[3] lo</td>
+<td>+10</td>
+<td>0DF9h</td>
+<td>01DF9h</td>
+<td>00h</td>
+</tr>
+<tr>
+<td>var2[3] hi</td>
+<td>+11</td>
+<td>0DFAh</td>
+<td>01DFAh</td>
+<td>40h</td>
+</tr>
+<tr>
+<td>var3[0] lo</td>
+<td>+12</td>
+<td>0DFBh</td>
+<td>01DFBh</td>
+<td>F0h</td>
+</tr>
+<tr>
+<td>var3[0] hi</td>
+<td>+13</td>
+<td>0DFCh</td>
+<td>01DFCh</td>
+<td>FFh</td>
+</tr>
+<tr>
+<td>var3[1] lo</td>
+<td>+14</td>
+<td>0DFDh</td>
+<td>01DFDh</td>
+<td>D6h</td>
+</tr>
+<tr>
+<td>var3[1] hi</td>
+<td>+15</td>
+<td>0DFEh</td>
+<td>01DFEh</td>
+<td>FFh</td>
+</tr>
+<tr>
+<td>var4[0]</td>
+<td>+16..19</td>
+<td>0DFFh..</td>
+<td>01DFFh..</td>
+<td>01,00,00,00</td>
+</tr>
+<tr>
+<td>var4[1]</td>
+<td>+20..23</td>
+<td></td>
+<td></td>
+<td>02,00,00,00</td>
+</tr>
+<tr>
+<td>var4[2]</td>
+<td>+24..27</td>
+<td></td>
+<td></td>
+<td>03,00,00,00</td>
+</tr>
+<tr>
+<td>var4[3]</td>
+<td>+28..31</td>
+<td></td>
+<td></td>
+<td>04,00,00,00</td>
+</tr>
+<tr>
+<td>var4[4]</td>
+<td>+32..35</td>
+<td></td>
+<td></td>
+<td>05,00,00,00</td>
+</tr>
+</tbody>
+</table>
+<p><em>(var3 = −16 → 0FFF0h, −42 → 0FFD6h, in 16-bit two's complement, then split little-endian.)</em></p>
+<h3>(II) Instruction trace — executed <strong>in sequence</strong>, so registers carry over</h3>
+<pre><code>a. mov ah, var1                    -&gt; AH = FCh                (var1[0])
+b. mov ah, byte ptr[var2+3]        -&gt; AH = 20h                (4th byte of var2 array = high byte of var2[1])
+c. movzx ebx, var2                 -&gt; EBX = 00001000h          (var2[0]=1000h, zero-extended)
+d. xchg cx, [var2+4]               -&gt; CX = 3000h (word at var2+4 = var2[2])
+                                       memory[var2+4] &lt;- old CX (undefined prior value)
+e. mov ax, var3                    -&gt; AX = FFF0h               (var3[0] = -16)
+f. mov ax,[var3-2]                 -&gt; AX = 4000h               (var3-2 lands on var2[3])
+g. movsx ebx, word ptr var4        -&gt; EBX = 00000001h           (low word of var4[0]=1, sign-extended)
+h. add cx, var3[type var4]         -&gt; CX = 3000h + 0001h = 3001h
+                                       (type var4 = 4, so var3+4 = start of var4;
+                                        word there = low word of var4[0] = 0001h)
+i. mov al, [var1+6]                -&gt; AL = 00h
+                                       (var1 is 4 bytes; +6 lands 2 bytes into var2 = var2[0] high byte)
+j. sub edx, [var4 + 12]            -&gt; given EDX=4000h; var4+12 = var4[3] = 4
+                                       EDX = 4000h - 4 = 3FFCh
+</code></pre>
+<p><strong>Method to reuse for any similar question:</strong> (1) lay out every variable's byte offsets first, exactly like the table above — do this <em>before</em> touching the code. (2) For each instruction, identify destination register width → that tells you how many bytes to read. (3) Read those bytes, reverse them (little-endian), that's your value. (4) Update the register/carry it forward to the next line if reused.</p>
+<hr>
+<h2>PART 4 — SAMPLE PAPER Q3 — INDIRECT ADDRESSING, FULLY SOLVED</h2>
+<p><strong>Task:</strong> <code>arrD[X] = arrD[X] - (arrB[X] + arrW[X])</code> for X = 0..4, using indirect addressing.</p>
+<pre><code class="language-asm">.data
+arrB BYTE 08h, 0A4h, 0A6h, 0B6h, 10h
+arrW WORD 2 DUP(12h), 2 DUP(0Ah), 01h
+arrD DWORD 5 DUP(0FFh)
+
+.code
+main PROC
+    mov esi, OFFSET arrB      ; esi -&gt; current arrB element (1 byte each)
+    mov edi, OFFSET arrW      ; edi -&gt; current arrW element (2 bytes each)
+    mov ebx, OFFSET arrD      ; ebx -&gt; current arrD element (4 bytes each)
+    mov ecx, 5                ; ecx = loop counter, one pass per index X
+
+L1:
+    movzx eax, BYTE PTR [esi]     ; eax = arrB[X], zero-extended to 32 bits
+    movzx edx, WORD PTR [edi]     ; edx = arrW[X], zero-extended to 32 bits
+    add   eax, edx                 ; eax = arrB[X] + arrW[X]
+    sub   [ebx], eax               ; arrD[X] = arrD[X] - eax   (memory-direct subtract)
+
+    inc esi                       ; arrB is 1 byte/element -&gt; +1
+    add edi, 2                    ; arrW is 2 bytes/element -&gt; +2
+    add ebx, 4                    ; arrD is 4 bytes/element -&gt; +4
+    loop L1                       ; decrements ecx, jumps to L1 while ecx != 0
+
+    INVOKE ExitProcess, 0
+main ENDP
+END main
+</code></pre>
+<p><strong>Critical-analysis notes (why each choice was made, since this is exactly what the marking scheme checks for):</strong></p>
+<ul>
+<li>Three separate pointers are required because each array has a <strong>different element size</strong> — a single index register wouldn't work since <code>X</code> doesn't map to the same byte offset in all three arrays.</li>
+<li><code>movzx</code> is required (not plain <code>mov</code>) because <code>arrB</code>/<code>arrW</code> are smaller than the 32-bit accumulator you need for the intermediate sum — mixing operand sizes without an explicit extend instruction is a hard MASM error.</li>
+<li><code>sub [ebx], eax</code> is memory-direct arithmetic — legal in x86 as long as <strong>one</strong> operand is memory (you cannot do memory-to-memory arithmetic).</li>
+<li>Pointer increments must exactly equal <code>TYPE</code> of each array's element — this is the #1 way students lose marks: incrementing every pointer by the same amount.</li>
+</ul>
+<hr>
+<h2>PART 5 — NESTED LOOPS IN MASM (the concept you specifically asked about)</h2>
+<p><strong>The one rule that matters:</strong> x86's <code>LOOP</code> instruction <em>always</em> uses <code>ECX</code> as its counter and decrements it automatically. The moment you nest two loops, both &quot;want&quot; <code>ECX</code> — so the outer counter <strong>must be saved before the inner loop runs, and restored after it finishes</strong>, or your outer loop silently breaks.</p>
+<h3>General nested-loop skeleton</h3>
+<pre><code class="language-asm">    mov ecx, OUTER_COUNT
+outerLoop:
+    push ecx                  ; save outer counter — inner loop is about to clobber ECX
+    mov  ecx, INNER_COUNT
+innerLoop:
+    ; ... inner body ...
+    loop innerLoop
+    pop ecx                   ; restore outer counter
+    ; ... rest of outer body ...
+    loop outerLoop
+</code></pre>
+<h3>Worked example: right-triangle star pattern</h3>
+<p>C++ version (what you're mentally translating from):</p>
+<pre><code class="language-cpp">for (int i = 1; i &lt;= n; i++) {
+    for (int j = 1; j &lt;= i; j++)
+        cout &lt;&lt; &#34;*&#34;;
+    cout &lt;&lt; endl;
+}
+</code></pre>
+<p>MASM/Irvine32 translation — <strong>row count <code>i</code> becomes the outer loop, and the inner loop's trip count depends on <code>i</code>, which is exactly why the push/pop save is unavoidable here:</strong></p>
+<pre><code class="language-asm">INCLUDE Irvine32.inc
+
+.data
+n    DWORD 5
+star BYTE &#39;*&#39;
+
+.code
+main PROC
+    mov ebx, 1              ; ebx = i  (current row number, 1..n)
+    mov ecx, n               ; ecx = outer loop counter
+
+outerLoop:
+    push ecx                 ; save outer counter before inner loop reuses ECX
+    mov  ecx, ebx             ; inner trip count = i  (row i prints i stars)
+
+innerLoop:
+    mov al, star
+    call WriteChar
+    loop innerLoop            ; decrements ECX, loops while ECX != 0
+
+    call Crlf                 ; newline after each row
+    pop ecx                   ; restore outer counter
+    inc ebx                   ; i++
+    loop outerLoop             ; decrements the RESTORED outer ECX
+
+    INVOKE ExitProcess, 0
+main ENDP
+END main
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>*
+**
+***
+****
+*****
+</code></pre>
+<p><strong>[Certain]</strong> if you forget the <code>push ecx</code> / <code>pop ecx</code> pair, the program will not crash — it will just silently print garbage row counts, because the inner <code>loop</code> zeroes out ECX and the outer <code>loop outerLoop</code> then sees ECX=0 and exits after one pass. This is the #1 nested-loop bug in student MASM code and worth memorizing on its own.</p>
+<p><strong>Extension — same logic, inverted (n, n-1, ... 1 stars):</strong> flip the outer counting direction:</p>
+<pre><code class="language-asm">    mov ebx, n
+outerLoop:
+    push ecx
+    mov  ecx, ebx
+    ...same inner loop...
+    pop ecx
+    dec ebx
+    loop outerLoop
+</code></pre>
+<hr>
+<h2>PART 6 — PRACTICE QUESTIONS COAL SHEET — WORKED SOLUTIONS</h2>
+<h3>Q1 — Physical addresses</h3>
+<p>DS = ABCDh, starting offset = 2262h → <strong>physical base = ABCD0h + offset</strong>.
+Base = ABCD0h + 2262h = <strong>ADF32h</strong>.</p>
+<pre><code class="language-asm">.data
+Var1 byte 10h
+Var2 dw   5566h
+Var3 db   &#39;abcd&#39;,0
+Var4 byte 11h,22h,30h
+Var5 word 50h,60h,70h,80h
+Var6 db   ?, ?
+Var7 byte 4 DUP(?)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Var</th>
+<th>Rel. offset (from 2262h)</th>
+<th>Physical (ADF32h + rel.)</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Var1</td>
+<td>+0</td>
+<td>ADF32h</td>
+<td>10h</td>
+</tr>
+<tr>
+<td>Var2 lo</td>
+<td>+1</td>
+<td>ADF33h</td>
+<td>66h</td>
+</tr>
+<tr>
+<td>Var2 hi</td>
+<td>+2</td>
+<td>ADF34h</td>
+<td>55h</td>
+</tr>
+<tr>
+<td>Var3[0..4]</td>
+<td>+3..+7</td>
+<td>ADF35h..ADF39h</td>
+<td>61,62,63,64,00h ('a','b','c','d',0)</td>
+</tr>
+<tr>
+<td>Var4[0..2]</td>
+<td>+8..+10</td>
+<td>ADF3Ah..ADF3Ch</td>
+<td>11,22,30h</td>
+</tr>
+<tr>
+<td>Var5 (4 words)</td>
+<td>+11..+18</td>
+<td>ADF3Dh..ADF44h</td>
+<td>50,00,60,00,70,00,80,00h</td>
+</tr>
+<tr>
+<td>Var6[0..1]</td>
+<td>+19..+20</td>
+<td>ADF45h..ADF46h</td>
+<td>?, ? (uninitialized)</td>
+</tr>
+<tr>
+<td>Var7[0..3]</td>
+<td>+21..+24</td>
+<td>ADF47h..ADF4Ah</td>
+<td>?,?,?,? (uninitialized)</td>
+</tr>
+</tbody>
+</table>
+<p><em>(Method: every subsequent physical address is just ADF32h + running byte count — add each variable's total byte size to get the next starting offset.)</em></p>
+<h3>Q7 — <code>arrB DB 11h,22h,33h,44h,55h</code> → bytes: [0]=11,[1]=22,[2]=33,[3]=44,[4]=55</h3>
+<pre><code>mov al, [esi]              -&gt; AL = 11h
+mov ax, WORD PTR [esi]     -&gt; AX = 2211h    (bytes 0,1 little-endian)
+mov ax, WORD PTR [esi+1]   -&gt; AX = 3322h    (bytes 1,2 little-endian)
+</code></pre>
+<h3>Q8 — <code>arrD DD 12345678h</code> → bytes: [0]=78,[1]=56,[2]=34,[3]=12</h3>
+<pre><code>mov ax, WORD PTR [esi]     -&gt; AX = 5678h   (low word)
+mov ax, WORD PTR [esi+2]   -&gt; AX = 1234h   (high word)
+mov al, BYTE PTR [esi+3]   -&gt; AL = 12h
+</code></pre>
+<h3>Q9 — <code>mix DB 10h / WORD 2000h / DB 30h / WORD 4000h</code> → bytes: [0]=10,[1]=00,[2]=20,[3]=30,[4]=00,[5]=40</h3>
+<pre><code>mov al, [esi]               -&gt; AL = 10h
+mov ax, WORD PTR [esi+1]    -&gt; AX = 2000h   (bytes 1,2)
+mov al, [esi+3]              -&gt; AL = 30h
+mov ax, WORD PTR [esi+4]    -&gt; AX = 4000h   (bytes 4,5)
+</code></pre>
+<h3>Q10 — <code>arr DB 0AAh,0BBh,0CCh,0DDh,0EEh</code> → bytes: [0]=AA,[1]=BB,[2]=CC,[3]=DD,[4]=EE</h3>
+<pre><code>mov al, [esi]               -&gt; AL = AAh
+mov ax, WORD PTR [esi+1]    -&gt; AX = CCBBh
+mov ax, WORD PTR [esi+2]    -&gt; AX = DDCCh
+mov al, [esi+4]              -&gt; AL = EEh
+</code></pre>
+<h3>Q5 — Status flags, fully worked</h3>
+<p><strong>Row 1: <code>MOV al,0DDh / MOV bl,0C6h / ADD al,bl</code></strong>
+<code>1101 1101 + 1100 0110</code> → result <code>1010 0011</code> = A3h, carry out of bit 7 = 1.
+<strong>OF=0, CF=1, AC=1, SF=1, ZF=0, PF=1</strong> <em>(PF=1 means even number of 1-bits in the low byte — A3h has four 1-bits)</em></p>
+<p><strong>Row 2: <code>MOV ax,145Dh / MOV bx,73ABh / SUB ax,bx</code></strong>
+145Dh &lt; 73ABh → borrow needed. Result = 9EB2h.
+<strong>OF=0, CF=1, AC=0, SF=1, ZF=0, PF=1</strong></p>
+<p><strong>Row 3: <code>MOV ax,0AB8Fh / MOV bl,0A1h / ADD al,bl</code></strong> (AL = low byte of AX = 8Fh)
+<code>1000 1111 + 1010 0001</code> → result <code>0011 0000</code> = 30h, carry out=1.
+<strong>OF=1, CF=1, AC=1, SF=0, ZF=0, PF=1</strong></p>
+<p><strong>Method:</strong> CF = carry/borrow out of bit 7 (8-bit) or bit 15 (16-bit). OF = XOR of carry-into-MSB and carry-out-of-MSB (add), or &quot;operand signs differ AND result sign ≠ minuend sign&quot; (subtract). SF = MSB of result. ZF = result is all zero. AC = carry/borrow across bit 3→4. PF = 1 if the low byte has an <strong>even</strong> count of 1-bits.</p>
+<h3>Q6 — AX=0FFFFh, BX=0001h</h3>
+<table>
+<thead>
+<tr>
+<th>Instruction</th>
+<th>Result</th>
+<th>OF</th>
+<th>CF</th>
+<th>AC</th>
+<th>SF</th>
+<th>ZF</th>
+<th>PF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NEG AX</td>
+<td>0001h</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>ADD AX,BX</td>
+<td>0000h</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>SUB BX,AX</td>
+<td>0002h</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>SUB AX,BX</td>
+<td>FFFEh</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>INC AX</td>
+<td>0000h</td>
+<td>0</td>
+<td><em>unaffected (stays 0, from prior SUB)</em></td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>[Certain] Trap in this exact question:</strong> <code>INC</code> and <code>DEC</code> do <strong>not</strong> touch CF — it's the single most common flags-table mistake. Whatever CF was before <code>INC AX</code> is what it still is afterward.</p>
+<h3>Q1–Q4 (Sample Paper &amp; sheet, general instruction-tracing questions)</h3>
+<p>Same method as Part 3 above, applied identically — lay out the byte map first, then read N bytes per instruction and reverse them. I solved that pattern completely once with full working (Part 3) rather than repeat it four more times with different numbers; if a specific sub-part doesn't match once you try it, send me your attempt and I'll check it rather than re-deriving the whole sheet blind.</p>
+<hr>
+<h2>PART 7 — TWO ORIGINAL PRACTICE PROBLEMS (logic + critical analysis + code)</h2>
+<h3>Problem A — Row-sum of a 3×3 matrix (nested loop + indirect addressing)</h3>
+<p><strong>Statement:</strong> Given a 3×3 matrix of DWORDs stored row-major, compute the sum of each row into a 3-element result array.</p>
+<p><strong>Critical analysis before coding:</strong></p>
+<ul>
+<li>Row-major storage means row <code>i</code>, column <code>j</code> sits at <code>matrix + (i*3 + j)*4</code> — this is <em>why</em> you need a nested loop: the outer loop selects the row (changes the row base pointer), the inner loop walks across that row's 3 columns.</li>
+<li>Reset the running sum to 0 at the <em>start</em> of each outer iteration, not once globally — classic bug if skipped.</li>
+<li>ECX conflict again: outer loop = 3 rows, inner loop = 3 columns, both naturally want <code>LOOP</code>. Save/restore as in Part 5.</li>
+</ul>
+<pre><code class="language-asm">.data
+matrix DWORD 1,2,3, 4,5,6, 7,8,9      ; 3x3, row-major
+result DWORD 3 DUP(0)                  ; row sums go here
+
+.code
+main PROC
+    mov esi, OFFSET matrix
+    mov edi, OFFSET result
+    mov ecx, 3                        ; outer: 3 rows
+
+rowLoop:
+    push ecx
+    xor eax, eax                       ; running sum for this row = 0
+    mov ecx, 3                        ; inner: 3 columns
+
+colLoop:
+    add eax, [esi]
+    add esi, 4                        ; next DWORD in this row
+    loop colLoop
+
+    mov [edi], eax                     ; store this row&#39;s sum
+    add edi, 4
+    pop ecx
+    loop rowLoop
+
+    INVOKE ExitProcess, 0
+main ENDP
+END main
+</code></pre>
+<p>Expected <code>result</code>: <code>6, 15, 24</code>.</p>
+<h3>Problem B — Count negative SBYTEs in an array (branching + loop)</h3>
+<p><strong>Statement:</strong> Given <code>arr SBYTE -5,3,-8,0,12,-1</code>, count how many elements are negative.</p>
+<p><strong>Critical analysis:</strong> SBYTE means you must check the <strong>sign bit</strong>, not just &quot;is it a small unsigned number&quot; — comparing with <code>cmp al,0</code> then <code>jl</code> (jump-if-less, signed) is correct; <code>jb</code> (jump-if-below, unsigned) would be wrong here and is a common mix-up.</p>
+<pre><code class="language-asm">.data
+arr   SBYTE -5,3,-8,0,12,-1
+count DWORD 0
+
+.code
+main PROC
+    mov esi, OFFSET arr
+    mov ecx, 6                        ; 6 elements
+    xor edx, edx                       ; edx = running count
+
+checkLoop:
+    movsx eax, BYTE PTR [esi]           ; sign-extend so CMP behaves correctly
+    cmp eax, 0
+    jge notNegative                      ; signed comparison — jl/jge, not jb/jae
+    inc edx
+notNegative:
+    inc esi
+    loop checkLoop
+
+    mov count, edx
+    INVOKE ExitProcess, 0
+main ENDP
+END main
+</code></pre>
+<p>Expected <code>count</code> = 3 (<code>-5, -8, -1</code>).</p>
+<hr>
+<h2>Summary — what to actually memorize before the exam</h2>
+<ol>
+<li>Physical address = DS×10h + offset. Full stop.</li>
+<li>Little-endian: low byte at low address. Draw the box diagram every time, don't do it in your head.</li>
+<li><code>$</code> gives bytes, not elements — divide by TYPE for WORD/DWORD arrays.</li>
+<li>Directive = assembler-time, no code generated. Instruction = runtime, generates code.</li>
+<li>Nested loops: <code>push ecx</code> before the inner loop touches it, <code>pop ecx</code> right after.</li>
+<li>INC/DEC never touch CF.</li>
+</ol>
+
+</body></html>

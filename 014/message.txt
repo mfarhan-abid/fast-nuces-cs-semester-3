@@ -1,0 +1,1 @@
+COAL: Add chapter 4 notes: data transfer and addressing

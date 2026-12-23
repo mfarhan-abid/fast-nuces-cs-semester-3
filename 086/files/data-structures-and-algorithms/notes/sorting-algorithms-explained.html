@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorting Algorithms — A Working Reference</title>
+<style>
+  :root{
+    --bg:#0f1115;
+    --panel:#161922;
+    --panel-2:#1b1f2b;
+    --line:#2a2f3d;
+    --ink:#e7e9ee;
+    --ink-dim:#9aa2b1;
+    --accent:#5ee6c8;
+    --accent-2:#f2b84b;
+    --danger:#ef6f6f;
+    --mono: "JetBrains Mono","Fira Code",ui-monospace,SFMono-Regular,Consolas,monospace;
+    --serif: "Source Serif 4","Georgia",serif;
+    --sans: "Inter","Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);}
+  body{line-height:1.6;padding-bottom:80px;}
+
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px;}
+
+  header.hero{
+    padding:80px 24px 56px;
+    border-bottom:1px solid var(--line);
+    background:
+      radial-gradient(600px 240px at 15% -10%, rgba(94,230,200,0.10), transparent 60%),
+      radial-gradient(500px 220px at 90% 0%, rgba(242,184,75,0.08), transparent 60%);
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    color:var(--accent);
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    font-size:12px;
+    margin-bottom:18px;
+  }
+  h1.title{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(32px,5vw,52px);
+    margin:0 0 16px;
+    max-width:16ch;
+  }
+  .sub{color:var(--ink-dim);max-width:62ch;font-size:17px;}
+
+  nav.toc{
+    display:flex;flex-wrap:wrap;gap:8px;
+    margin-top:32px;
+  }
+  nav.toc a{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--ink-dim);
+    text-decoration:none;
+    border:1px solid var(--line);
+    padding:6px 12px;
+    border-radius:20px;
+    transition:.15s;
+  }
+  nav.toc a:hover{border-color:var(--accent);color:var(--accent);}
+
+  section{padding:56px 0;border-bottom:1px solid var(--line);}
+  section.algo{padding:64px 0;}
+
+  .algo-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px;flex-wrap:wrap;}
+  .algo-num{font-family:var(--mono);color:var(--accent-2);font-size:14px;}
+  h2{font-family:var(--serif);font-size:30px;margin:0;}
+  .tagline{color:var(--ink-dim);font-size:15px;margin:6px 0 28px;font-style:italic;}
+
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;}
+  .badge{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.03em;
+    padding:5px 10px;border-radius:5px;border:1px solid var(--line);
+    color:var(--ink-dim);background:var(--panel);
+  }
+  .badge.good{color:var(--accent);border-color:rgba(94,230,200,.35);}
+  .badge.bad{color:var(--danger);border-color:rgba(239,111,111,.35);}
+  .badge.warn{color:var(--accent-2);border-color:rgba(242,184,75,.35);}
+
+  .grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;}
+  @media (max-width:820px){.grid2{grid-template-columns:1fr;}}
+
+  h3{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-dim);
+     font-family:var(--mono);margin:28px 0 10px;font-weight:600;}
+  h3:first-child{margin-top:0;}
+
+  p{margin:0 0 14px;color:#cdd2dc;}
+  ul{margin:0 0 14px;padding-left:20px;color:#cdd2dc;}
+  li{margin-bottom:6px;}
+
+  pre{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-left:3px solid var(--accent);
+    border-radius:6px;
+    padding:16px 18px;
+    overflow-x:auto;
+    font-family:var(--mono);
+    font-size:13px;
+    line-height:1.55;
+    color:#d8ecff;
+  }
+  code{font-family:var(--mono);}
+  p code, li code{
+    background:var(--panel-2);
+    padding:1px 6px;border-radius:4px;font-size:13px;color:var(--accent);
+  }
+
+  table{
+    width:100%;border-collapse:collapse;
+    font-family:var(--mono);font-size:13px;
+    margin:14px 0 4px;
+  }
+  th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;}
+  th{background:var(--panel-2);color:var(--ink-dim);font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.05em;}
+  td{color:#d3d8e2;}
+  tr:hover td{background:rgba(94,230,200,0.04);}
+  td.hi{color:var(--accent);}
+  td.mid{color:var(--accent-2);}
+  td.lo{color:var(--danger);}
+
+  .callout{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:18px 20px;
+    margin:20px 0;
+  }
+  .callout .k{font-family:var(--mono);color:var(--accent);font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:8px;}
+
+  .compare-hero{
+    font-family:var(--serif);font-size:26px;margin:0 0 10px;
+  }
+
+  footer{padding:60px 24px 0;text-align:center;color:var(--ink-dim);font-size:13px;font-family:var(--mono);}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Data Structures &amp; Algorithms — Sorting</div>
+    <h1 class="title">Six ways to put a list in order, and why you'd pick one</h1>
+    <p class="sub">Bubble, insertion, selection, shell, radix, and the "advanced bubble" you wrote (which is really bubble sort plus one optimization flag) — how each one thinks, what it costs, and where it actually gets used in real systems.</p>
+    <nav class="toc">
+      <a href="#bubble">Bubble Sort</a>
+      <a href="#insertion">Insertion Sort</a>
+      <a href="#selection">Selection Sort</a>
+      <a href="#shell">Shell Sort</a>
+      <a href="#radix">Radix Sort</a>
+      <a href="#compare">Comparison Table</a>
+      <a href="#better">Making Sorts Better</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- BUBBLE SORT -->
+<section class="algo" id="bubble">
+  <div class="algo-head"><span class="algo-num">01</span><h2>Bubble Sort</h2></div>
+  <p class="tagline">Repeatedly swap neighbors that are out of order — the biggest value "bubbles" to the end each pass.</p>
+  <div class="badges">
+    <span class="badge lo">O(n²) average/worst</span>
+    <span class="badge good">O(n) best (with flag)</span>
+    <span class="badge good">In-place</span>
+    <span class="badge good">Stable</span>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <h3>How it actually works</h3>
+      <p>You walk the array left to right, comparing each pair of adjacent elements. If the left one is bigger than the right one, you swap them. One full walk (one "pass") guarantees the largest remaining element lands in its correct final position at the end of the array — hence "bubbling up." You repeat the pass, but each time you can stop one element earlier, because the tail is already sorted.</p>
+      <h3>The optimization you called "advanced"</h3>
+      <p>The <code>swapped</code> boolean is the entire difference between your two snippets. If a full pass makes zero swaps, the array is already sorted and you <code>break</code> immediately instead of grinding through the remaining passes. This turns the <strong>best case</strong> from O(n²) into O(n) — a single pass over an already-sorted array. It does nothing for average or worst case, which stay O(n²). So: same algorithm, one early-exit guard.</p>
+      <h3>Why it's mostly a teaching tool</h3>
+      <p>Bubble sort does far more swaps than insertion sort for the same comparisons, and swaps are usually more expensive than comparisons (three memory writes vs. one read). In production code you will essentially never see it — it's kept alive because it's the easiest algorithm to trace by hand on a whiteboard.</p>
+    </div>
+    <div>
+      <h3>Complexity</h3>
+      <table>
+        <tr><th>Case</th><th>Time</th></tr>
+        <tr><td>Best (sorted, with flag)</td><td class="hi">O(n)</td></tr>
+        <tr><td>Average</td><td class="lo">O(n²)</td></tr>
+        <tr><td>Worst (reverse sorted)</td><td class="lo">O(n²)</td></tr>
+        <tr><td>Space</td><td class="hi">O(1)</td></tr>
+      </table>
+      <h3>Trace on your array</h3>
+      <pre>{5, 2, 9, 1, 7}
+pass1: 2 5 1 7 9   (9 bubbles to end)
+pass2: 2 1 5 7 9   (7 settles)
+pass3: 1 2 5 7 9   (swapped=false next pass → exit early)</pre>
+    </div>
+  </div>
+</section>
+
+<!-- INSERTION SORT -->
+<section class="algo" id="insertion">
+  <div class="algo-head"><span class="algo-num">02</span><h2>Insertion Sort</h2></div>
+  <p class="tagline">Build a sorted region one element at a time, inserting each new value where it belongs — like sorting playing cards in your hand.</p>
+  <div class="badges">
+    <span class="badge good">O(n) best</span>
+    <span class="badge lo">O(n²) worst</span>
+    <span class="badge good">In-place</span>
+    <span class="badge good">Stable</span>
+    <span class="badge good">Adaptive</span>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <h3>How it actually works</h3>
+      <p>The left portion of the array is treated as already sorted (trivially true for a single element). You take the next element, hold it in a temp variable, and shift every larger element in the sorted region one slot to the right until you find the gap where the held value belongs, then drop it in.</p>
+      <p>Your code's inner <code>while (j > 0 && arr[j] < arr[j-1])</code> is doing exactly this shift-and-place — no separate swap needed, it's a single assignment inside the loop.</p>
+      <h3>Why it beats bubble sort in practice</h3>
+      <p>For nearly-sorted data, insertion sort is genuinely fast — O(n) when the array is already sorted, because the inner while loop never fires. This is why real-world hybrid sorts (Timsort, Introsort — see the last section) fall back to insertion sort for small sub-arrays: below roughly 16–32 elements, its low constant-factor overhead beats the setup cost of quicksort or mergesort recursion.</p>
+      <h3>Where it's used for real</h3>
+      <p>Timsort (Python's and Java's default sort) and many C++ standard library implementations of <code>introsort</code> switch to insertion sort once a partition shrinks below a threshold. It's also the natural choice for online sorting — inserting new items into an already-sorted live list.</p>
+    </div>
+    <div>
+      <h3>Complexity</h3>
+      <table>
+        <tr><th>Case</th><th>Time</th></tr>
+        <tr><td>Best (sorted)</td><td class="hi">O(n)</td></tr>
+        <tr><td>Average</td><td class="lo">O(n²)</td></tr>
+        <tr><td>Worst (reverse sorted)</td><td class="lo">O(n²)</td></tr>
+        <tr><td>Space</td><td class="hi">O(1)</td></tr>
+      </table>
+      <h3>Trace on your array</h3>
+      <pre>{5, 2, 9, 1, 7}
+i=1: insert 2 → 2 5 9 1 7
+i=2: insert 9 → 2 5 9 1 7  (already in place)
+i=3: insert 1 → 1 2 5 9 7
+i=4: insert 7 → 1 2 5 7 9</pre>
+    </div>
+  </div>
+</section>
+
+<!-- SELECTION SORT -->
+<section class="algo" id="selection">
+  <div class="algo-head"><span class="algo-num">03</span><h2>Selection Sort</h2></div>
+  <p class="tagline">Find the minimum of the unsorted region, swap it to the front. Repeat.</p>
+  <div class="badges">
+    <span class="badge lo">O(n²) always</span>
+    <span class="badge good">In-place</span>
+    <span class="badge bad">Not stable</span>
+    <span class="badge warn">Minimal swaps</span>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <h3>How it actually works</h3>
+      <p>Split the array into a sorted prefix and an unsorted suffix. On each iteration, scan the entire unsorted suffix to find its minimum, then swap that minimum into the front of the suffix. This is the opposite emphasis of bubble sort: bubble sort does many cheap comparisons <em>and</em> many swaps; selection sort does the same number of comparisons but only <strong>one swap per pass</strong>.</p>
+      <h3>Why "always O(n²)" matters</h3>
+      <p>Unlike bubble and insertion sort, selection sort has no adaptive behavior — it does the exact same number of comparisons whether the input is sorted, reversed, or random, because it always has to scan the whole remaining suffix to find the minimum. There's no early-exit flag that helps here.</p>
+      <h3>Why it still gets picked sometimes</h3>
+      <p>When write operations are unusually expensive relative to reads — e.g. writing to flash memory, or sorting objects with a costly copy — selection sort's guarantee of at most n-1 swaps total (versus O(n²) swaps for bubble sort) can actually make it the pragmatic choice, despite the identical Big-O comparison count.</p>
+    </div>
+    <div>
+      <h3>Complexity</h3>
+      <table>
+        <tr><th>Case</th><th>Time</th></tr>
+        <tr><td>Best</td><td class="lo">O(n²)</td></tr>
+        <tr><td>Average</td><td class="lo">O(n²)</td></tr>
+        <tr><td>Worst</td><td class="lo">O(n²)</td></tr>
+        <tr><td>Space</td><td class="hi">O(1)</td></tr>
+      </table>
+      <h3>Trace on your array</h3>
+      <pre>{5, 2, 9, 1, 7}
+i=0: min=1 → 1 2 9 5 7
+i=1: min=2 → 1 2 9 5 7 (no-op swap)
+i=2: min=5 → 1 2 5 9 7
+i=3: min=7 → 1 2 5 7 9</pre>
+    </div>
+  </div>
+</section>
+
+<!-- SHELL SORT -->
+<section class="algo" id="shell">
+  <div class="algo-head"><span class="algo-num">04</span><h2>Shell Sort</h2></div>
+  <p class="tagline">Insertion sort's smarter cousin — compare elements far apart first, then shrink the gap toward 1.</p>
+  <div class="badges">
+    <span class="badge warn">~O(n log n) to O(n^1.5), gap-dependent</span>
+    <span class="badge good">In-place</span>
+    <span class="badge bad">Not stable</span>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <h3>How it actually works</h3>
+      <p>Plain insertion sort is slow on random data because an element that belongs near the front but starts near the back has to shift one position at a time — a long crawl. Shell sort fixes this by first comparing and sorting elements that are <code>gap</code> positions apart (so far-apart elements can jump straight to roughly the right place), then shrinking the gap each round: <code>size/2, size/4, ... 1</code>. The final pass with <code>gap = 1</code> is literally a normal insertion sort, but by then the array is "mostly sorted" so that last pass is cheap.</p>
+      <h3>Why the gap sequence matters so much</h3>
+      <p>Your code uses the classic Shell (1959) sequence, dividing by 2 each round. This is easy to write but not the best choice — it's known to degrade toward O(n²) on certain adversarial inputs. Better-studied sequences like <strong>Knuth's</strong> (3k+1) or <strong>Ciura's</strong> (empirically tuned: 1, 4, 10, 23, 57, 132, 301, 701...) give meaningfully better real-world performance for the same algorithm skeleton. This is a good example of "same algorithm, different constant/config, very different speed" — worth remembering for the last section.</p>
+      <h3>Where it's used for real</h3>
+      <p>The Linux kernel's <code>lib/list_sort.c</code> history and uClibc have used shell sort variants where code size and simplicity matter more than asymptotically optimal performance, and no extra memory can be spared (unlike mergesort).</p>
+    </div>
+    <div>
+      <h3>Complexity (gap-dependent)</h3>
+      <table>
+        <tr><th>Gap sequence</th><th>Worst case</th></tr>
+        <tr><td>size/2 (yours)</td><td class="lo">O(n²)</td></tr>
+        <tr><td>Knuth's (3k+1)</td><td class="mid">O(n^1.5)</td></tr>
+        <tr><td>Ciura's (empirical)</td><td class="hi">~O(n log n) practical</td></tr>
+        <tr><td>Space</td><td class="hi">O(1)</td></tr>
+      </table>
+      <h3>Trace on your array (gap 5→2→1)</h3>
+      <pre>{12,34,54,2,3,25,18,7,45,10}
+gap=5: 12 25 18 2 3 34 54 7 45 10
+gap=2: 12 3 18 2 3→ ... → sorted-ish
+gap=1: final insertion pass → fully sorted</pre>
+    </div>
+  </div>
+</section>
+
+<!-- RADIX SORT -->
+<section class="algo" id="radix">
+  <div class="algo-head"><span class="algo-num">05</span><h2>Radix Sort</h2></div>
+  <p class="tagline">Doesn't compare elements at all — sorts by digit, least significant first, using counting sort as a subroutine.</p>
+  <div class="badges">
+    <span class="badge hi">O(d·n) — often beats O(n log n)</span>
+    <span class="badge warn">O(n + k) extra space</span>
+    <span class="badge good">Stable</span>
+    <span class="badge bad">Only works on fixed-width keys (ints, fixed strings)</span>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <h3>How it actually works</h3>
+      <p>This is the odd one out on your list — it's not a comparison sort at all, which is why it can beat the O(n log n) comparison-sort lower bound. Radix sort processes numbers one digit position at a time, starting from the ones place (least significant digit, LSD). For each digit position, it runs a <strong>counting sort</strong> — a stable bucket-and-count pass over digits 0–9 — and reorders the whole array by that digit. It then moves to the tens place, then hundreds, and so on, up to the digit count of the largest number (<code>getMax</code> in your code is what determines how many passes you need).</p>
+      <h3>Why it has to be LSD-first, and why counting sort must be stable</h3>
+      <p>Each pass only knows about one digit, so it relies entirely on the <em>previous</em> pass's ordering to break ties on the digits it can't see. If counting sort weren't stable, elements that share a digit at this position would lose the ordering established by earlier passes, and the whole thing falls apart. This is the one place in your five algorithms where stability isn't a nice-to-have — it's structurally required for correctness.</p>
+      <h3>Why it isn't the default despite being asymptotically great</h3>
+      <p>Its cost is O(d·(n+k)) where d is the number of digits and k is the digit base (10 here). For 32-bit integers that's at most ~10 passes, genuinely fast. But it needs O(n) extra memory for the output array every pass, only sorts integers (or fixed-format strings) rather than arbitrary comparable objects, and its performance advantage shrinks once numbers get large relative to n. It's a workhorse in specific niches — sorting suffix arrays, GPU sorting, large integer keys — rather than a general-purpose default.</p>
+    </div>
+    <div>
+      <h3>Complexity</h3>
+      <table>
+        <tr><th>Case</th><th>Time</th></tr>
+        <tr><td>All cases</td><td class="hi">O(d · (n+k))</td></tr>
+        <tr><td>Space</td><td class="lo">O(n + k)</td></tr>
+      </table>
+      <h3>Trace concept (3-digit pass example)</h3>
+      <pre>170,45,75,90,802,24,2,66,345,12
+pass exp=1 (ones):   sort by last digit
+pass exp=10 (tens):  sort by middle digit
+pass exp=100 (100s): sort by leading digit
+→ fully sorted after 3 passes (max has 3 digits)</pre>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section id="compare">
+  <h2 class="compare-hero">Side by side</h2>
+  <p>The honest answer to "which is better" is: it depends what you're optimizing for — comparisons, swaps, memory, stability, or whether the data has structure (nearly sorted, small range of values, fixed-width keys) you can exploit.</p>
+  <table>
+    <tr>
+      <th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Space</th><th>Stable</th><th>Comparison-based</th>
+    </tr>
+    <tr><td>Bubble Sort</td><td class="hi">O(n)</td><td class="lo">O(n²)</td><td class="lo">O(n²)</td><td class="hi">O(1)</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>Insertion Sort</td><td class="hi">O(n)</td><td class="lo">O(n²)</td><td class="lo">O(n²)</td><td class="hi">O(1)</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>Selection Sort</td><td class="lo">O(n²)</td><td class="lo">O(n²)</td><td class="lo">O(n²)</td><td class="hi">O(1)</td><td>No</td><td>Yes</td></tr>
+    <tr><td>Shell Sort</td><td class="mid">O(n log n)†</td><td class="mid">O(n^1.3)†</td><td class="lo">O(n²)–O(n^1.5)†</td><td class="hi">O(1)</td><td>No</td><td>Yes</td></tr>
+    <tr><td>Radix Sort</td><td class="hi">O(d·n)</td><td class="hi">O(d·n)</td><td class="hi">O(d·n)</td><td class="lo">O(n+k)</td><td>Yes</td><td>No</td></tr>
+  </table>
+  <p style="margin-top:10px;color:var(--ink-dim);font-size:13px;">† depends entirely on the gap sequence chosen — see the Shell Sort section.</p>
+
+  <div class="callout">
+    <span class="k">The one-line verdict</span>
+    <p style="margin:0;">For n below ~20: insertion sort. For general-purpose n up to a few thousand with no special structure: shell sort or, honestly, just call your language's built-in sort. For integer or fixed-width keys where the range isn't huge: radix sort wins outright. Bubble and selection sort exist almost entirely for teaching the mechanics of comparison and swap — avoid them in anything you actually ship.</p>
+  </div>
+</section>
+
+<!-- MAKING IT BETTER -->
+<section id="better">
+  <h2 class="compare-hero">How to actually make a sort faster</h2>
+
+  <h3>1. Optimizations within the same algorithm</h3>
+  <ul>
+    <li><strong>Early-exit flags</strong> (what you did to bubble sort) — detect "already sorted" and stop. Free best-case improvement, doesn't touch worst case.</li>
+    <li><strong>Bidirectional passes (cocktail shaker sort)</strong> — bubble sort alternates direction each pass instead of always left-to-right, so both the largest and smallest remaining elements move into place per round. Helps with "turtles" — small values stuck near the end.</li>
+    <li><strong>Binary insertion sort</strong> — use binary search to find the insertion point instead of a linear scan. Cuts comparisons to O(n log n), but shifting elements is still O(n) per insert, so total time stays O(n²) — it only helps when comparisons are expensive relative to moves (e.g. comparing long strings).</li>
+    <li><strong>Better gap sequences</strong> (what improves shell sort) — same algorithm, smarter constants, meaningfully different real-world speed.</li>
+  </ul>
+
+  <h3>2. Switching to O(n log n) comparison sorts</h3>
+  <p>If you need a general-purpose sort with no assumptions about the data, the real jump in asymptotic performance comes from divide-and-conquer:</p>
+  <ul>
+    <li><strong>Merge sort</strong> — split, sort halves recursively, merge. Guaranteed O(n log n) in all cases, stable, but needs O(n) auxiliary space.</li>
+    <li><strong>Quicksort</strong> — pick a pivot, partition, recurse. O(n log n) average, O(n²) worst case on adversarial or already-sorted input unless you randomize the pivot or use median-of-three. In-place (O(log n) stack space), usually fastest in practice due to cache locality.</li>
+    <li><strong>Heapsort</strong> — build a max-heap, repeatedly extract the max. Guaranteed O(n log n), O(1) space, but not stable and has worse cache behavior than quicksort, so it's usually slower in practice despite the same Big-O.</li>
+  </ul>
+
+  <h3>3. Breaking the comparison-sort barrier entirely</h3>
+  <p>Comparison sorts are proven to need at least O(n log n) time — that's an information-theoretic lower bound, not an implementation limitation. Radix sort (and counting sort, bucket sort) sidestep this by never comparing two elements directly; they exploit structure in the keys instead. This is why radix sort can be faster than quicksort for the right kind of data — it isn't "better," it's solving a different, more constrained problem.</p>
+
+  <h3>4. What production sorting functions actually do (hybrids)</h3>
+  <div class="callout">
+    <span class="k">This is the real answer to "how do you make sorting better"</span>
+    <p style="margin-bottom:10px;">No serious standard library ships a single pure algorithm. They combine several based on input size and shape:</p>
+    <ul style="margin-bottom:0;">
+      <li><strong>Timsort</strong> (Python's <code>sorted()</code>, Java's <code>Arrays.sort()</code> for objects) — finds naturally-occurring sorted "runs" in real-world data, merges them with mergesort, and falls back to insertion sort for runs under ~32 elements.</li>
+      <li><strong>Introsort</strong> (C++ <code>std::sort</code>) — starts with quicksort for speed, switches to heapsort if the recursion depth gets suspiciously large (a sign of worst-case input, protecting against O(n²)), and drops to insertion sort for small partitions.</li>
+      <li><strong>Pattern-defeating quicksort (pdqsort)</strong> — a newer refinement used in Rust's <code>slice::sort_unstable</code>, which detects already-sorted or repeated-value patterns and handles them without full recursion.</li>
+    </ul>
+  </div>
+  <p>The pattern across all of them: <strong>use the asymptotically best general algorithm for large inputs, but recognize when a "worse" algorithm (insertion sort) is actually faster for small or structured inputs, and switch.</strong> That's the actual lesson underneath your six code snippets — none of these algorithms is "the best" in isolation; the best real sort is the one that knows which of these to use and when.</p>
+</section>
+
+</div>
+
+<footer>
+  <div class="wrap">sorting reference · six algorithms, one underlying idea: know your data before you pick your tool</div>
+</footer>
+
+</body>
+</html>

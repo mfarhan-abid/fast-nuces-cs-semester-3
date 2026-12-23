@@ -1,0 +1,617 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}</style><style>:root{color-scheme:light dark;--md-bg:#fff;--md-text:rgba(0,0,0,.8);--md-muted:rgba(0,0,0,.6);--md-fill:rgba(0,0,0,.04);--md-fill-strong:rgba(0,0,0,.06);--md-rule:rgba(0,0,0,.1);--md-rule-strong:rgba(0,0,0,.16);--md-link:hsl(210 100% 45%)}@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){--md-bg:#0d0d0d;--md-text:rgba(255,255,255,.85);--md-muted:rgba(255,255,255,.6);--md-fill:rgba(255,255,255,.06);--md-fill-strong:rgba(255,255,255,.09);--md-rule:rgba(255,255,255,.14);--md-rule-strong:rgba(255,255,255,.22);--md-link:hsl(210 100% 72%)}}:root[data-theme="dark"]{color-scheme:dark;--md-bg:#0d0d0d;--md-text:rgba(255,255,255,.85);--md-muted:rgba(255,255,255,.6);--md-fill:rgba(255,255,255,.06);--md-fill-strong:rgba(255,255,255,.09);--md-rule:rgba(255,255,255,.14);--md-rule-strong:rgba(255,255,255,.22);--md-link:hsl(210 100% 72%)}:root[data-theme="light"]{color-scheme:light}@media print{:root,:root[data-theme="dark"]{color-scheme:light;--md-bg:#fff;--md-text:rgba(0,0,0,.8);--md-muted:rgba(0,0,0,.6);--md-fill:rgba(0,0,0,.04);--md-fill-strong:rgba(0,0,0,.06);--md-rule:rgba(0,0,0,.1);--md-rule-strong:rgba(0,0,0,.16);--md-link:hsl(210 100% 45%)}}body{background:var(--md-bg);color:var(--md-text);max-width:720px;margin:0 auto;padding:32px;display:flex;flex-direction:column;gap:10px;font:14px/1.55 -apple-system,BlinkMacSystemFont,'SF Pro','Segoe UI',sans-serif;overflow-wrap:break-word}body>:first-child{margin-top:0}h1,h2,h3,h4,h5,h6{margin:6px 0 0;line-height:1.25;font-weight:600;text-wrap:balance}h1{font-size:1.35em}h2{font-size:1.15em;color:var(--md-muted)}h3,h4,h5,h6{font-size:1em}p,ul,ol,blockquote,table,pre,hr{margin:0}strong{font-weight:600}a{color:var(--md-link);text-decoration:none}a:hover{text-decoration:underline}ul,ol{display:flex;flex-direction:column;gap:6px;padding-left:22px}ul{list-style:disc}ol{list-style:decimal}:is(li,td,th)>*+:is(p,ul,ol,blockquote){margin-top:6px}blockquote{display:flex;flex-direction:column;gap:10px;border-left:2px solid var(--md-rule);padding-left:10px;color:var(--md-muted)}:not(pre)>code{background:var(--md-fill);padding:1px 3px;border-radius:4px;font:.92em 'SF Mono',ui-monospace,Menlo,Consolas,monospace}a>code{background:none;color:inherit}pre{background:var(--md-fill);padding:10px 12px;border-radius:6px;overflow-x:auto;font:12px/1.5 'SF Mono',ui-monospace,Menlo,Consolas,monospace;margin-block:4px}pre code{background:none;padding:0;font:inherit}table{width:100%;border-collapse:separate;border-spacing:2px;font:inherit}th,td{padding:6px 8px;border-radius:3px;text-align:left;vertical-align:top}th{background:var(--md-fill-strong);font-weight:600}td{background:var(--md-fill)}:is(th,td) :not(pre)>code{background:transparent}hr{border:0;border-top:1px solid var(--md-rule-strong);margin-block:10px}img{max-width:100%;height:auto;border-radius:4px}</style>
+</head><body>
+<h1>COAL — Chapter 4: Data Transfer, Addressing &amp; Arithmetic</h1>
+<h3>Teaching notes + worked past-paper solutions (Sample Mid + Practice COAL)</h3>
+<hr>
+<h2>1. Operand Types — the foundation everything else builds on</h2>
+<p>Every x86 instruction operand is one of three kinds:</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>What it is</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Immediate</td>
+<td>a literal constant baked into the instruction</td>
+<td><code>mov al, 5</code></td>
+</tr>
+<tr>
+<td>Register</td>
+<td>a named CPU register</td>
+<td><code>mov al, bl</code></td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>a location referenced by a label/address</td>
+<td><code>mov al, var1</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why this matters for the whole chapter:</strong> almost every rule you'll be tested on (&quot;both operands can't be memory,&quot; &quot;operand sizes must match,&quot; &quot;XCHG doesn't take immediates&quot;) is really just a restriction on <em>which pairs of these three types</em> an instruction accepts. Learn operand-type legality once, and MOV/ADD/SUB/XCHG all fall out of it for free.</p>
+<pre><code class="language-asm">.data
+var1 BYTE 10h
+.code
+mov al, var1        ; register &lt;- memory (direct operand)
+mov al, [var1]       ; identical — alternate/explicit notation
+</code></pre>
+<p><strong>Direct memory operand</strong> = a <em>named</em> reference. The assembler resolves the label to an offset in the data segment automatically. <code>var1</code> and <code>[var1]</code> mean exactly the same thing.</p>
+<hr>
+<h2>2. MOV Instruction</h2>
+<pre><code>MOV destination, source
+</code></pre>
+<p>Copies source → destination. Source is unchanged.</p>
+<p><strong>Hard rules (these are the actual exam bait):</strong></p>
+<ol>
+<li>Both operands must be the <strong>same size</strong>.</li>
+<li>Both operands <strong>cannot both be memory</strong> (no mem→mem).</li>
+<li>IP/EIP/RIP can never be a destination.</li>
+</ol>
+<pre><code class="language-asm">.data
+var1 WORD ?
+var2 WORD ?
+.code
+mov ax, var1     ; memory -&gt; register (legal)
+mov var2, ax     ; register -&gt; memory (legal)
+; mov var2, var1  ; ILLEGAL — two memory operands
+</code></pre>
+<p><strong>[Certain]</strong> Memory-to-memory transfers always require a register as a relay — this single fact explains half the &quot;spot the error&quot; questions on your papers.</p>
+<hr>
+<h2>3. Zero/Sign Extension — MOVZX and MOVSX</h2>
+<p>MOV cannot widen a small operand into a big one directly:</p>
+<pre><code class="language-asm">mov bl, 10001111b
+mov ax, bl        ; ERROR — size mismatch
+</code></pre>
+<p>Two dedicated instructions solve this, and they solve it <em>differently</em> — this difference is the actual concept being tested, not the syntax.</p>
+<h3>MOVZX — zero-extend (unsigned only)</h3>
+<p>Fills the extra high-order bits with <strong>0</strong>, regardless of the value's top bit.</p>
+<pre><code class="language-asm">.data
+byte1 BYTE 9Bh
+word1 WORD 0A69Bh
+.code
+movzx eax, word1   ; EAX = 0000A69Bh
+movzx edx, byte1   ; EDX = 0000009Bh
+movzx cx,  byte1   ; CX  = 009Bh
+</code></pre>
+<h3>MOVSX — sign-extend (signed only)</h3>
+<p>Copies the source's <strong>sign bit (bit 7 or 15)</strong> into every new high-order bit.</p>
+<pre><code class="language-asm">.data
+byteVal BYTE 10001111b   ; -113 as a signed byte
+.code
+movsx ax, byteVal          ; AX = 1111111110001111b
+</code></pre>
+<p><strong>[Certain]</strong> The whole point of the two instructions: if the top bit of the source is 1, MOVZX and MOVSX give <em>different</em> results (MOVZX pads with 0s, MOVSX pads with 1s to preserve the negative value). If the top bit is 0, they agree. This is a favorite trick question — always check the sign bit of the source before answering.</p>
+<hr>
+<h2>4. XCHG Instruction</h2>
+<pre><code>XCHG operand1, operand2
+</code></pre>
+<p>Swaps two operands' contents. Same size/memory rules as MOV, <strong>except XCHG never accepts an immediate operand</strong> (you can't &quot;exchange&quot; with a constant — nothing to write back to).</p>
+<pre><code class="language-asm">.data
+var1 WORD 1000h
+var2 WORD 2000h
+.code
+xchg ax, bx        ; swap two 16-bit regs
+xchg ah, al        ; swap two 8-bit regs
+xchg var1, bx       ; swap mem, reg — legal
+; xchg var1, var2  ; ILLEGAL — two memory operands
+</code></pre>
+<hr>
+<h2>5. Direct-Offset Operands (array indexing with constants)</h2>
+<p>Add a constant to a label to compute an <strong>effective address (EA)</strong>, then dereference it.</p>
+<pre><code class="language-asm">.data
+arrayB BYTE 10h, 20h, 30h, 40h
+.code
+mov al, arrayB+1        ; AL = 20h  (2nd element)
+mov al, [arrayB+1]       ; identical, alternate notation
+mov al, [arrayB+2]       ; AL = 30h  (3rd element)
+</code></pre>
+<p><strong>[Certain] Critical rule for word/dword arrays:</strong> the offset added must be in <strong>bytes</strong>, not &quot;elements.&quot; For a WORD array, element <em>i</em> lives at <code>label + 2*i</code>; for a DWORD array, at <code>label + 4*i</code>.</p>
+<pre><code class="language-asm">.data
+arrayW WORD 100h, 200h, 300h
+.code
+mov ax, arrayW          ; AX = 100h
+mov ax, [arrayW+2]       ; AX = 200h  (NOT arrayW+1)
+
+.data
+arrayD DWORD 10000h, 20000h
+.code
+mov eax, arrayD          ; EAX = 10000h
+mov eax, [arrayD+4]       ; EAX = 20000h (NOT arrayD+1)
+</code></pre>
+<hr>
+<h2>6. Addition &amp; Subtraction — INC, DEC, ADD, SUB, NEG</h2>
+<pre><code class="language-asm">INC reg/mem      ; +1
+DEC reg/mem      ; -1
+ADD dest, source  ; dest = dest + source
+SUB dest, source  ; dest = dest - source
+NEG reg/mem       ; two&#39;s complement negation
+</code></pre>
+<p>Operand legality is identical to MOV (no mem,mem; sizes must match).</p>
+<pre><code class="language-asm">.data
+var1 DWORD 10000h
+var2 DWORD 20000h
+.code
+mov eax, var1    ; 00010000h
+add eax, var2     ; 00030000h
+add ax, 0FFFFh     ; 0003FFFFh   &lt;- only AX (low 16 bits) affected
+add eax, 1          ; 00040000h
+sub ax, 1            ; 0004FFFFh
+</code></pre>
+<p><strong>[Certain]</strong> Watch operand size in mixed EAX/AX sequences — <code>add ax,0FFFFh</code> only touches the low 16 bits of EAX; the upper 16 bits of EAX are untouched by that instruction.</p>
+<p><strong>NEG overflow trap:</strong></p>
+<pre><code class="language-asm">mov al, -128       ; AL = 10000000b
+neg al             ; AL = 10000000b (unchanged!), OF = 1
+</code></pre>
+<p><code>+128</code> doesn't fit in a signed byte (range is −128..+127), so NEG can't represent the negation and instead sets OF to flag the invalid result.</p>
+<hr>
+<h2>7. Status Flags — the single most-tested topic in your papers</h2>
+<p>The ALU sets these based on the <strong>destination operand's result</strong> after arithmetic/bitwise ops.</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Set when…</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ZF</strong> (Zero)</td>
+<td>result = 0</td>
+<td>equality checks</td>
+</tr>
+<tr>
+<td><strong>CF</strong> (Carry)</td>
+<td>unsigned result overflows the destination's size (add), or a larger unsigned value is subtracted from a smaller one (sub)</td>
+<td>unsigned arithmetic</td>
+</tr>
+<tr>
+<td><strong>AC</strong> (Auxiliary carry)</td>
+<td>carry/borrow out of bit 3</td>
+<td>BCD arithmetic</td>
+</tr>
+<tr>
+<td><strong>SF</strong> (Sign)</td>
+<td>result's MSB = 1 (i.e., result is negative as signed)</td>
+<td>signed arithmetic</td>
+</tr>
+<tr>
+<td><strong>OF</strong> (Overflow)</td>
+<td>signed result exceeds destination's signed range</td>
+<td>signed arithmetic</td>
+</tr>
+<tr>
+<td><strong>PF</strong> (Parity)</td>
+<td>least-significant <strong>byte</strong> of result has an even number of 1-bits</td>
+<td>rarely tested directly, but memorize it — LSB only</td>
+</tr>
+</tbody>
+</table>
+<h3>Worked examples straight from the slide logic</h3>
+<pre><code class="language-asm">mov al, 0FFh
+add al, 1        ; AL = 00h, CF = 1  (unsigned: 255+1 overflows a byte)
+
+mov al, 1
+sub al, 2        ; AL = FFh, CF = 1  (unsigned: 1-2 borrows)
+
+mov al, 0Fh
+add al, 1        ; AC = 1  (carry out of bit 3: 0000 1111 + 1 -&gt; 0001 0000)
+
+mov eax, 4
+sub eax, 5       ; EAX = -1, SF = 1
+
+mov al, 127
+add al, 1        ; OF = 1  (signed byte range is -128..127; 128 doesn&#39;t fit)
+
+mov al, -128
+sub al, 1         ; OF = 1  (underflow the other direction)
+</code></pre>
+<h3>Applying this to Practice-COAL Q.5 / Q.6 (method, so you can do any variant)</h3>
+<p>For <code>MOV al, 0DDh / MOV bl, 0C6h / ADD al, bl</code>:</p>
+<ul>
+<li><strong>[Certain]</strong> 0DDh = 11011101b, 0C6h = 11000110b.</li>
+<li>Binary add: <code>11011101 + 11000110 = 1 10100011</code> → result byte = <strong>A3h</strong>, carry out of bit 7 = 1.</li>
+<li><strong>CF = 1</strong> (carry out of MSB).</li>
+<li>Carry out of bit 3: low nibble <code>1101 + 0110 = 1 0011</code> → carry out of bit 3 → <strong>AC = 1</strong>.</li>
+<li>Result A3h = 10100011b → MSB = 1 → <strong>SF = 1</strong>.</li>
+<li>Result ≠ 0 → <strong>ZF = 0</strong>.</li>
+<li>Count 1-bits in A3h (10100011) = 4 (even) → <strong>PF = 1</strong>.</li>
+<li>Signed check: 0DDh as signed = −35, 0C6h as signed = −58; −35+(−58) = −93, which <em>does</em> fit in a signed byte (−128..127) → <strong>OF = 0</strong>.</li>
+</ul>
+<p>That six-line derivation — binary add → check bit 7 carry (CF) → check bit 3 carry (AC) → check MSB (SF) → check zero (ZF) → count bits (PF) → separately verify signed range (OF) — is the reusable method for every row in Q.5/Q.6. Do the same procedure for the <code>SUB</code> and second <code>ADD</code> rows (I'm not walking every row here — the method transfers directly and you should do at least one full pass yourself to actually retain it).</p>
+<p><strong>[Guessing]</strong> I'm assuming your instructor wants binary-first derivation rather than a shortcut rule, since that's how the deck presents each flag — if your instructor instead drills a shortcut (&quot;OF = XOR of carry into and out of MSB&quot;), that's a faster equivalent method worth learning too.</p>
+<hr>
+<h2>8. Data-Related Operators &amp; Directives</h2>
+<p>These are <strong>assembler-time</strong> constructs — they don't generate CPU instructions, they resolve to constants before the code runs.</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OFFSET label</code></td>
+<td>the byte-distance of <code>label</code> from the start of the data segment</td>
+</tr>
+<tr>
+<td><code>TYPE label</code></td>
+<td>size in bytes of <em>one element</em> of that variable (BYTE=1, WORD=2, DWORD=4, QWORD=8)</td>
+</tr>
+<tr>
+<td><code>LENGTHOF label</code></td>
+<td>number of elements in the array on that declaration line</td>
+</tr>
+<tr>
+<td><code>SIZEOF label</code></td>
+<td><code>LENGTHOF * TYPE</code> — total bytes</td>
+</tr>
+<tr>
+<td><code>PTR</code></td>
+<td>overrides an operand's declared size</td>
+</tr>
+<tr>
+<td><code>LABEL</code></td>
+<td>gives an existing storage location an alternate name/size, allocates nothing itself</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-asm">.data
+byte1  BYTE 10,20,30
+array1 WORD 30 DUP(?), 0, 0
+array3 DWORD 1,2,3,4
+
+.code
+mov ax, LENGTHOF byte1     ; AX = 3
+mov ecx, SIZEOF array1      ; ECX = 64   (32 elements * 2 bytes)
+mov ax, TYPE array3          ; AX = 4
+</code></pre>
+<p><strong>PTR — the size-override tool</strong>, needed when the declared size doesn't match what you want to move:</p>
+<pre><code class="language-asm">.data
+myDouble DWORD 12345678h
+.code
+; mov ax, myDouble          ; ERROR — size mismatch (32-bit source, 16-bit dest)
+mov ax, WORD PTR myDouble    ; AX = 5678h  (low word — little endian, low bytes first)
+mov ax, WORD PTR [myDouble+2] ; AX = 1234h  (high word)
+mov bl, BYTE PTR myDouble      ; BL = 78h   (lowest byte)
+</code></pre>
+<p><strong>[Certain]</strong> Memory layout of <code>myDouble = 12345678h</code> in bytes, little-endian, offsets 0..3: <code>78h, 56h, 34h, 12h</code>. Any WORD/BYTE PTR question is really just &quot;read these bytes starting at the given offset and reassemble them little-endian.&quot; That's the entire trick.</p>
+<p><strong>LABEL</strong> — reinterpreting existing bytes without allocating new storage:</p>
+<pre><code class="language-asm">.data
+LongValue LABEL DWORD
+val1 WORD 5678h
+val2 WORD 1234h
+.code
+mov eax, LongValue     ; EAX = 12345678h  (val1 is the low word, val2 the high word)
+</code></pre>
+<hr>
+<h2>9. Indirect &amp; Indexed Addressing — the mechanism behind array loops</h2>
+<p><strong>Indirect operand</strong>: a register holds an <em>address</em>; <code>[reg]</code> dereferences it.</p>
+<pre><code class="language-asm">.data
+val1 BYTE 10h, 20h, 30h
+.code
+mov esi, OFFSET val1
+mov al, [esi]        ; AL = 10h
+inc esi
+mov al, [esi]        ; AL = 20h
+</code></pre>
+<p><strong>[Certain]</strong> <code>inc [esi]</code> alone is illegal — the assembler can't infer whether ESI points at a byte/word/dword. You must disambiguate: <code>inc BYTE PTR [esi]</code>.</p>
+<p><strong>Indexed operand</strong>: <code>label[reg]</code> or <code>[label + reg]</code> — a constant label combined with a variable register offset. This is how you build a loop that visits every array element with one instruction, incrementing the register each pass.</p>
+<pre><code class="language-asm">.data
+arrayW WORD 1000h, 2000h, 3000h
+.code
+mov esi, 0
+mov ax, [arrayW + esi]   ; AX = 1000h
+mov ax, arrayW[esi]       ; identical, alternate notation
+add esi, 2
+mov ax, [arrayW + esi]   ; AX = 2000h
+</code></pre>
+<p><strong>Scale factors</strong> — multiply the <em>subscript</em> (0,1,2,3…) by <code>TYPE label</code> to get the correct byte offset automatically:</p>
+<pre><code class="language-asm">.data
+arrayD DWORD 1,2,3,4
+.code
+mov esi, 3                          ; subscript
+mov eax, arrayD[esi*TYPE arrayD]    ; EAX = 4  (same as arrayD[esi*4])
+</code></pre>
+<p><strong>Pointers</strong> — a variable that <em>stores</em> an address:</p>
+<pre><code class="language-asm">.data
+arrayW WORD 1000h, 2000h, 3000h, 4000h
+ptrW   DWORD OFFSET arrayW
+.code
+mov eax, [ptrW]      ; dereference the pointer variable itself — WRONG if you want arrayW&#39;s first value directly this way; typically you&#39;d do: mov esi, ptrW  then  mov eax, [esi]
+</code></pre>
+<hr>
+<h2>10. JMP and LOOP — control transfer</h2>
+<p><strong>JMP</strong> — unconditional, always jumps.
+<strong>LOOP</strong> — uses ECX as an automatic counter:</p>
+<ol>
+<li>Decrements ECX by 1.</li>
+<li>If ECX ≠ 0, jump to destination. If ECX = 0, fall through.</li>
+</ol>
+<pre><code class="language-asm">mov ecx, 5
+L1:
+    inc ax
+    loop L1          ; runs 5 times total
+</code></pre>
+<h3>Nested loops — the concept your instructor flagged as tricky, explained properly</h3>
+<p><strong>The problem:</strong> LOOP always uses ECX. If you have an outer loop and an inner loop, and both need LOOP, the inner loop's <code>loop</code> instruction will clobber ECX before the outer loop gets to use it again — the outer loop count is destroyed.</p>
+<p><strong>The fix:</strong> before entering the inner loop, <strong>save the outer counter to a memory variable</strong>; after the inner loop finishes, <strong>restore ECX from that variable</strong> before the outer <code>loop</code> executes.</p>
+<pre><code class="language-asm">.data
+count DWORD ?
+.code
+    mov ecx, 100        ; outer loop count
+L1:
+    mov count, ecx        ; (1) SAVE outer count before touching ECX again
+    mov ecx, 20             ; (2) set inner loop count
+L2:
+    ; ... inner loop body ...
+    loop L2                  ; (3) inner loop consumes ECX freely
+
+    mov ecx, count            ; (4) RESTORE outer count
+    loop L1                     ; (5) outer loop now decrements the correct value
+</code></pre>
+<p><strong>[Certain]</strong> The sequencing is the entire concept: <em>save right after entering the outer body, restore right before the outer <code>loop</code> instruction.</em> Anywhere else and you'll either lose the outer count or under/over-count the inner loop. If you remember nothing else from this section, remember steps (1) and (4)'s positions.</p>
+<hr>
+<h2>11. Worked Past-Paper Solutions</h2>
+<h3>Sample Mid — Q2, part I: memory map</h3>
+<p><code>DS = 0040h</code>, starting offset = <code>0DEFh</code>. Physical address = <code>segment*0x10 + offset</code>, base physical = <code>00400h + 0DEFh = 00DEFh</code>.</p>
+<pre><code>.data
+var1 SBYTE -4,2,3,1          ; 4 bytes,  offsets DEFh..DF2h
+var2 WORD  1000h,2000h,3000h,4000h  ; 4 words (8 bytes), offsets DF3h..DFAh
+var3 SWORD -16,-42            ; 2 words (4 bytes), offsets DFBh..DFEh
+var4 DWORD 1,2,3,4,5           ; 5 dwords (20 bytes), offsets DFFh..E12h
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Label</th>
+<th>Offset</th>
+<th>Physical addr</th>
+<th>Stored bytes (little-endian)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>var1[0]</td>
+<td>DEFh</td>
+<td>00DEFh</td>
+<td>FCh (−4)</td>
+</tr>
+<tr>
+<td>var1[1]</td>
+<td>DF0h</td>
+<td>00DF0h</td>
+<td>02h</td>
+</tr>
+<tr>
+<td>var1[2]</td>
+<td>DF1h</td>
+<td>00DF1h</td>
+<td>03h</td>
+</tr>
+<tr>
+<td>var1[3]</td>
+<td>DF2h</td>
+<td>00DF2h</td>
+<td>01h</td>
+</tr>
+<tr>
+<td>var2[0]</td>
+<td>DF3h</td>
+<td>00DF3h</td>
+<td>00h, 10h (1000h)</td>
+</tr>
+<tr>
+<td>var2[1]</td>
+<td>DF5h</td>
+<td>00DF5h</td>
+<td>00h, 20h (2000h)</td>
+</tr>
+<tr>
+<td>var2[2]</td>
+<td>DF7h</td>
+<td>00DF7h</td>
+<td>00h, 30h (3000h)</td>
+</tr>
+<tr>
+<td>var2[3]</td>
+<td>DF9h</td>
+<td>00DF9h</td>
+<td>00h, 40h (4000h)</td>
+</tr>
+<tr>
+<td>var3[0]</td>
+<td>DFBh</td>
+<td>00DFBh</td>
+<td>F0h, FFh (−16 = FFF0h)</td>
+</tr>
+<tr>
+<td>var3[1]</td>
+<td>DFDh</td>
+<td>00DFDh</td>
+<td>D6h, FFh (−42 = FFD6h)</td>
+</tr>
+<tr>
+<td>var4[0]</td>
+<td>DFFh</td>
+<td>00DFFh</td>
+<td>01 00 00 00</td>
+</tr>
+<tr>
+<td>var4[1]</td>
+<td>E03h</td>
+<td>00E03h</td>
+<td>02 00 00 00</td>
+</tr>
+<tr>
+<td>var4[2]</td>
+<td>E07h</td>
+<td>00E07h</td>
+<td>03 00 00 00</td>
+</tr>
+<tr>
+<td>var4[3]</td>
+<td>E0Bh</td>
+<td>00E0Bh</td>
+<td>04 00 00 00</td>
+</tr>
+<tr>
+<td>var4[4]</td>
+<td>E0Fh</td>
+<td>00E0Fh</td>
+<td>05 00 00 00</td>
+</tr>
+</tbody>
+</table>
+<h3>Sample Mid — Q2, part II: register traces (executed <strong>in sequence</strong> — state carries forward)</h3>
+<p><strong>[Certain]</strong> This is the part students lose the most marks on, because the instructions are <em>sequential</em>, not independent — an instruction can depend on the register value left by a previous line.</p>
+<pre><code class="language-asm">a. mov ah, var1                     ; AH = FCh          (var1&#39;s 1st byte)
+b. mov ah, byte ptr[var2+3]          ; AH = 20h          (offset DF3h+3=DF6h, high byte of var2[1]=2000h)
+c. movzx ebx, var2                    ; EBX = 00001000h
+d. xchg cx, [var2+4]                   ; DF3h+4=DF7h -&gt; var2[2]=3000h
+                                         ; CX = 3000h ; memory[var2+4] = old CX (undefined — not given in the paper)
+e. mov ax, var3                         ; AX = FFF0h        (var3[0] = -16)
+f. mov ax,[var3-2]                       ; DFBh-2=DF9h -&gt; AX = 4000h  (var2[3]&#39;s low word)
+g. movsx ebx, word ptr var4               ; low word of var4[0]=1 -&gt; 0001h, sign-extends to EBX = 00000001h
+h. add cx, var3[type var4]                 ; TYPE var4 = 4; var3+4 = DFFh -&gt; word there = 0001h (var4[0] low word)
+                                             ; CX = 3000h (from d) + 0001h = 3001h
+i. mov al, [var1+6]                          ; DEFh+6=DF5h -&gt; low byte of var2[1] = 00h  -&gt; AL = 00h
+j. sub edx, [var4 + 12]                       ; var4+12 = E0Bh = var4[3] = 4 = 00000004h
+                                                ; EDX = 4000h - 4 = 00003FFCh
+</code></pre>
+<p><strong>[Guessing]</strong> The initial value of CX before line (d) is not given in the paper, so &quot;memory becomes old CX&quot; in line (d) can't be resolved to a number — flag that explicitly in your answer sheet rather than inventing a value; instructors give partial credit for correctly identifying an indeterminate rather than a wrong guess.</p>
+<h3>Sample Mid — Q3: array operation via indirect addressing</h3>
+<p><strong>Critical analysis first (do this before writing any code):</strong> three arrays of <em>different element sizes</em> (BYTE, WORD, DWORD) must be walked in lock-step by index X. That means three separate pointer registers, each incremented by its own <code>TYPE</code>, not by a constant 1 — using a shared increment is the single most common bug students write here. Also: <code>arrB</code> and <code>arrW</code> values must be zero-extended into 32-bit registers before adding, otherwise you're adding a byte to a word to a dword with mismatched sizes, which MASM will reject or silently truncate.</p>
+<pre><code class="language-asm">.data
+arrB BYTE 08h, 0A4h, 0A6h, 0B6h, 10h
+arrW WORD 2 DUP(12h), 2 DUP(0Ah), 01h      ; = 12h,12h,0Ah,0Ah,01h
+arrD DWORD 5 DUP(0FFh)
+
+.code
+main PROC
+    mov esi, OFFSET arrB       ; pointer into arrB
+    mov edi, OFFSET arrW        ; pointer into arrW
+    mov ebx, OFFSET arrD         ; pointer into arrD
+    mov ecx, LENGTHOF arrD         ; loop 5 times, one per element X
+
+L1:
+    movzx eax, BYTE PTR [esi]        ; eax = arrB[X]  (zero-extended)
+    movzx edx, WORD PTR [edi]         ; edx = arrW[X]  (zero-extended)
+    add eax, edx                        ; eax = arrB[X] + arrW[X]
+    sub [ebx], eax                       ; arrD[X] = arrD[X] - eax
+
+    add esi, TYPE arrB                    ; step arrB pointer by 1 byte
+    add edi, TYPE arrW                      ; step arrW pointer by 2 bytes
+    add ebx, TYPE arrD                       ; step arrD pointer by 4 bytes
+    loop L1
+main ENDP
+</code></pre>
+<hr>
+<h2>12. Original logic questions (critical analysis + solution)</h2>
+<h3>Q-A: Reverse a WORD array in place using indirect addressing</h3>
+<p><strong>Statement:</strong> Given <code>arr WORD 10 DUP(?)</code> already filled with data, reverse the array's element order without using a second array.</p>
+<p><strong>Critical analysis:</strong> an in-place reverse needs <strong>two pointers moving toward each other</strong> (classic two-pointer technique), not one pointer walking forward — a single forward-walking pointer can't &quot;look back,&quot; and copying to a second array would violate the &quot;in place&quot; constraint. Loop must terminate when the pointers meet or cross, which is a <em>count-based</em> condition (<code>LENGTHOF/2</code> swaps), not a value-based one — so LOOP with ECX = count/2 is the right tool, not a conditional jump on pointer comparison.</p>
+<pre><code class="language-asm">.data
+arr WORD 10 DUP(?)   ; assume pre-filled
+.code
+main PROC
+    mov esi, OFFSET arr                      ; left pointer, start
+    mov edi, OFFSET arr                       ; right pointer
+    add edi, (LENGTHOF arr - 1) * TYPE arr     ; move to last element
+    mov ecx, LENGTHOF arr / 2                   ; only need half the swaps
+
+L1:
+    mov ax, [esi]        ; save left value
+    mov bx, [edi]          ; save right value
+    mov [esi], bx            ; write right value into left slot
+    mov [edi], ax              ; write left value into right slot
+
+    add esi, TYPE arr             ; move left pointer forward
+    sub edi, TYPE arr              ; move right pointer backward
+    loop L1
+main ENDP
+</code></pre>
+<h3>Q-B: Count how many bytes in an array are negative (signed)</h3>
+<p><strong>Statement:</strong> Given <code>arr SBYTE 20 DUP(?)</code>, count elements whose value is negative and leave the count in EAX.</p>
+<p><strong>Critical analysis:</strong> &quot;negative&quot; for a signed byte means bit 7 = 1, which is exactly what <strong>SF</strong> reflects after a comparison/subtraction against 0 — this question is really testing whether you connect &quot;signed negative&quot; to the Sign Flag rather than trying to manually inspect bits. The cleanest approach compares each byte against 0 and conditionally increments; that needs a conditional jump (<code>JS</code> — jump if sign — technically from Chapter 5, but worth previewing since your flags section already covers SF). If your course hasn't covered <code>JS</code> yet, the fallback is testing the top bit directly with <code>TEST</code> and <code>AND</code>.</p>
+<pre><code class="language-asm">.data
+arr SBYTE 20 DUP(?)     ; assume pre-filled
+.code
+main PROC
+    mov esi, OFFSET arr
+    mov ecx, LENGTHOF arr
+    mov eax, 0             ; running negative-count
+
+L1:
+    mov bl, [esi]
+    test bl, 10000000b       ; check sign bit without modifying bl
+    jz SkipCount                ; if bit 7 = 0 (non-negative), skip
+    inc eax                       ; else, count it
+SkipCount:
+    add esi, TYPE arr
+    loop L1
+    ; EAX now holds the count
+main ENDP
+</code></pre>
+<hr>
+<h2>13. C++ Triangle Pattern → MASM/Irvine32 Assembly</h2>
+<h3>The C++ you're converting</h3>
+<pre><code class="language-cpp">for (int i = 1; i &lt;= n; i++) {
+    for (int j = 1; j &lt;= i; j++) {
+        cout &lt;&lt; &#34;*&#34;;
+    }
+    cout &lt;&lt; endl;
+}
+</code></pre>
+<p><strong>Critical analysis before coding:</strong> this is a textbook nested-loop problem, and it hits the <em>exact</em> ECX-collision issue from Section 10 — the outer loop (rows) and the inner loop (stars-per-row) both want to use LOOP/ECX. So the save/restore pattern isn't optional here, it's mandatory. Second subtlety: the inner loop's count is <em>not fixed</em> — it equals the current row number, which means the inner ECX must be reloaded from a variable that changes every outer iteration (unlike the slide's fixed <code>mov ecx,20</code> example). Third: printing needs <code>WriteChar</code> (Irvine32) per <code>*</code>, and <code>Crlf</code> once per row, called <em>outside</em> the inner loop.</p>
+<pre><code class="language-asm">INCLUDE Irvine32.inc
+
+.data
+rows      DWORD 5          ; change this to print more/fewer rows
+rowCount  DWORD ?           ; scratch var to save the outer ECX
+
+.code
+main PROC
+    mov ecx, rows             ; outer loop counter = number of rows to print
+    mov ebx, 1                  ; ebx = current row number (also = star count for that row)
+
+RowLoop:
+    mov rowCount, ecx             ; (1) SAVE outer counter before reusing ECX
+    mov ecx, ebx                    ; inner loop count = current row number
+
+ColLoop:
+    mov al, &#39;*&#39;
+    call WriteChar                    ; print one star
+    loop ColLoop                        ; (2) inner LOOP consumes ECX freely
+
+    call Crlf                             ; newline after each row&#39;s stars
+    inc ebx                                 ; next row prints one more star
+    mov ecx, rowCount                        ; (3) RESTORE outer counter
+    loop RowLoop                               ; outer LOOP now decrements correctly
+
+    exit
+main ENDP
+END main
+</code></pre>
+<p><strong>Output for <code>rows = 5</code>:</strong></p>
+<pre><code>*
+**
+***
+****
+*****
+</code></pre>
+<p><strong>[Likely]</strong> If your instructor's Irvine setup uses a different I/O routine name (some course builds swap <code>WriteChar</code> for a custom print macro), the <em>structure</em> above — save/restore around a variable-length inner loop — is the transferable part; only the print call itself would need substituting.</p>
+<hr>
+<h2>Summary: what to actually drill before the exam</h2>
+<ol>
+<li><strong>Flag tracing</strong> (Section 7) — do at least 5 full binary-derivation passes by hand, not just memorizing the rules.</li>
+<li><strong>Byte-offset arithmetic on typed arrays</strong> (Sections 5, 8, 9) — the <code>label+N</code> vs <code>label[reg*TYPE]</code> distinction is where most marks are lost.</li>
+<li><strong>Nested-loop save/restore</strong> (Sections 10, 13) — reproduce the pattern from memory, don't just read it.</li>
+<li>Redo Sample-Mid Q2 and Q3 from a blank page without looking at the solution above, then check against it.</li>
+</ol>
+
+</body></html>
