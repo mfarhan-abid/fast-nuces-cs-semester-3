@@ -15,6 +15,7 @@ COURSES = [
     "computer-organization-and-assembly",
     "data-structures-and-algorithms",
     "discrete-structures",
+    "linear-algebra",
 ]
 START, END = "<!-- contents:start -->", "<!-- contents:end -->"
 
@@ -32,7 +33,7 @@ def update_contents(course):
     """Rebuild the contents list in a course README from the files present."""
     base = ROOT / course
     groups = {}
-    for f in sorted(base.rglob("*")):
+    for f in sorted(base.rglob("*"), key=lambda p: [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", p.as_posix())]):
         if f.is_file() and f.name != "README.md" and not f.name.startswith("."):
             groups.setdefault(f.parent.relative_to(base).as_posix(), []).append(f)
     lines = []
