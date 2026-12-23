@@ -1,1 +1,1 @@
-DSA: Add C++ practice workbook
+Linear Algebra: Add inner products and Gram-Schmidt notes

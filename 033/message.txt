@@ -1,1 +1,1 @@
-DSA: Add hashing and hash functions programs
+Discrete: Add number theory 2 notes

@@ -1,1 +1,1 @@
-Discrete: Add sequences and series notes
+DSA: Add quick sort implementation

@@ -1,1 +1,1 @@
-Discrete: Add relations notes
+DSA: Add queue programs using array and linked list

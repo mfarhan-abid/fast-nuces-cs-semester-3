@@ -1,1 +1,1 @@
-Discrete: Add mathematical induction notes
+Discrete: Add relations notes

@@ -1,1 +1,1 @@
-COAL: Add lab exam survival guide
+Linear Algebra: Add orthogonal matrices notes

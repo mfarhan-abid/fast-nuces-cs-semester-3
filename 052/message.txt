@@ -1,1 +1,1 @@
-DSA: Add heaps lab final guide
+COAL: Add chapter 7 guide: integer arithmetic

@@ -1,1 +1,1 @@
-Discrete: Add graphs notes
+DSA: Add lab 2 solutions

@@ -1,1 +1,1 @@
-DSA: Add binary tree and binary search tree programs
+Discrete: Add mathematical induction notes

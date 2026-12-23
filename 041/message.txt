@@ -1,1 +1,1 @@
-Discrete: Add counting and pigeonhole notes with scenarios
+Discrete: Add recurrence relations notes

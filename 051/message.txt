@@ -1,1 +1,1 @@
-COAL: Add lab 11 practice workbook
+DSA: Add lab 6 solutions

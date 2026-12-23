@@ -1,1 +1,1 @@
-Discrete: Add practice pack: logic and proofs
+DSA: Add sorting and searching lab final guide

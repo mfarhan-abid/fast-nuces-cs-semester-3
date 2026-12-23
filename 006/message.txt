@@ -1,1 +1,1 @@
-DSA: Add merge sort implementation
+DSA: Add shell sort implementation

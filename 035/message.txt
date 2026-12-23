@@ -1,1 +1,1 @@
-DSA: Add lab 2 solutions
+COAL: Add lab 11 notes: strings, arrays, sort and search

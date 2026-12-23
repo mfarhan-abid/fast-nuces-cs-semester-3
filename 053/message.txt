@@ -1,1 +1,1 @@
-Discrete: Add trees notes
+DSA: Add lab 7 solutions

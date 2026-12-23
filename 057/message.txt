@@ -1,1 +1,1 @@
-DSA: Add Dijkstra and advanced graphs programs
+Linear Algebra: Add diagonalization notes

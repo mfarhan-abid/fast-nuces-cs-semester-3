@@ -1,1 +1,1 @@
-DSA: Add singly and circular linked list programs
+Discrete: Add sets and inclusion exclusion notes

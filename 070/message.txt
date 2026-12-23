@@ -1,1 +1,1 @@
-DSA: Add hashing and sorting notes
+Discrete: Add practice pack: counting

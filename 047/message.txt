@@ -1,1 +1,1 @@
-DSA: Add hashing programs with chaining and open addressing
+Discrete: Add counting and pigeonhole notes

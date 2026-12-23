@@ -1,1 +1,1 @@
-Discrete: Add practice pack: sets relations functions
+DSA: Add avl tree practice program

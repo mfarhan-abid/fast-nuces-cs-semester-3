@@ -1,1 +1,1 @@
-Discrete: Add practice pack: number theory induction recurrence
+Discrete: Add trees notes

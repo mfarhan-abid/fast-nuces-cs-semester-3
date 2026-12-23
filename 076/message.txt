@@ -1,1 +1,1 @@
-Discrete: Add functions and relations guide
+DSA: Add algorithm practice and tracing programs

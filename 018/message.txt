@@ -1,1 +1,1 @@
-DSA: Add queue programs using array and linked list
+Discrete: Add functions notes

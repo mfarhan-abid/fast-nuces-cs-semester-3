@@ -1,1 +1,1 @@
-COAL: Add lab 11 practice questions
+Linear Algebra: Add rank and nullity notes

@@ -1,1 +1,1 @@
-COAL: Add final prep 2: arithmetic, recursion and strings
+DSA: Add AVL trees lab final guide
