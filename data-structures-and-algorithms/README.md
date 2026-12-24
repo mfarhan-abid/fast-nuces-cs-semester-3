@@ -12,6 +12,7 @@ Related project: [ChronoDB](https://github.com/mfarhan-abid/chronodb), a time-tr
 ### Programs / sorting
 
 - [Insertion sort](programs/sorting/insertion-sort.cpp)
+- [Optimised bubble sort](programs/sorting/optimised-bubble-sort.cpp)
 - [Selection sort](programs/sorting/selection-sort.cpp)
 <!-- contents:end -->
 
