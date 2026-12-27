@@ -16,6 +16,8 @@ from markdown_it import MarkdownIt
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "_site"
+SITE = "https://mfarhan-abid.github.io/fast-nuces-cs-semester-3/"
+INDEXNOW_KEY = "79dae93606fec06e21cbef527705829d"  # public by design: proves site ownership to Bing
 REPO = "https://github.com/mfarhan-abid/fast-nuces-cs-semester-3"
 COURSES = [
     ("data-structures-and-algorithms", "DSA"),
@@ -31,7 +33,8 @@ PAGE = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
-<meta name="description" content="Notes, code and exam practice for FAST-NUCES Karachi BSCS semester 3.">
+<meta name="description" content="{description}">
+<link rel="canonical" href="{url}">
 <link rel="stylesheet" href="{base}style.css">{math}
 </head>
 <body>
@@ -105,7 +108,16 @@ def render(source):
     body = body.replace("<table>", '<div class="table"><table>').replace("</table>", "</table></div>")
     title = next(("".join(c.content for c in tokens[i + 1].children if c.type != "html_inline")
                   for i, t in enumerate(tokens) if t.type == "heading_open"), source.stem)
-    return title, body
+    title = re.sub(r"^\d+ — ", "", title)
+    if source.parent != ROOT:
+        title += " | FAST-NUCES Semester 3 notes"
+    course = next((n for c, n in COURSES if c in source.parts), "DSA, COAL, Discrete Structures and Linear Algebra")
+    about = f"{title.split(' | ')[0]}. Free {course} notes and practice for FAST-NUCES Karachi BSCS semester 3 students."
+    return title, about, body
+
+
+def page_url(path):
+    return SITE + re.sub(r"(^|/)index\.html$", r"\1", path.relative_to(OUT).as_posix())
 
 
 def main():
@@ -119,15 +131,20 @@ def main():
         if f.suffix == ".md":
             dest = OUT / rel.parent / ("index.html" if f.name == "README.md" else f.stem + ".html")
             assert not (dest.name != "index.html" and f.with_suffix(".html").exists()), f"name clash: {rel}"
-            title, body = render(f)
+            title, about, body = render(f)
             base = "../" * (len(rel.parts) - 1)
             nav = "".join(f'<a href="{base}{c}/index.html">{n}</a>' for c, n in COURSES)
             dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_text(PAGE.format(title=html.escape(title), base=base, nav=nav, repo=REPO, body=body,
+            dest.write_text(PAGE.format(title=html.escape(title), description=html.escape(about), url=page_url(dest), base=base, nav=nav, repo=REPO, body=body,
                                         math=MATH if 'class="math"' in body else ""))
         elif f.suffix in (".pdf", ".html"):
             (OUT / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(f, OUT / rel)
+    urls = sorted(page_url(p) for p in OUT.rglob("*") if p.suffix in (".html", ".pdf"))
+    (OUT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"<url><loc>{html.escape(u)}</loc></url>\n" for u in urls) + "</urlset>\n")
+    (OUT / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY)
     print(sum(1 for p in OUT.rglob("*") if p.is_file()), "files in _site")
 
 
