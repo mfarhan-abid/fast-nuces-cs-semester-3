@@ -6,7 +6,35 @@ Compile any program with `g++ -std=c++17 file.cpp -o program`.
 
 Related project: [ChronoDB](https://github.com/mfarhan-abid/chronodb), a time-travel key-value store built on a persistent AVL tree.
 
-## Contents
+## Topic finder
+
+| Topic | Learn | Code |
+|---|---|---|
+| Sorting and searching | [Explained](notes/sorting-algorithms-explained.html), [lab final guide](notes/lab-final-sorting-and-searching.pdf) | [Merge](programs/sorting/merge-sort.cpp), [quick](programs/sorting/quick-sort.cpp), [radix](programs/sorting/radix-sort.cpp), [shell](programs/sorting/shell-sort.cpp) |
+| Linked lists | [Guide](notes/lab-final-linked-lists.pdf) | [Singly](programs/linked-lists/linked-list.cpp), [doubly](programs/linked-lists/doubly-linked-list.cpp), [circular](programs/linked-lists/circular-linked-list.cpp) |
+| Stacks | [Guide](notes/lab-final-stacks.pdf) | [Array](programs/stacks-and-queues/stack-using-array.cpp), [linked list](programs/stacks-and-queues/stack-using-linked-list.cpp) |
+| Queues | [Guide](notes/lab-final-queues.pdf) | [Array](programs/stacks-and-queues/queue-using-array.cpp), [linked list](programs/stacks-and-queues/queue-using-linked-list.cpp), [circular](programs/stacks-and-queues/circular-queues.cpp) |
+| Recursion and backtracking | [Lab 6](labs/lab-06/) | [Grid paths](programs/recursion/recursive-path-finding-in-grid.cpp), [largest forest](programs/recursion/largest-forest.cpp) |
+| Binary search trees | [BST operations](exam-prep/binary-search-tree-operations.cpp) | [BST](programs/trees/binary-search-tree.cpp) |
+| AVL trees | [Guide](notes/lab-final-avl-trees.pdf) | [AVL tree](exam-prep/avl-tree.cpp) |
+| Heaps | [Full guide](notes/heaps-guide.pdf), [lab final guide](notes/lab-final-heaps.pdf) | [BST to heap](programs/heaps-and-hashing/bst-to-heap-conversion.cpp) |
+| Hashing | [Annotated code](notes/hashing-annotated.cpp) | [Chaining](exam-prep/hashing-with-chaining.cpp), [open addressing](exam-prep/hashing-with-open-addressing.cpp) |
+| Graphs | [Traces](programs/graphs/graphs-traces.cpp) | [Basics](programs/graphs/graphs-basic.cpp), [advanced](programs/graphs/graphs-advanced.cpp), [Dijkstra](programs/graphs/dijkstra-pq.cpp) |
+
+## Labs
+
+| Lab | Topic |
+|---|---|
+| [Lab 2](labs/lab-02/) | Dynamic and jagged arrays |
+| [Lab 3](labs/lab-03/) | Basic sorting and searching |
+| [Lab 4](labs/lab-04/) | Linked lists |
+| [Lab 5](labs/lab-05/) | Stacks, queues and expression conversion |
+| [Lab 6](labs/lab-06/) | Recursion, rat in a maze and N-Queens |
+| [Lab 7](labs/lab-07/) | Radix, merge and quick sort |
+
+**Before the lab final,** read the [revision guide](exam-prep/lab-final-revision-guide.pdf). All five Fall 2024 papers used the same three questions: heaps (20 marks), BST or AVL (40), and hashing with a named sort (40).
+
+## All files
 
 <!-- contents:start -->
 ### Exam prep

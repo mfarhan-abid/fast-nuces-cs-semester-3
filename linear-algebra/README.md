@@ -4,7 +4,20 @@ Short notes with original worked examples and practice questions: linear transfo
 
 Section numbers follow the course outline.
 
-## Contents
+## Study order
+
+Each step builds on the one before it.
+
+| Step | Topic | Notes |
+|---:|---|---|
+| 1 | Linear systems and transformations | [Applications](notes/1.10-applications-of-linear-systems.md), [transformations](notes/1.8-linear-transformations.md) |
+| 2 | Vector spaces | [Spaces and subspaces](notes/4.1-vector-spaces-and-subspaces.md), [span and independence](notes/4.3-span-and-linear-independence.md) |
+| 3 | Basis and rank | [Basis and dimension](notes/4.5-basis-coordinates-and-dimension.md), [rank and nullity](notes/4.8-fundamental-spaces-rank-and-nullity.md) |
+| 4 | Eigenvalues | [Eigenvalues](notes/5.1-eigenvalues-and-eigenvectors.md), [diagonalization](notes/5.2-diagonalization.md), [Markov chains](notes/5.5-markov-chains.md) |
+| 5 | Orthogonality | [Gram-Schmidt](notes/6.1-inner-products-and-gram-schmidt.md), [orthogonal matrices](notes/7.1-orthogonal-matrices.md) |
+| 6 | Symmetric matrices | [Orthogonal diagonalization](notes/7.2-orthogonal-diagonalization.md), [quadratic forms](notes/7.3-quadratic-forms.md) |
+
+## All files
 
 <!-- contents:start -->
 ### Notes
