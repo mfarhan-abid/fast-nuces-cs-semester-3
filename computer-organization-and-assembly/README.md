@@ -7,9 +7,32 @@ Related project: [Stack Smash Lab](https://github.com/mfarhan-abid/stack-smash-l
 ## Contents
 
 <!-- contents:start -->
+### Exam prep
+
+- [40 practice questions with solutions](exam-prep/40-practice-questions-with-solutions.html)
+- [Final prep 1 stack and procedures](exam-prep/final-prep-1-stack-and-procedures.pdf)
+- [Final prep 2 arithmetic recursion and strings](exam-prep/final-prep-2-arithmetic-recursion-and-strings.pdf)
+- [Final prep 3 revision and mock exam](exam-prep/final-prep-3-revision-and-mock-exam.pdf)
+- [Lab 11 practice questions](exam-prep/lab-11-practice-questions.pdf)
+- [Lab 11 practice workbook](exam-prep/lab-11-practice-workbook.pdf)
+- [Lab exam survival guide](exam-prep/lab-exam-survival-guide.html)
+- [Lab final practice questions](exam-prep/lab-final-practice-questions.pdf)
+- [Quiz guide arrays to procedures](exam-prep/quiz-guide-arrays-to-procedures.pdf)
+- [Quiz guide chapters 7 and 8](exam-prep/quiz-guide-chapters-7-and-8.pdf)
+
+### Labs
+
+- [Lab 10 advanced procedures](labs/lab-10-advanced-procedures.pdf)
+- [Lab 11 strings arrays sort and search](labs/lab-11-strings-arrays-sort-and-search.pdf)
+- [Lab solutions](labs/lab-solutions.asm.txt)
+- [Labs 07 to 09 guide and practice](labs/labs-07-to-09-guide-and-practice.pdf)
+
 ### Notes
 
 - [Chapter 3 assembly fundamentals](notes/chapter-3-assembly-fundamentals.html)
+- [Chapter 4 data transfer and addressing](notes/chapter-4-data-transfer-and-addressing.html)
+- [Chapter 7 integer arithmetic](notes/chapter-7-integer-arithmetic.pdf)
+- [Chapters 1 and 2 architecture](notes/chapters-1-and-2-architecture.pdf)
 
 ### Programs
 

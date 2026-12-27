@@ -1,0 +1,293 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>COAL Lab Exam Survival Guide</title>
+<style>
+:root{--bg:#fff;--fg:#1c1e21;--mut:#5f6670;--card:#f4f5f7;--bd:#d9dce1;--ac:#0b6bcb;--bad:#b3261e}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171a;--fg:#e6e8eb;--mut:#9aa1ab;--card:#1e2126;--bd:#343941;--ac:#6cb2ff;--bad:#ff8a80}}
+:root[data-theme="dark"]{--bg:#15171a;--fg:#e6e8eb;--mut:#9aa1ab;--card:#1e2126;--bd:#343941;--ac:#6cb2ff;--bad:#ff8a80}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--bd);padding:8px 16px;display:flex;gap:14px;overflow-x:auto;white-space:nowrap;z-index:5}
+nav a{color:var(--ac);text-decoration:none;font-size:14px}
+main{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:28px}h2{margin-top:40px;border-bottom:2px solid var(--bd);padding-bottom:6px}h3{margin-top:28px}
+code{font-family:ui-monospace,Consolas,monospace;background:var(--card);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:12px;overflow-x:auto}pre code{background:none;padding:0}
+.w{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--card)}
+details{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px 14px;margin:12px 0}summary{cursor:pointer;font-weight:600}
+.warn{border-left:4px solid var(--bad);background:var(--card);padding:8px 14px;border-radius:4px}
+.tag{font-size:12px;color:var(--mut)}
+</style></head><body>
+<nav><a href="#p0">Read first</a><a href="#errors">Manual errors</a><a href="#data">Data</a><a href="#instr">Instructions</a><a href="#flags">Flags</a><a href="#ops">Operators</a><a href="#loops">Loops</a><a href="#irvine">Irvine32</a><a href="#pat">Patterns</a><a href="#dbg">Debugging</a><a href="#paper">Practice A1–A4</a></nav>
+<main>
+<h1>COAL Lab Exam Survival Guide — MASM / Irvine32</h1>
+<p class="tag">Covers Lab 02–06, Ch 3–4 notes, Fall-24 mid papers. Outputs were checked in an emulator, not real MASM: re-run in Visual Studio.</p>
+
+<h2 id="p0">Part 0 — Read this first</h2>
+<div class="warn"><ol>
+<li>Reading will not pass the exam; typing code from a blank screen will. Attempt first, open the solution second. <span class="tag">[Certain]</span></li>
+<li>Lab 05/06 sheets ban <code>CMP</code>, conditional jumps and <code>MUL</code>; Fall-24 papers use them. <span class="tag">[Likely]</span> your exam follows the lab restrictions. Ask your instructor which applies.</li>
+<li>Your uploaded notes contain errors (below).</li>
+<li>Most marks are lost to five bugs: wrong pointer step, clobbered ECX, <code>WriteChar</code> overwriting AL, EDX doing two jobs, a loop entered with ECX = 0.</li></ol></div>
+
+<h3 id="errors">Errors in the uploaded material</h3>
+<div class="w"><table><tr><th>#</th><th>Where</th><th>Says</th><th>Correct</th></tr>
+<tr><td>1</td><td>Ch 3, Part 3</td><td>var1[0] physical = 01DEFh</td><td>0040h×10h + 0DEFh = <b>011EFh</b></td></tr>
+<tr><td>2</td><td>Ch 4, §11</td><td>physical = 00DEFh</td><td><b>011EFh</b> (ignores the segment)</td></tr>
+<tr><td>3</td><td>Ch 3, Part 5</td><td>no push/pop: outer loop exits after one pass</td><td>LOOP decrements first: 0 → FFFFFFFFh, jumps ~4.29 billion times</td></tr>
+<tr><td>4</td><td>Ch 3, Q5 row 2</td><td>145Dh − 73ABh = 9EB2h</td><td><b>0A0B2h</b></td></tr>
+<tr><td>5</td><td>Lab 04, Sample 5</td><td>EFL=00000297, PF=1</td><td>FDh has seven 1-bits → <b>PF=0</b>, EFL=00000293</td></tr>
+<tr><td>6</td><td>Fall-24 Sec C Q2</td><td>rotate example [50,60,70,80]→[80,70,60,50]</td><td>That is a reversal; right-rotate gives [80,50,60,70]</td></tr>
+<tr><td>7</td><td>Ch 3, Part 3 (i)</td><td>+6 is var2[0] high byte</td><td>+6 is low byte of var2[<b>1</b>]</td></tr></table></div>
+
+<h3>Top traps</h3>
+<ol>
+<li>Pointer step ≠ element size: BYTE +1, WORD +2, DWORD +4. Write <code>add esi, TYPE arr</code>.</li>
+<li>ECX is shared: save the outer count in a variable.</li>
+<li><code>ECX = 0</code> at loop entry runs 4,294,967,296 times.</li>
+<li><code>WriteChar</code> uses AL, <code>WriteString</code> EDX, <code>WriteDec/Int/Hex</code> EAX.</li>
+<li><code>mov ax,0</code> does not clear EAX.</li>
+<li>Unsigned → <code>movzx</code>; signed → <code>movsx</code>.</li>
+<li><code>INC</code>/<code>DEC</code> never touch CF.</li>
+<li>Memory-to-memory is illegal for mov/add/sub/xchg.</li>
+<li><code>inc [esi]</code> needs <code>BYTE/WORD/DWORD PTR</code>.</li>
+<li>Hex starting with a letter needs a leading 0 (<code>0FACEh</code>).</li>
+<li>Reserved words can't be names (<code>dec</code>, <code>loop</code>, <code>type</code>); use <code>dec1</code>.</li>
+<li>Displacements are bytes: <code>[arrayW+2]</code> is element 1.</li>
+<li><code>LENGTHOF</code> ends with its declaration; a trailing comma continues it.</li>
+<li><code>$ - list</code> is bytes; divide by TYPE.</li>
+<li>Use <code>exit</code> in Irvine32 programs.</li></ol>
+
+<h2>Part 1 — The Guide</h2>
+<h3>The 6-step method</h3>
+<ol><li>Nouns → variables.</li><li>Verbs → instructions.</li><li>Constraint words ("no loops", "indirect") decide <i>how</i> you code.</li><li>Decide size and signedness of every value.</li><li>Sketch registers; no two jobs share one.</li><li>Write, then trace two iterations by hand.</li></ol>
+<pre><code>INCLUDE Irvine32.inc
+.data
+    ; variables
+.code
+main PROC
+    ; instructions
+    exit
+main ENDP
+END main</code></pre>
+
+<h3 id="data">Data, DUP, little-endian, constants</h3>
+<div class="w"><table><tr><th>Directive</th><th>Bytes</th><th>Unsigned</th><th>Signed</th></tr>
+<tr><td>BYTE/SBYTE</td><td>1</td><td>0–255</td><td>−128–127</td></tr>
+<tr><td>WORD/SWORD</td><td>2</td><td>0–65,535</td><td>−32,768–32,767</td></tr>
+<tr><td>DWORD/SDWORD</td><td>4</td><td>0–4,294,967,295</td><td>−2,147,483,648–2,147,483,647</td></tr></table></div>
+<pre><code>list  BYTE 10,20,30,40        ; names only the first byte
+zeros BYTE 20 DUP(0)
+pat   WORD 3 DUP(1,2)         ; 6 words
+nest  DWORD 3 DUP(2 DUP(7))   ; six DWORDs
+msg   BYTE "Hello",0</code></pre>
+<p><b>Little-endian:</b> least significant byte at the lowest address. <code>val DWORD 12345678h</code> is stored <code>78 56 34 12</code>, so <code>WORD PTR val</code> = 5678h, <code>WORD PTR [val+2]</code> = 1234h, <code>BYTE PTR [val+3]</code> = 12h. Draw this box every time.</p>
+<pre><code>ROWS = 5            ; redefinable
+MAX  EQU 100        ; not redefinable
+m3 EQU &lt;2+3&gt;       ; text: m3*4 = 2+3*4 = 14
+m4 EQU 2+3          ; value: m4*4 = 20
+ListSize = ($ - list)</code></pre>
+
+<h3>Registers</h3>
+<p>EAX–EDX have 32/16/8-bit names. ESI, EDI, EBP, ESP have no 8-bit names. Writing AL changes only the low byte; use <code>mov eax,0</code> to clear all of EAX.</p>
+
+<h3 id="instr">Data transfer and arithmetic</h3>
+<p><code>MOV</code> rules: same size; not both memory; EIP/CS can't be a destination; no immediate into a segment register. Memory copy: load into a register, then store.</p>
+<pre><code>mov bx, 0A69Bh
+movzx eax, bx   ; 0000A69Bh
+movsx eax, bx   ; FFFFA69Bh
+movzx edx, bl   ; 0000009Bh
+movsx edx, bl   ; FFFFFF9Bh</code></pre>
+<p>If the source's top bit is 0, both give the same result; if 1, they differ. <code>XCHG</code> has no immediates and no mem–mem. <code>NEG</code> of the most-negative value gives itself with OF=1.</p>
+<pre><code>; Rval = -Xval + (Yval - Zval)
+mov eax, Xval
+neg eax
+mov ebx, Yval
+sub ebx, Zval
+add eax, ebx
+mov Rval, eax</code></pre>
+
+<h3 id="flags">Flags: the 7-step method</h3>
+<div class="w"><table><tr><th>Flag</th><th>Meaning</th></tr>
+<tr><td>CF</td><td>carry out of the top bit (add) / borrow (sub)</td></tr>
+<tr><td>ZF</td><td>result is 0</td></tr>
+<tr><td>SF</td><td>top bit of result</td></tr>
+<tr><td>OF</td><td>signed result doesn't fit</td></tr>
+<tr><td>AF</td><td>carry/borrow between bit 3 and 4</td></tr>
+<tr><td>PF</td><td>low byte has an even number of 1s</td></tr></table></div>
+<ol><li>Convert operands to binary at operand width.</li><li>Add/sub; carry out of top → CF.</li><li>Low-nibble carry → AF.</li><li>Top bit → SF.</li><li>All zero → ZF.</li><li>Count 1s in low 8 bits; even → PF=1.</li><li>Re-read as signed; doesn't fit → OF=1.</li></ol>
+<p>Example: <code>mov al,7Fh / add al,1</code> → 80h, CF0 ZF0 SF1 OF1 AF1 PF0. MOV changes no flags.</p>
+
+<h3 id="ops">Operators and addressing</h3>
+<div class="w"><table><tr><th>Operator</th><th>Returns</th></tr>
+<tr><td>OFFSET x</td><td>address of x</td></tr><tr><td>TYPE x</td><td>bytes per element</td></tr>
+<tr><td>LENGTHOF x</td><td>element count (that declaration only)</td></tr><tr><td>SIZEOF x</td><td>LENGTHOF × TYPE</td></tr>
+<tr><td>type PTR</td><td>reinterpret size for one instruction</td></tr></table></div>
+<div class="w"><table><tr><th>Declaration</th><th>LENGTHOF</th><th>TYPE</th><th>SIZEOF</th></tr>
+<tr><td>p BYTE 10,20,30</td><td>3</td><td>1</td><td>3</td></tr>
+<tr><td>q WORD 8 DUP(1,2)</td><td>16</td><td>2</td><td>32</td></tr>
+<tr><td>r DWORD 3 DUP(2 DUP(5)),9</td><td>7</td><td>4</td><td>28</td></tr>
+<tr><td>s BYTE "AB",0,"CD",0</td><td>6</td><td>1</td><td>6</td></tr>
+<tr><td>t WORD 1,2, ⏎ 3,4</td><td>4</td><td>2</td><td>8</td></tr>
+<tr><td>u WORD 5 ⏎ WORD 6</td><td>1</td><td>2</td><td>2</td></tr></table></div>
+<pre><code>mov ax, [arrayW + 2]              ; direct-offset (bytes)
+mov esi, OFFSET arrayW
+mov ax, [esi]                     ; indirect
+mov ax, arrayW[esi]               ; indexed (byte offset)
+mov ax, arrayW[esi * TYPE arrayW] ; scaled (element number)</code></pre>
+<p>Last element: <code>OFFSET arr + SIZEOF arr - TYPE arr</code>.</p>
+
+<h3 id="loops">Control flow</h3>
+<p><code>LOOP</code> decrements ECX, then jumps if ECX ≠ 0. It changes no flags and reaches only −128…+127 bytes.</p>
+<pre><code>.data
+outerCount DWORD ?
+.code
+    mov ecx, OUTER
+Outer:
+    mov outerCount, ecx    ; save
+    mov ecx, INNER
+Inner:
+    ; body
+    loop Inner
+    mov ecx, outerCount    ; restore
+    loop Outer</code></pre>
+<p>No zero-trip loop exists in the restricted set: design counts to be ≥ 1. Branch-free choice via a table:</p>
+<pre><code>table DWORD OFFSET msgYes, OFFSET msgNo
+sub eax, IDYES
+mov edx, table[eax * TYPE table]
+call WriteString</code></pre>
+
+<h3 id="irvine">Irvine32 quick reference</h3>
+<div class="w"><table><tr><th>Procedure</th><th>In</th><th>Out</th></tr>
+<tr><td>WriteString</td><td>EDX = OFFSET</td><td></td></tr>
+<tr><td>WriteDec/Int/Hex/Bin</td><td>EAX</td><td></td></tr>
+<tr><td>WriteChar</td><td>AL</td><td></td></tr>
+<tr><td>ReadInt/ReadDec/ReadHex</td><td></td><td>EAX</td></tr>
+<tr><td>ReadString</td><td>EDX buf, ECX size</td><td>EAX = count</td></tr>
+<tr><td>Randomize</td><td></td><td>call once</td></tr>
+<tr><td>RandomRange</td><td>EAX = n</td><td>EAX = 0…n−1</td></tr>
+<tr><td>Gotoxy</td><td>DH row, DL col</td><td></td></tr>
+<tr><td>SetTextColor</td><td>EAX = fg + bg*16</td><td></td></tr>
+<tr><td>DumpMem</td><td>ESI, ECX units, EBX unit size</td><td></td></tr>
+<tr><td>MsgBox / MsgBoxAsk</td><td>EDX msg, EBX caption</td><td>Ask: EAX = 6 yes / 7 no</td></tr></table></div>
+<p><b>Register collisions:</b> <code>mov al,' '</code> kills a number in EAX; Gotoxy (DH/DL) vs WriteString (EDX) → set cursor first; RandomRange/ReadInt return in EAX; DumpMem consumes ESI/ECX/EBX; Delay takes EAX.</p>
+
+<h3>Part 1 additions (rest of the guide)</h3>
+<p><b>Extra types:</b> QWORD 8 bytes; REAL4/8/10 = 4/8/10; TBYTE 10; FWORD 6. Syntax: <code>[name] directive init[, init…]</code>, <code>?</code> = uninitialised. <code>junk WORD 5 DUP(?)</code> = 10 bytes. The CPU never remembers whether a value was signed.</p>
+<pre><code>          31                16 15      8 7       0
+EAX  :    |                  |   AH    |   AL    |
+                             |------ AX ---------|</code></pre>
+<p>Roles by convention: EAX accumulator/output, ECX loop counter, ESI/EDI source/destination pointers, EDX string pointer, EBX free for sums.</p>
+
+<p><b>MOV legality</b></p>
+<div class="w"><table><tr><th>Dest ← Source</th><th>OK?</th><th>Example</th></tr>
+<tr><td>reg ← reg / imm / mem</td><td>✅</td><td><code>mov ebx,eax</code> · <code>mov ecx,100</code> · <code>mov eax,total</code></td></tr>
+<tr><td>mem ← reg / imm</td><td>✅</td><td><code>mov total,eax</code> · <code>mov count,25</code></td></tr>
+<tr><td>mem ← mem</td><td>❌</td><td>go through a register</td></tr>
+<tr><td>imm ← anything</td><td>❌</td><td><code>mov 5,eax</code></td></tr>
+<tr><td>sizes differ</td><td>❌</td><td><code>mov al,bx</code></td></tr></table></div>
+<pre><code>mov ax, var1
+xchg ax, var2     ; AX = old var2, var2 = old var1
+mov var1, ax</code></pre>
+<p><code>inc</code>/<code>dec</code>: register or memory, never immediate. Never <code>neg Xval</code> directly in an expression: it changes the variable.</p>
+<p><b>Flag memory lines:</b> 255+1 in a byte: CF=1, ZF=1. 1−2 in a byte: CF=1, SF=1. 127+1: OF=1, SF=1, CF=0. neg −128: OF=1. OF rule: add — same-sign operands, opposite-sign result; sub — operands differ in sign and result sign ≠ first operand.</p>
+<p><b>Pointer step:</b> BYTE <code>inc esi</code>; WORD/DWORD <code>add esi, TYPE arr</code>. Last element: <code>OFFSET arr + (LENGTHOF arr - 1) * TYPE arr</code>. Need <code>PTR</code> when no register fixes the size (<code>inc [esi]</code>, <code>mov [esi],5</code>); not for <code>mov al,[esi]</code>. <code>mov ax, myDouble</code> is an error; <code>mov ax, WORD PTR myDouble</code> reads the low word. All five operators are resolved by the assembler.</p>
+<p><b>Labels and JMP:</b> <code>Name:</code> reserves no memory and is local to the procedure. Forward jump skips code; backward repeats it (endless unless something exits). LOOP: load a non-zero ECX, count from LENGTHOF or a constant, never change ECX in the body. Triangles: <code>mov ecx, ebx</code> with <code>inc ebx</code> per row. Inner body runs OUTER × INNER times. <code>jecxz</code>/<code>cmp-jcc</code> are the proper zero-count fix (see appendix).</p>
+<p><b>Colours:</b> black 0, blue 1, green 2, cyan 3, red 4, magenta 5, brown 6, lightGray 7, gray 8, lightBlue 9, lightGreen 10, lightCyan 11, lightRed 12, lightMagenta 13, yellow 14, white 15. Combined: <code>yellow + (blue * 16)</code>; default <code>lightGray + (black * 16)</code>.</p>
+<p><b>Extra Irvine rows:</b> Crlf/Clrscr/WaitMsg; ReadChar → AL; Delay EAX = ms; DumpRegs. <b>Five collisions:</b> (1) <code>mov al,' '</code> kills EAX → keep running values in EBX/ESI/EDI; (2) Gotoxy DH/DL vs WriteString EDX → cursor first; (3) RandomRange/ReadInt return in EAX → copy out; (4) DumpMem consumes ESI/ECX/EBX; (5) <code>push eax</code>/<code>pop eax</code> around Delay.</p>
+
+<h3 id="pat">9. Pattern library</h3>
+<p><b>9.1 Label then number</b></p>
+<pre><code>mov edx, OFFSET msg
+call WriteString
+mov eax, value
+call WriteDec     ; WriteInt signed, WriteHex hex
+call Crlf</code></pre>
+<p><b>9.2 Visit every element</b></p>
+<pre><code>mov esi, OFFSET arr
+mov ecx, LENGTHOF arr
+L1:
+    mov eax, [esi]        ; ax / al for WORD / BYTE
+    ; ... use EAX ...
+    add esi, TYPE arr
+    loop L1</code></pre>
+<p><b>9.3 Sum:</b> 9.2 with <code>mov ebx,0</code> first and <code>add ebx,[esi]</code> (<code>movzx</code> for BYTE/WORD). <b>9.4 Fill:</b> <code>mov [esi],eax</code> in the loop, then update EAX.</p>
+<p><b>9.5 Reverse into a second array</b></p>
+<pre><code>mov esi, OFFSET src + SIZEOF src - 2   ; last char before null
+mov edi, OFFSET dst
+mov ecx, LENGTHOF src - 1
+L1: mov al, [esi]
+    mov [edi], al
+    dec esi
+    inc edi
+    loop L1</code></pre>
+<p><code>dst BYTE SIZEOF src DUP(0)</code> stays null-terminated: its last byte is never overwritten.</p>
+<p><b>9.6 In-place reverse:</b> two pointers, LENGTHOF / 2 swaps. <b>9.7 Parallel arrays</b> of different sizes: one pointer each, advanced by its own TYPE. <b>9.8 Bytes of a bigger value:</b> <code>[esi]</code>, <code>[esi+1]</code>, <code>[esi+2]</code>, <code>[esi+3]</code>. <b>9.9 Random digit:</b> <code>mov eax,10</code> / <code>call RandomRange</code> / <code>add al,'0'</code>. <b>9.10 Multiply by repeated addition:</b> <code>add ebx, num</code> in a loop run <i>multiplier</i> times.</p>
+
+<h3 id="dbg">10. Debugging and Visual Studio</h3>
+<p>F9 breakpoint, F5 run, F10 step over, F11 step into, Shift+F11 step out. Debug ▸ Windows ▸ Registers / Memory / Watch. Step a loop twice to reveal most bugs. <code>call DumpRegs</code> helps; remove it if the output must be exact.</p>
+<div class="w"><table><tr><th>Message</th><th>Usual cause</th></tr>
+<tr><td>operand must have size</td><td><code>inc [esi]</code>, <code>mov [esi],5</code>: add BYTE/WORD/DWORD PTR</td></tr>
+<tr><td>invalid instruction operands</td><td>mem–mem, size mismatch, or movzx dest smaller than source</td></tr>
+<tr><td>operands must be the same size</td><td><code>mov ax,bl</code>, <code>mov eax,someWord</code></td></tr>
+<tr><td>symbol already defined / syntax error on a variable</td><td>name like an instruction (<code>dec</code>, <code>loop</code>)</td></tr>
+<tr><td>jump destination too far</td><td>LOOP body &gt; 127 bytes</td></tr>
+<tr><td>undefined symbol</td><td>typo, or used before its INCLUDE/declaration</td></tr>
+<tr><td>Program hangs</td><td>ECX=0 at LOOP, ECX clobbered, or JMP to its own label</td></tr>
+<tr><td>Wrong number, no error</td><td>movzx vs movsx, wrong pointer step, wrong Write* (Dec/Int/Hex)</td></tr></table></div>
+
+<h2 id="paper">Part 2 — Practice paper (trace and theory)</h2>
+<p>Attempt on paper first, then expand.</p>
+
+<h3>A1 ⭐⭐ Memory map and trace</h3>
+<pre><code>.data
+a  SBYTE -3, 7
+b  WORD  0A1B2h, 0FFh
+c  DWORD 11223344h
+d  BYTE  "Hi", 0
+e  WORD  3 DUP(2)
+; a at 00404000h, registers start at 0
+mov   ax, WORD PTR c
+mov   bl, BYTE PTR [c+3]
+movzx ecx, b
+movsx edx, a
+movsx esi, b
+mov   edi, LENGTHOF e
+add   edi, SIZEOF e
+mov   bh, [d+1]
+xchg  ax, WORD PTR [c+2]
+mov   ebp, c</code></pre>
+<details><summary>Solution A1</summary>
+<div class="w"><table><tr><th>Var</th><th>Address</th><th>Bytes</th></tr>
+<tr><td>a</td><td>00404000</td><td>FD 07</td></tr><tr><td>b</td><td>00404002</td><td>B2 A1 FF 00</td></tr>
+<tr><td>c</td><td>00404006</td><td>44 33 22 11</td></tr><tr><td>d</td><td>0040400A</td><td>48 69 00</td></tr>
+<tr><td>e</td><td>0040400D</td><td>02 00 02 00 02 00</td></tr></table></div>
+<p>AX=3344h → BL=11h → ECX=0000A1B2h → EDX=FFFFFFFDh → ESI=FFFFA1B2h → EDI=3+6=<b>9</b> → BH=69h so EBX=00006911h → xchg: AX=1122h, c becomes 33443344h → EBP=<b>33443344h</b>. Final EAX=00001122h.</p>
+<p>Traps: step 9 changes memory, so step 10 sees it; step 8 changes BH only.</p></details>
+
+<h3>A2 ⭐⭐ Flags table</h3>
+<p>Rows: (1) <code>mov al,7Fh; add al,1</code> (2) <code>mov ax,8000h; sub ax,1</code> (3) <code>mov al,0FFh; add al,1; mov bl,0; dec bl</code> (4) <code>mov al,-128; neg al</code> (5) <code>mov ax,3000h; sub ax,5000h</code> (6) <code>mov al,0F0h; add al,20h</code></p>
+<details><summary>Solution A2</summary>
+<div class="w"><table><tr><th>Row</th><th>Result</th><th>CF</th><th>ZF</th><th>SF</th><th>OF</th><th>AF</th><th>PF</th></tr>
+<tr><td>1</td><td>80h</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>2</td><td>7FFFh</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>3</td><td>BL=FFh</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>4</td><td>80h</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>5</td><td>E000h</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>6</td><td>10h</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></table></div>
+<p>Row 3 is the INC/DEC trap: CF stays 1 from the add.</p></details>
+
+<h3>A3 ⭐ Spot the error</h3>
+<pre><code> 1 mov ax, b1          8 mov eax, OFFSET d1
+ 2 mov b1, b2          9 sub d1, w1
+ 3 movzx w1, b1       10 mov 5, eax
+ 4 movzx eax, w1      11 neg 10
+ 5 movsx ax, d1       12 mov ds, 0
+ 6 xchg b1, 5         13 add w1, 100000h
+ 7 inc [esi]</code></pre>
+<details><summary>Solution A3</summary>
+<p>Legal: 4 and 8 only. 1 size mismatch (<code>movzx ax,b1</code>). 2 mem–mem. 3 movzx dest must be a register. 5 dest smaller than source (<code>mov ax, WORD PTR d1</code>). 6 xchg has no immediate. 7 needs <code>BYTE PTR</code>. 9 size mismatch (<code>movzx eax,w1</code> then <code>sub d1,eax</code>). 10 immediate as destination. 11 neg needs reg/mem. 12 immediate into segment register. 13 100000h doesn't fit 16 bits.</p></details>
+
+<h3>A4 ⭐⭐ Operator values</h3>
+<p>Give LENGTHOF/TYPE/SIZEOF for <code>p, q, r, s, t, u</code> (table in Operators above), plus <code>ListSize</code>, <code>ListLen</code>, <code>m3*4</code>, <code>m4*4</code> for <code>list WORD 1000h,2000h,3000h</code>.</p>
+<details><summary>Solution A4</summary><p>ListSize = 6 bytes, ListLen = 3, m3*4 = 14, m4*4 = 20. Note <code>u</code> has LENGTHOF 1: a second <code>WORD</code> line is a separate unnamed declaration.</p></details>
+</main></body></html>

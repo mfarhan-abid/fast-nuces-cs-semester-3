@@ -1,0 +1,2088 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}</style><style>:root{color-scheme:light dark;--md-bg:#fff;--md-text:rgba(0,0,0,.8);--md-muted:rgba(0,0,0,.6);--md-fill:rgba(0,0,0,.04);--md-fill-strong:rgba(0,0,0,.06);--md-rule:rgba(0,0,0,.1);--md-rule-strong:rgba(0,0,0,.16);--md-link:hsl(210 100% 45%)}@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){--md-bg:#0d0d0d;--md-text:rgba(255,255,255,.85);--md-muted:rgba(255,255,255,.6);--md-fill:rgba(255,255,255,.06);--md-fill-strong:rgba(255,255,255,.09);--md-rule:rgba(255,255,255,.14);--md-rule-strong:rgba(255,255,255,.22);--md-link:hsl(210 100% 72%)}}:root[data-theme="dark"]{color-scheme:dark;--md-bg:#0d0d0d;--md-text:rgba(255,255,255,.85);--md-muted:rgba(255,255,255,.6);--md-fill:rgba(255,255,255,.06);--md-fill-strong:rgba(255,255,255,.09);--md-rule:rgba(255,255,255,.14);--md-rule-strong:rgba(255,255,255,.22);--md-link:hsl(210 100% 72%)}:root[data-theme="light"]{color-scheme:light}@media print{:root,:root[data-theme="dark"]{color-scheme:light;--md-bg:#fff;--md-text:rgba(0,0,0,.8);--md-muted:rgba(0,0,0,.6);--md-fill:rgba(0,0,0,.04);--md-fill-strong:rgba(0,0,0,.06);--md-rule:rgba(0,0,0,.1);--md-rule-strong:rgba(0,0,0,.16);--md-link:hsl(210 100% 45%)}}body{background:var(--md-bg);color:var(--md-text);max-width:720px;margin:0 auto;padding:32px;display:flex;flex-direction:column;gap:10px;font:14px/1.55 -apple-system,BlinkMacSystemFont,'SF Pro','Segoe UI',sans-serif;overflow-wrap:break-word}body>:first-child{margin-top:0}h1,h2,h3,h4,h5,h6{margin:6px 0 0;line-height:1.25;font-weight:600;text-wrap:balance}h1{font-size:1.35em}h2{font-size:1.15em;color:var(--md-muted)}h3,h4,h5,h6{font-size:1em}p,ul,ol,blockquote,table,pre,hr{margin:0}strong{font-weight:600}a{color:var(--md-link);text-decoration:none}a:hover{text-decoration:underline}ul,ol{display:flex;flex-direction:column;gap:6px;padding-left:22px}ul{list-style:disc}ol{list-style:decimal}:is(li,td,th)>*+:is(p,ul,ol,blockquote){margin-top:6px}blockquote{display:flex;flex-direction:column;gap:10px;border-left:2px solid var(--md-rule);padding-left:10px;color:var(--md-muted)}:not(pre)>code{background:var(--md-fill);padding:1px 3px;border-radius:4px;font:.92em 'SF Mono',ui-monospace,Menlo,Consolas,monospace}a>code{background:none;color:inherit}pre{background:var(--md-fill);padding:10px 12px;border-radius:6px;overflow-x:auto;font:12px/1.5 'SF Mono',ui-monospace,Menlo,Consolas,monospace;margin-block:4px}pre code{background:none;padding:0;font:inherit}table{width:100%;border-collapse:separate;border-spacing:2px;font:inherit}th,td{padding:6px 8px;border-radius:3px;text-align:left;vertical-align:top}th{background:var(--md-fill-strong);font-weight:600}td{background:var(--md-fill)}:is(th,td) :not(pre)>code{background:transparent}hr{border:0;border-top:1px solid var(--md-rule-strong);margin-block:10px}img{max-width:100%;height:auto;border-radius:4px}</style>
+</head><body>
+<h1>DSA Practice Workbook (C++)</h1>
+<p>Questions are followed by their solutions at the end of each part. All code uses plain arrays and pointers (no <code>std::vector</code>) and assumes <code>#include &lt;bits/stdc++.h&gt;</code> and <code>using namespace std;</code>.</p>
+<hr>
+<h2>Part A: Sorting and Binary Search</h2>
+<h3>Questions</h3>
+<p><strong>A1. Boutique Hanger System</strong></p>
+<p>Hammad runs a boutique with <code>n</code> customers. Each customer has a <code>name</code> (string), an order <code>day</code> and an order <code>month</code>.</p>
+<ul>
+<li>Sort the customers by order date, earliest first (compare the month first, then the day).</li>
+<li>If two customers have the same date, the one with the <strong>longer name</strong> is served first.</li>
+<li>After sorting, give hanger numbers <code>1..n</code> in the order customers are served.</li>
+<li>Write <code>findHanger(name)</code> that uses <strong>binary search</strong> and returns that customer's hanger number, or <code>-1</code> if the name does not exist.</li>
+<li>Bubble sort is not allowed. Names are unique.</li>
+</ul>
+<p>Example: <code>Mubeen 9/9, Ali 1/9, Shaheer 15/9, Sadiq 8/9, Romaan 20/9</code> is served in the order Ali, Sadiq, Mubeen, Shaheer, Romaan, so <code>findHanger(&quot;Mubeen&quot;)</code> is <code>3</code> and <code>findHanger(&quot;Zed&quot;)</code> is <code>-1</code>.</p>
+<p>Think about this: binary search only works on data sorted by the key you search. The array is sorted by date, not by name. What will you do about that?</p>
+<p><strong>A2. Assignment Deadlines (Selection Sort and First-Occurrence Search)</strong></p>
+<p>Each assignment has a <code>name</code> (one character) and a <code>due</code> day number. Several assignments can share the same due day.</p>
+<ul>
+<li>Sort the assignments in <strong>descending</strong> order of due day using <strong>selection sort</strong>.</li>
+<li>Write a binary search that returns the position of the <strong>first</strong> assignment (lowest index) with a given due day, or <code>-1</code> if none has it.</li>
+<li>Answer in words and with an input: is your selection sort <strong>stable</strong>? Give a small input that proves your answer.</li>
+</ul>
+<p>Example: <code>A:9, B:7, C:5, D:15, E:2</code> sorts to <code>D A B C E</code>. The first position of due day 7 is <code>2</code>. The first position of due day 8 is <code>-1</code>.</p>
+<p><strong>A3. Replace Values by Rank</strong></p>
+<p>An array holds integers in the range <code>[0, 1000]</code>. Replace every element with its <strong>rank</strong>:</p>
+<ul>
+<li>The smallest distinct value gets rank <code>0</code>, the next larger distinct value gets rank <code>1</code>, and so on (dense ranking, no gaps).</li>
+<li>Equal values get the same rank.</li>
+<li>Your solution must run in <code>O(n + 1000)</code> and must not use any comparison-based sort.</li>
+</ul>
+<p>Example: <code>{12, 5, 8, 5, 15, 8}</code> becomes <code>{2, 0, 1, 0, 3, 1}</code>.</p>
+<p>State your assumption (dense ranking) clearly before the code.</p>
+<p><strong>A4. Frequency Sort Against a Second Array</strong></p>
+<p>You are given array <code>a</code> (size <code>n</code>) and array <code>b</code> (size <code>m</code>).</p>
+<ul>
+<li>Elements of <code>a</code> that also appear in <code>b</code> must come first, ordered by their <strong>frequency in <code>a</code></strong>, highest first.</li>
+<li>If two such values have the same frequency, the one that appeared <strong>earlier in <code>a</code></strong> comes first.</li>
+<li>Elements of <code>a</code> that are not in <code>b</code> come after, in their original order.</li>
+</ul>
+<p>Example: <code>a = {5,3,5,2,3,4,2}</code>, <code>b = {3,5,2}</code> gives <code>{5,5,3,3,2,2,4}</code>. With <code>b = {5,2}</code> the answer is <code>{5,5,2,2,3,3,4}</code>.</p>
+<p><strong>A5. Shell Sort: Trace and Code</strong></p>
+<ol>
+<li>By hand, trace Shell sort with the gap sequence <code>n/2, n/4, ..., 1</code> on <code>{23, 12, 1, 8, 34, 54, 2, 3}</code>. Write the whole array after finishing each gap.</li>
+<li>Write the program. Print the array after each gap, and count the total number of <strong>comparisons</strong> and <strong>element shifts</strong>.</li>
+<li>Check that the program's output matches your hand trace.</li>
+<li>Explain in one sentence why Shell sort is usually faster than plain insertion sort.</li>
+</ol>
+<p><strong>A6. Comb Sort: Trace and Termination</strong></p>
+<p>Implement comb sort with shrink factor <code>1.3</code> (the gap starts at <code>n</code> and is divided by 1.3 each pass, never below 1).</p>
+<ul>
+<li>Print the array after every pass and return the number of passes.</li>
+<li>Run it on the reversed array <code>{10, 9, 8, 7, 6, 5, 4, 3, 2, 1}</code>.</li>
+<li>State the exact loop-termination condition, and explain why testing only <code>gap == 1</code> is not enough to stop.</li>
+</ul>
+<p><strong>A7. Sort by Increasing Frequency</strong></p>
+<p>Sort an array so that values with a <strong>lower frequency come first</strong>. Values with the <strong>same frequency</strong> are placed in <strong>decreasing</strong> order of value. You may not use <code>std::sort</code>. Use plain arrays only.</p>
+<p>Examples: <code>{1,1,2,2,2,3}</code> gives <code>{3,1,1,2,2,2}</code>. <code>{2,3,1,3,2}</code> gives <code>{1,3,3,2,2}</code>.</p>
+<p><strong>A8. Pancake Sorting</strong></p>
+<p>The only allowed operation is a <strong>prefix reversal</strong>: pick <code>k</code> and reverse the first <code>k</code> elements. Produce a list of <code>k</code> values (the flips) that sorts the array in ascending order. Any valid sequence of at most <code>2n</code> flips is accepted. Print the flips and the final array.</p>
+<p>Example input: <code>{3, 2, 4, 1}</code>.</p>
+<p><strong>A9. Search in a Rotated Sorted Array</strong></p>
+<p>A sorted array of <strong>distinct</strong> integers was rotated at an unknown pivot (for example <code>{0,1,2,4,5,6,7}</code> became <code>{4,5,6,7,0,1,2}</code>).</p>
+<ol>
+<li>Find the index of a given <code>target</code>, or <code>-1</code>, in <code>O(log n)</code>.</li>
+<li>Find the index of the <strong>minimum</strong> element in <code>O(log n)</code>.</li>
+</ol>
+<p><strong>A10. Merge Overlapping Intervals</strong></p>
+<p>You are given <code>n</code> intervals <code>[start, end]</code>. Merge all intervals that overlap and return the merged list. Write your own insertion sort to order the intervals by start time before merging.</p>
+<p>Example: <code>[1,3] [8,10] [2,6] [15,18]</code> becomes <code>[1,6] [8,10] [15,18]</code>.</p>
+<hr>
+<h3>Solutions</h3>
+<h4>Solution A1: Boutique Hanger System</h4>
+<p><strong>Approach.</strong> Sort once by date to assign hangers. Make a second copy sorted by name, because binary search needs the array ordered by the search key.</p>
+<p><strong>Algorithm.</strong></p>
+<ol>
+<li>Insertion sort with the comparator <code>servedBefore</code> (month, then day, then longer name first).</li>
+<li>Assign <code>hanger = i + 1</code> after sorting.</li>
+<li>Copy the array and insertion sort the copy by name.</li>
+<li>Binary search the copy on <code>name</code> and return the stored hanger.</li>
+</ol>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">struct Cust { string name; int day, month, hanger; };
+
+bool servedBefore(const Cust&amp; a, const Cust&amp; b) {
+    if (a.month != b.month) return a.month &lt; b.month;
+    if (a.day != b.day) return a.day &lt; b.day;
+    return a.name.size() &gt; b.name.size();      // longer name first
+}
+bool nameLess(const Cust&amp; a, const Cust&amp; b) { return a.name &lt; b.name; }
+
+void insertionSort(Cust c[], int n, bool (*before)(const Cust&amp;, const Cust&amp;)) {
+    for (int i = 1; i &lt; n; i++) {
+        Cust key = c[i];
+        int j = i - 1;
+        while (j &gt;= 0 &amp;&amp; before(key, c[j])) { c[j + 1] = c[j]; j--; }
+        c[j + 1] = key;
+    }
+}
+
+int findHanger(Cust byName[], int n, const string&amp; name) {
+    int lo = 0, hi = n - 1;
+    while (lo &lt;= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (byName[mid].name == name) return byName[mid].hanger;
+        if (byName[mid].name &lt; name) lo = mid + 1; else hi = mid - 1;
+    }
+    return -1;
+}
+
+int main() {
+    Cust c[5] = {{&#34;Mubeen&#34;,9,9,0},{&#34;Ali&#34;,1,9,0},{&#34;Shaheer&#34;,15,9,0},{&#34;Sadiq&#34;,8,9,0},{&#34;Romaan&#34;,20,9,0}};
+    insertionSort(c, 5, servedBefore);
+    for (int i = 0; i &lt; 5; i++) c[i].hanger = i + 1;
+    Cust byName[5];
+    for (int i = 0; i &lt; 5; i++) byName[i] = c[i];
+    insertionSort(byName, 5, nameLess);
+    cout &lt;&lt; findHanger(byName, 5, &#34;Mubeen&#34;) &lt;&lt; &#39; &#39; &lt;&lt; findHanger(byName, 5, &#34;Zed&#34;) &lt;&lt; &#39;\n&#39;;
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">3 -1
+
+</code></pre>
+<p><strong>Complexity.</strong> Sorting <code>O(n^2)</code>, each search <code>O(log n)</code>.</p>
+<h4>Solution A2: Assignment Deadlines</h4>
+<p><strong>Approach.</strong> In a descending array, a hit at <code>mid</code> is not final: store it and keep searching the left half to find the first occurrence. Selection sort is <strong>not stable</strong>, because it swaps an element across a long distance and can jump it over an equal element.</p>
+<p><strong>Algorithm.</strong></p>
+<ol>
+<li>For each position <code>i</code>, find the index of the maximum in <code>i..n-1</code> and swap it into position <code>i</code>.</li>
+<li>Binary search: on a hit, record <code>ans = mid</code> and set <code>hi = mid - 1</code>.</li>
+<li>If <code>a[mid].due &gt; due</code> move right (<code>lo = mid + 1</code>), otherwise move left (descending order).</li>
+</ol>
+<p><strong>Stability proof input.</strong> <code>{B:5, C:5, A:7}</code>. The first pass swaps <code>B</code> with <code>A</code>, which moves <code>B</code> behind <code>C</code>. The output order is <code>A C B</code>, so <code>B</code> and <code>C</code> (equal keys) changed their relative order. The program below prints this.</p>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">struct Asg { char name; int due; };
+
+void selectionSortDesc(Asg a[], int n) {
+    for (int i = 0; i &lt; n - 1; i++) {
+        int mx = i;
+        for (int j = i + 1; j &lt; n; j++) if (a[j].due &gt; a[mx].due) mx = j;
+        swap(a[i], a[mx]);
+    }
+}
+
+int firstPosDesc(Asg a[], int n, int due) {
+    int lo = 0, hi = n - 1, ans = -1;
+    while (lo &lt;= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (a[mid].due == due) { ans = mid; hi = mid - 1; }   // keep looking left
+        else if (a[mid].due &gt; due) lo = mid + 1;
+        else hi = mid - 1;
+    }
+    return ans;
+}
+
+int main() {
+    Asg a[5] = {{&#39;A&#39;,9},{&#39;B&#39;,7},{&#39;C&#39;,5},{&#39;D&#39;,15},{&#39;E&#39;,2}};
+    selectionSortDesc(a, 5);
+    for (int i = 0; i &lt; 5; i++) cout &lt;&lt; a[i].name &lt;&lt; &#39; &#39;;
+    cout &lt;&lt; &#39;\n&#39; &lt;&lt; firstPosDesc(a, 5, 7) &lt;&lt; &#39; &#39; &lt;&lt; firstPosDesc(a, 5, 8) &lt;&lt; &#39;\n&#39;;
+
+    Asg t[3] = {{&#39;B&#39;,5},{&#39;C&#39;,5},{&#39;A&#39;,7}};                     // stability test
+    selectionSortDesc(t, 3);
+    for (int i = 0; i &lt; 3; i++) cout &lt;&lt; t[i].name &lt;&lt; &#39; &#39;;
+    cout &lt;&lt; &#39;\n&#39;;
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">D A B C E 
+2 -1
+A C B 
+
+</code></pre>
+<p><strong>Complexity.</strong> Sort <code>O(n^2)</code>, search <code>O(log n)</code>.</p>
+<h4>Solution A3: Replace Values by Rank</h4>
+<p><strong>Approach.</strong> Mark which values occur, then walk the value range <code>0..1000</code> in order and hand out ranks to the marked values. That is counting sort logic, so no comparison sort is needed.</p>
+<p><strong>Algorithm.</strong></p>
+<ol>
+<li><code>present[v] = true</code> for every value in the array.</li>
+<li>For <code>v = 0..1000</code>, if <code>present[v]</code>, set <code>rk[v] = r</code> and increase <code>r</code>.</li>
+<li>Replace each <code>a[i]</code> with <code>rk[a[i]]</code>.</li>
+</ol>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">void rankReplace(int a[], int n) {
+    bool present[1001] = {false};
+    int rk[1001];
+    for (int i = 0; i &lt; n; i++) present[a[i]] = true;
+    int r = 0;
+    for (int v = 0; v &lt;= 1000; v++) if (present[v]) rk[v] = r++;
+    for (int i = 0; i &lt; n; i++) a[i] = rk[a[i]];
+}
+
+int main() {
+    int a[6] = {12, 5, 8, 5, 15, 8};
+    rankReplace(a, 6);
+    for (int i = 0; i &lt; 6; i++) cout &lt;&lt; a[i] &lt;&lt; &#39; &#39;;
+    cout &lt;&lt; &#39;\n&#39;;
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">2 0 1 0 3 1 
+
+</code></pre>
+<p><strong>Complexity.</strong> Time <code>O(n + 1000)</code>, extra space <code>O(1000)</code>.</p>
+<h4>Solution A4: Frequency Sort Against a Second Array</h4>
+<p><strong>Approach.</strong> Count each distinct value of <code>a</code> in order of first appearance, keep only the values present in <code>b</code>, then insertion sort them by count with a <strong>strict</strong> <code>&lt;</code> so that equal counts keep their first-appearance order (this is what makes it stable). Finally append the leftovers.</p>
+<p><strong>Algorithm.</strong></p>
+<ol>
+<li>Build <code>val[]</code> (distinct values in first-appearance order) and <code>cnt[]</code> (their counts).</li>
+<li>Copy into <code>v[]</code>, <code>c[]</code> only the values found in <code>b</code>.</li>
+<li>Insertion sort <code>v[]</code>, <code>c[]</code> by <code>c</code> descending, shifting only while <code>c[j] &lt; key</code>.</li>
+<li>Write each value <code>c</code> times to <code>out[]</code>, then append the elements of <code>a</code> that are not in <code>b</code>.</li>
+</ol>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">bool inArr(int x, int arr[], int len) {
+    for (int i = 0; i &lt; len; i++) if (arr[i] == x) return true;
+    return false;
+}
+
+int freqSort(int a[], int n, int b[], int m, int out[]) {    // returns output length
+    int val[100], cnt[100], d = 0;
+    for (int i = 0; i &lt; n; i++) {
+        int k = -1;
+        for (int j = 0; j &lt; d; j++) if (val[j] == a[i]) { k = j; break; }
+        if (k &lt; 0) { val[d] = a[i]; cnt[d] = 1; d++; } else cnt[k]++;
+    }
+    int v[100], c[100], s = 0;
+    for (int i = 0; i &lt; d; i++)
+        if (inArr(val[i], b, m)) { v[s] = val[i]; c[s] = cnt[i]; s++; }
+    for (int i = 1; i &lt; s; i++) {
+        int kv = v[i], kc = c[i], j = i - 1;
+        while (j &gt;= 0 &amp;&amp; c[j] &lt; kc) { v[j + 1] = v[j]; c[j + 1] = c[j]; j--; }   // strict: stable
+        v[j + 1] = kv; c[j + 1] = kc;
+    }
+    int len = 0;
+    for (int i = 0; i &lt; s; i++) for (int t = 0; t &lt; c[i]; t++) out[len++] = v[i];
+    for (int i = 0; i &lt; n; i++) if (!inArr(a[i], b, m)) out[len++] = a[i];
+    return len;
+}
+
+int main() {
+    int a[7] = {5, 3, 5, 2, 3, 4, 2}, out[100];
+    int b1[3] = {3, 5, 2}, b2[2] = {5, 2};
+    int len = freqSort(a, 7, b1, 3, out);
+    for (int i = 0; i &lt; len; i++) cout &lt;&lt; out[i] &lt;&lt; &#39; &#39;;
+    cout &lt;&lt; &#39;\n&#39;;
+    len = freqSort(a, 7, b2, 2, out);
+    for (int i = 0; i &lt; len; i++) cout &lt;&lt; out[i] &lt;&lt; &#39; &#39;;
+    cout &lt;&lt; &#39;\n&#39;;
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">5 5 3 3 2 2 4 
+5 5 2 2 3 3 4 
+
+</code></pre>
+<p><strong>Complexity.</strong> <code>O(n * d + d^2)</code> where <code>d</code> is the number of distinct values.</p>
+<h4>Solution A5: Shell Sort</h4>
+<p><strong>Approach.</strong> For each gap, run an insertion sort on elements that are <code>gap</code> apart. After a gap finishes, the array is &quot;gap-sorted&quot;. The last pass (gap 1) is a normal insertion sort, but on an almost-sorted array, which is why it is fast.</p>
+<p><strong>Algorithm.</strong></p>
+<ol>
+<li><code>gap = n / 2</code>, then halve it until it reaches 0.</li>
+<li>For <code>i = gap..n-1</code>, save <code>tmp = a[i]</code> and shift larger elements <code>gap</code> positions right.</li>
+<li>Count every comparison and every shift. Print the array after each gap.</li>
+</ol>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">void shellSort(int a[], int n) {
+    long cmp = 0, mv = 0;
+    for (int gap = n / 2; gap &gt; 0; gap /= 2) {
+        for (int i = gap; i &lt; n; i++) {
+            int tmp = a[i], j = i;
+            while (j &gt;= gap) {
+                cmp++;
+                if (a[j - gap] &gt; tmp) { a[j] = a[j - gap]; mv++; j -= gap; }
+                else break;
+            }
+            a[j] = tmp;
+        }
+        cout &lt;&lt; &#34;gap &#34; &lt;&lt; gap &lt;&lt; &#34;: &#34;;
+        for (int i = 0; i &lt; n; i++) cout &lt;&lt; a[i] &lt;&lt; &#39; &#39;;
+        cout &lt;&lt; &#39;\n&#39;;
+    }
+    cout &lt;&lt; &#34;comparisons=&#34; &lt;&lt; cmp &lt;&lt; &#34; shifts=&#34; &lt;&lt; mv &lt;&lt; &#39;\n&#39;;
+}
+
+int main() {
+    int a[8] = {23, 12, 1, 8, 34, 54, 2, 3};
+    shellSort(a, 8);
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">gap 4: 23 12 1 3 34 54 2 8 
+gap 2: 1 3 2 8 23 12 34 54 
+gap 1: 1 2 3 8 12 23 34 54 
+comparisons=23 shifts=9
+
+</code></pre>
+<p><strong>Complexity.</strong> Depends on the gap sequence. With <code>n/2, n/4, ...</code> the worst case is <code>O(n^2)</code>; in practice it is much faster than insertion sort.</p>
+<h4>Solution A6: Comb Sort</h4>
+<p><strong>Approach.</strong> Comb sort is bubble sort with a shrinking gap, which removes small values near the end quickly. The loop must continue while <code>gap &gt; 1</code> <strong>or</strong> the last pass swapped something. With <code>gap == 1</code> and no swaps, the array is proven sorted because that pass is a bubble pass. A pass with gap greater than 1 and no swaps proves nothing, since larger gaps only roughly sort.</p>
+<p><strong>Algorithm.</strong></p>
+<ol>
+<li><code>gap = n</code>, <code>swapped = true</code>.</li>
+<li>While <code>gap &gt; 1 || swapped</code>: shrink <code>gap = max(1, gap / 1.3)</code>, set <code>swapped = false</code>.</li>
+<li>Compare <code>a[i]</code> with <code>a[i + gap]</code> for all valid <code>i</code>, swap if out of order, set <code>swapped = true</code>.</li>
+<li>Print the array and count the pass.</li>
+</ol>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">int combSort(int a[], int n) {
+    int gap = n, pass = 0;
+    bool swapped = true;
+    while (gap &gt; 1 || swapped) {
+        gap = max(1, (int)(gap / 1.3));
+        swapped = false;
+        pass++;
+        for (int i = 0; i + gap &lt; n; i++)
+            if (a[i] &gt; a[i + gap]) { swap(a[i], a[i + gap]); swapped = true; }
+        cout &lt;&lt; &#34;pass &#34; &lt;&lt; pass &lt;&lt; &#34; (gap &#34; &lt;&lt; gap &lt;&lt; &#34;): &#34;;
+        for (int i = 0; i &lt; n; i++) cout &lt;&lt; a[i] &lt;&lt; &#39; &#39;;
+        cout &lt;&lt; &#39;\n&#39;;
+    }
+    return pass;
+}
+
+int main() {
+    int a[10] = {10, 9, 8, 7, 6, 5, 4, 3, 2, 1};
+    int passes = combSort(a, 10);
+    cout &lt;&lt; &#34;passes = &#34; &lt;&lt; passes &lt;&lt; &#39;\n&#39;;
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">pass 1 (gap 7): 3 2 1 7 6 5 4 10 9 8 
+pass 2 (gap 5): 3 2 1 7 6 5 4 10 9 8 
+pass 3 (gap 3): 3 2 1 4 6 5 7 10 9 8 
+pass 4 (gap 2): 1 2 3 4 6 5 7 8 9 10 
+pass 5 (gap 1): 1 2 3 4 5 6 7 8 9 10 
+pass 6 (gap 1): 1 2 3 4 5 6 7 8 9 10 
+passes = 6
+
+</code></pre>
+<p><strong>Complexity.</strong> Average about <code>O(n log n)</code>, worst case <code>O(n^2)</code>.</p>
+<h4>Solution A7: Sort by Increasing Frequency</h4>
+<p><strong>Approach.</strong> Build <code>(value, count)</code> pairs, then insertion sort the pairs with a two-key rule. The key moves ahead of <code>j</code> when <code>j</code> has the higher count, or an equal count and the smaller value.</p>
+<p><strong>Algorithm.</strong></p>
+<ol>
+<li>Count distinct values into <code>v[]</code> and <code>c[]</code>.</li>
+<li>Insertion sort: shift while <code>c[j] &gt; kc</code> or (<code>c[j] == kc</code> and <code>v[j] &lt; kv</code>).</li>
+<li>Expand each value <code>c[i]</code> times into <code>out[]</code>.</li>
+</ol>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">int freqAsc(int a[], int n, int out[]) {
+    int v[100], c[100], m = 0;
+    for (int i = 0; i &lt; n; i++) {
+        int k = -1;
+        for (int j = 0; j &lt; m; j++) if (v[j] == a[i]) { k = j; break; }
+        if (k &lt; 0) { v[m] = a[i]; c[m] = 1; m++; } else c[k]++;
+    }
+    for (int i = 1; i &lt; m; i++) {
+        int kv = v[i], kc = c[i], j = i - 1;
+        while (j &gt;= 0 &amp;&amp; (c[j] &gt; kc || (c[j] == kc &amp;&amp; v[j] &lt; kv))) {
+            v[j + 1] = v[j]; c[j + 1] = c[j]; j--;
+        }
+        v[j + 1] = kv; c[j + 1] = kc;
+    }
+    int len = 0;
+    for (int i = 0; i &lt; m; i++) for (int t = 0; t &lt; c[i]; t++) out[len++] = v[i];
+    return len;
+}
+
+int main() {
+    int x[6] = {1, 1, 2, 2, 2, 3}, y[5] = {2, 3, 1, 3, 2}, out[100];
+    int len = freqAsc(x, 6, out);
+    for (int i = 0; i &lt; len; i++) cout &lt;&lt; out[i] &lt;&lt; &#39; &#39;;
+    cout &lt;&lt; &#39;\n&#39;;
+    len = freqAsc(y, 5, out);
+    for (int i = 0; i &lt; len; i++) cout &lt;&lt; out[i] &lt;&lt; &#39; &#39;;
+    cout &lt;&lt; &#39;\n&#39;;
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">3 1 1 2 2 2 
+1 3 3 2 2 
+
+</code></pre>
+<p><strong>Complexity.</strong> <code>O(n * d + d^2)</code> for <code>d</code> distinct values.</p>
+<h4>Solution A8: Pancake Sorting</h4>
+<p><strong>Approach.</strong> This is selection sort where each &quot;swap&quot; costs at most two flips. For each size from <code>n</code> down to 2: flip the maximum to the front, then flip it into position <code>size - 1</code>. That fixes one element per round, so at most <code>2n</code> flips.</p>
+<p><strong>Algorithm.</strong></p>
+<ol>
+<li>For <code>size = n..2</code>, find the index <code>mx</code> of the maximum in <code>a[0..size-1]</code>.</li>
+<li>If <code>mx == size - 1</code>, it is already in place, so continue.</li>
+<li>If <code>mx &gt; 0</code>, flip the first <code>mx + 1</code> elements and record <code>mx + 1</code>.</li>
+<li>Flip the first <code>size</code> elements and record <code>size</code>.</li>
+</ol>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">void flip(int a[], int k) {                       // reverse the first k elements
+    for (int i = 0, j = k - 1; i &lt; j; i++, j--) swap(a[i], a[j]);
+}
+
+int pancake(int a[], int n, int res[]) {          // returns number of flips
+    int cnt = 0;
+    for (int size = n; size &gt; 1; size--) {
+        int mx = 0;
+        for (int i = 0; i &lt; size; i++) if (a[i] &gt; a[mx]) mx = i;
+        if (mx == size - 1) continue;
+        if (mx &gt; 0) { flip(a, mx + 1); res[cnt++] = mx + 1; }
+        flip(a, size); res[cnt++] = size;
+    }
+    return cnt;
+}
+
+int main() {
+    int a[4] = {3, 2, 4, 1}, res[20];
+    int cnt = pancake(a, 4, res);
+    cout &lt;&lt; &#34;flips: &#34;;
+    for (int i = 0; i &lt; cnt; i++) cout &lt;&lt; res[i] &lt;&lt; &#39; &#39;;
+    cout &lt;&lt; &#34;\nsorted: &#34;;
+    for (int i = 0; i &lt; 4; i++) cout &lt;&lt; a[i] &lt;&lt; &#39; &#39;;
+    cout &lt;&lt; &#39;\n&#39;;
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">flips: 3 4 2 3 2 
+sorted: 1 2 3 4 
+
+</code></pre>
+<p><strong>Complexity.</strong> <code>O(n^2)</code> time, at most <code>2n</code> flips.</p>
+<h4>Solution A9: Rotated Sorted Array</h4>
+<p><strong>Approach.</strong> In any range <code>[lo, hi]</code>, at least one half is sorted. Find the sorted half, check whether the target lies inside it, and discard the other half. For the minimum, compare <code>a[mid]</code> with <code>a[hi]</code>: if <code>a[mid]</code> is bigger, the minimum is to the right of <code>mid</code>.</p>
+<p><strong>Algorithm (search).</strong></p>
+<ol>
+<li>If <code>a[mid] == t</code>, return <code>mid</code>.</li>
+<li>If <code>a[lo] &lt;= a[mid]</code>, the left half is sorted: if <code>a[lo] &lt;= t &lt; a[mid]</code> go left, else go right.</li>
+<li>Otherwise the right half is sorted: if <code>a[mid] &lt; t &lt;= a[hi]</code> go right, else go left.</li>
+</ol>
+<p><strong>Algorithm (minimum).</strong> While <code>lo &lt; hi</code>: if <code>a[mid] &gt; a[hi]</code> then <code>lo = mid + 1</code>, else <code>hi = mid</code>. The answer is <code>lo</code>.</p>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">int searchRotated(int a[], int n, int t) {
+    int lo = 0, hi = n - 1;
+    while (lo &lt;= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (a[mid] == t) return mid;
+        if (a[lo] &lt;= a[mid]) {                       // left half sorted
+            if (a[lo] &lt;= t &amp;&amp; t &lt; a[mid]) hi = mid - 1; else lo = mid + 1;
+        } else {                                     // right half sorted
+            if (a[mid] &lt; t &amp;&amp; t &lt;= a[hi]) lo = mid + 1; else hi = mid - 1;
+        }
+    }
+    return -1;
+}
+
+int minIndex(int a[], int n) {
+    int lo = 0, hi = n - 1;
+    while (lo &lt; hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (a[mid] &gt; a[hi]) lo = mid + 1; else hi = mid;
+    }
+    return lo;
+}
+
+int main() {
+    int a[7] = {4, 5, 6, 7, 0, 1, 2};
+    cout &lt;&lt; searchRotated(a, 7, 0) &lt;&lt; &#39; &#39; &lt;&lt; searchRotated(a, 7, 3) &lt;&lt; &#39; &#39; &lt;&lt; minIndex(a, 7) &lt;&lt; &#39;\n&#39;;
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">4 -1 4
+
+</code></pre>
+<p><strong>Complexity.</strong> <code>O(log n)</code> for both.</p>
+<h4>Solution A10: Merge Overlapping Intervals</h4>
+<p><strong>Approach.</strong> After sorting by start, an interval either overlaps the last merged interval (extend its end using <code>max</code>) or starts a new merged interval.</p>
+<p><strong>Algorithm.</strong></p>
+<ol>
+<li>Insertion sort the intervals by <code>s</code>.</li>
+<li>Put the first interval into the result.</li>
+<li>For each next interval <code>x</code>: if <code>x.s &gt; last.e</code>, append it; otherwise set <code>last.e = max(last.e, x.e)</code>.</li>
+</ol>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">struct Iv { int s, e; };
+
+int mergeIntervals(Iv v[], int n, Iv r[]) {          // returns number of merged intervals
+    for (int i = 1; i &lt; n; i++) {
+        Iv key = v[i];
+        int j = i - 1;
+        while (j &gt;= 0 &amp;&amp; v[j].s &gt; key.s) { v[j + 1] = v[j]; j--; }
+        v[j + 1] = key;
+    }
+    int m = 0;
+    for (int i = 0; i &lt; n; i++) {
+        if (m == 0 || r[m - 1].e &lt; v[i].s) r[m++] = v[i];
+        else r[m - 1].e = max(r[m - 1].e, v[i].e);
+    }
+    return m;
+}
+
+int main() {
+    Iv v[4] = {{1,3},{8,10},{2,6},{15,18}}, r[4];
+    int m = mergeIntervals(v, 4, r);
+    for (int i = 0; i &lt; m; i++) cout &lt;&lt; &#39;[&#39; &lt;&lt; r[i].s &lt;&lt; &#39;,&#39; &lt;&lt; r[i].e &lt;&lt; &#34;] &#34;;
+    cout &lt;&lt; &#39;\n&#39;;
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">[1,6] [8,10] [15,18] 
+
+</code></pre>
+<p><strong>Complexity.</strong> <code>O(n^2)</code> because of insertion sort, merging is <code>O(n)</code>.</p>
+<h2>Part B: Linked Lists (Singly, Doubly, Circular)</h2>
+<p>Draw boxes and arrows before writing any pointer code.</p>
+<h3>Questions</h3>
+<p><strong>B1. Expression Calculator on a Doubly Linked List</strong></p>
+<p>A doubly linked list stores an arithmetic expression with <strong>one token per node</strong>. Tokens are whole numbers, the words <code>add</code>, <code>minus</code>, <code>multiply</code>, <code>divide</code>, and the brackets <code>(</code> and <code>)</code>.</p>
+<ul>
+<li>Evaluate the expression: brackets are solved innermost first, then <code>multiply</code> and <code>divide</code>, then <code>add</code> and <code>minus</code> (left to right).</li>
+<li>Create separate <code>Node</code> and <code>List</code> classes (the list owns the nodes and frees them).</li>
+<li>State your assumptions: each number occupies one node, there are no negative literals, and there is no division by zero.</li>
+</ul>
+<p>Example: <code>10 add ( 12 multiply ( 2 ) minus 2 )</code> evaluates to <code>32</code>.</p>
+<p><strong>B2. Nested Doubly Linked Lists (PEMDAS Without Brackets)</strong></p>
+<p>An <strong>outer</strong> doubly linked list has nodes, and each outer node holds its own <strong>inner</strong> doubly linked list containing one expression such as <code>12 + 13 - 5</code>.</p>
+<ul>
+<li>Evaluate each inner expression using operator precedence (<code>*</code> and <code>/</code> before <code>+</code> and <code>-</code>, no brackets).</li>
+<li>Print the <strong>sum of all the results</strong>.</li>
+</ul>
+<p>Example: the inner lists <code>12 + 13 - 5</code> (result 20) and <code>12 / 2 * 3</code> (result 18) give a total of <code>38</code>.</p>
+<p><strong>B3. Reverse a Singly Linked List in Groups of k</strong></p>
+<p>Reverse the nodes of a singly linked list <code>k</code> at a time and return the new head. If the number of remaining nodes at the end is less than <code>k</code>, leave them as they are. Only change the <code>next</code> pointers; do not change node values.</p>
+<p>Examples: <code>1-&gt;2-&gt;3-&gt;4-&gt;5</code> with <code>k=2</code> gives <code>2-&gt;1-&gt;4-&gt;3-&gt;5</code>. With <code>k=3</code> it gives <code>3-&gt;2-&gt;1-&gt;4-&gt;5</code>.</p>
+<p><strong>B4. Reorder a List In Place</strong></p>
+<p>Rearrange <code>L0 -&gt; L1 -&gt; L2 -&gt; ... -&gt; Ln</code> into <code>L0 -&gt; Ln -&gt; L1 -&gt; Ln-1 -&gt; L2 -&gt; Ln-2 -&gt; ...</code> by relinking the nodes in place, with no extra array or list.</p>
+<p>Example: <code>1-&gt;2-&gt;3-&gt;4-&gt;5</code> becomes <code>1-&gt;5-&gt;2-&gt;4-&gt;3</code>.</p>
+<p><strong>B5. Detect and Remove a Cycle</strong></p>
+<p>A singly linked list may have a cycle (a node's <code>next</code> points back to an earlier node).</p>
+<ol>
+<li>Return the node where the cycle <strong>begins</strong>, or <code>nullptr</code> if there is no cycle.</li>
+<li>Remove the cycle so the list ends in <code>nullptr</code>.</li>
+<li>Explain, with a short derivation, why the second phase of Floyd's algorithm finds the start of the cycle.</li>
+</ol>
+<p><strong>B6. Add Two Numbers Stored in Linked Lists (Most Significant Digit First)</strong></p>
+<p>Two non-negative numbers are stored as singly linked lists, one digit per node, with the <strong>most significant digit first</strong>. Return their sum as a new linked list in the same format.</p>
+<ul>
+<li>You are <strong>not allowed to reverse</strong> the input lists.</li>
+<li>Use array-based stacks to process digits from the end.</li>
+</ul>
+<p>Example: <code>7-&gt;2-&gt;4-&gt;3</code> plus <code>5-&gt;6-&gt;4</code> gives <code>7-&gt;8-&gt;0-&gt;7</code> (7243 + 564 = 7807).</p>
+<p><strong>B7. Flatten a Multilevel Doubly Linked List</strong></p>
+<p>A doubly linked list node has <code>val</code>, <code>prev</code>, <code>next</code> and an extra <code>child</code> pointer. The <code>child</code> may point to another doubly linked list, which can have its own children. Flatten everything into a single-level doubly linked list so that each child list appears <strong>immediately after its parent node</strong>. All <code>child</code> pointers must be set to <code>nullptr</code> and all <code>prev</code> pointers must be correct.</p>
+<p>Example: list <code>1 &lt;-&gt; 2 &lt;-&gt; 3</code> where node 2 has child list <code>10 &lt;-&gt; 11</code> becomes <code>1 &lt;-&gt; 2 &lt;-&gt; 10 &lt;-&gt; 11 &lt;-&gt; 3</code>.</p>
+<p><strong>B8. LRU Cache</strong></p>
+<p>Design a cache of fixed capacity with two operations in <code>O(1)</code> time:</p>
+<ul>
+<li><code>get(key)</code>: return the value, or <code>-1</code> if absent. This makes the key most recently used.</li>
+<li><code>put(key, value)</code>: insert or update. If the cache is full, first remove the <strong>least recently used</strong> key.</li>
+</ul>
+<p>Build your own doubly linked list (recency order) and a lookup table. Keys are integers from <code>0</code> to <code>10000</code>, so a plain array can serve as the table.</p>
+<p>Example, capacity 2: <code>put(1,1) put(2,2) get(1)=1 put(3,3) get(2)=-1 put(4,4) get(1)=-1 get(3)=3 get(4)=4</code>.</p>
+<p><strong>B9. Josephus Problem with a Circular Linked List</strong></p>
+<p><code>n</code> people stand in a circle numbered <code>1..n</code>. Counting starts at person 1, and every <code>k</code>-th person is eliminated, after which counting continues from the next person. Use a <strong>circular singly linked list</strong>. Print the elimination order and return the survivor.</p>
+<p>Example: <code>n = 5</code>, <code>k = 2</code> eliminates <code>2 4 1 5</code> and the survivor is <code>3</code>.</p>
+<p><strong>B10. Sort a Linked List in O(n log n)</strong></p>
+<p>Sort a singly linked list in ascending order in <code>O(n log n)</code> time by <strong>relinking nodes</strong>. Copying the values into an array and sorting that array is not allowed.</p>
+<p>Example: <code>4-&gt;2-&gt;1-&gt;3</code> becomes <code>1-&gt;2-&gt;3-&gt;4</code>.</p>
+<hr>
+<h3>Solutions</h3>
+<p>Helper used by B3 to B6 and B10 (the other solutions define their own types). It builds a list from an array and prints a list.</p>
+<pre><code class="language-cpp">//@helper
+struct ListNode { int val; ListNode* next; ListNode(int v) : val(v), next(nullptr) {} };
+
+ListNode* build(int a[], int n) {
+    ListNode d(0), *t = &amp;d;
+    for (int i = 0; i &lt; n; i++) { t-&gt;next = new ListNode(a[i]); t = t-&gt;next; }
+    return d.next;
+}
+void show(ListNode* h) {
+    for (; h; h = h-&gt;next) cout &lt;&lt; h-&gt;val &lt;&lt; (h-&gt;next ? &#34; -&gt; &#34; : &#34;&#34;);
+    cout &lt;&lt; &#39;\n&#39;;
+}
+</code></pre>
+<h4>Solution B1: Expression Calculator on a Doubly Linked List</h4>
+<p><strong>Approach.</strong> Recursive descent with three levels. <code>expr</code> handles <code>add</code> and <code>minus</code>, <code>term</code> handles <code>multiply</code> and <code>divide</code>, and <code>factor</code> handles a number or a bracketed <code>expr</code>. One shared pointer <code>cur</code> walks the list once from head to tail.</p>
+<p><strong>Algorithm.</strong></p>
+<ol>
+<li><code>evaluate</code> sets <code>cur = head</code> and calls <code>expr()</code>.</li>
+<li><code>factor</code>: if <code>cur</code> is <code>(</code>, move on, call <code>expr</code>, skip the <code>)</code>. Otherwise convert the token to a number and advance.</li>
+<li><code>term</code>: take a <code>factor</code>, then while the next token is <code>multiply</code> or <code>divide</code>, combine with the next <code>factor</code>.</li>
+<li><code>expr</code>: take a <code>term</code>, then while the next token is <code>add</code> or <code>minus</code>, combine with the next <code>term</code>.</li>
+</ol>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">struct Node {
+    string d; Node *next = nullptr, *prev = nullptr;
+    Node(string s) : d(s) {}
+};
+class List {
+public:
+    Node *head = nullptr, *tail = nullptr;
+    void add(const string&amp; s) {
+        Node* n = new Node(s);
+        if (!head) head = tail = n; else { tail-&gt;next = n; n-&gt;prev = tail; tail = n; }
+    }
+    ~List() { while (head) { Node* t = head; head = head-&gt;next; delete t; } }
+};
+
+static Node* cur;
+char opOf(const string&amp; s) {
+    if (s == &#34;add&#34; || s == &#34;+&#34;) return &#39;+&#39;;
+    if (s == &#34;minus&#34; || s == &#34;-&#34;) return &#39;-&#39;;
+    if (s == &#34;multiply&#34; || s == &#34;*&#34;) return &#39;*&#39;;
+    if (s == &#34;divide&#34; || s == &#34;/&#34;) return &#39;/&#39;;
+    return 0;
+}
+long long expr();
+long long factor() {
+    if (cur-&gt;d == &#34;(&#34;) {
+        cur = cur-&gt;next;
+        long long v = expr();
+        if (cur &amp;&amp; cur-&gt;d == &#34;)&#34;) cur = cur-&gt;next;
+        return v;
+    }
+    long long v = stoll(cur-&gt;d);
+    cur = cur-&gt;next;
+    return v;
+}
+long long term() {
+    long long v = factor();
+    while (cur &amp;&amp; (opOf(cur-&gt;d) == &#39;*&#39; || opOf(cur-&gt;d) == &#39;/&#39;)) {
+        char o = opOf(cur-&gt;d); cur = cur-&gt;next;
+        long long r = factor();
+        v = (o == &#39;*&#39;) ? v * r : v / r;
+    }
+    return v;
+}
+long long expr() {
+    long long v = term();
+    while (cur &amp;&amp; (opOf(cur-&gt;d) == &#39;+&#39; || opOf(cur-&gt;d) == &#39;-&#39;)) {
+        char o = opOf(cur-&gt;d); cur = cur-&gt;next;
+        long long r = term();
+        v = (o == &#39;+&#39;) ? v + r : v - r;
+    }
+    return v;
+}
+long long evaluate(List&amp; l) { cur = l.head; return expr(); }
+
+int main() {
+    List l;
+    string t[11] = {&#34;10&#34;,&#34;add&#34;,&#34;(&#34;,&#34;12&#34;,&#34;multiply&#34;,&#34;(&#34;,&#34;2&#34;,&#34;)&#34;,&#34;minus&#34;,&#34;2&#34;,&#34;)&#34;};
+    for (int i = 0; i &lt; 11; i++) l.add(t[i]);
+    cout &lt;&lt; evaluate(l) &lt;&lt; &#39;\n&#39;;
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">32
+
+</code></pre>
+<p><strong>Complexity.</strong> <code>O(n)</code> time, recursion depth equals bracket nesting.</p>
+<h4>Solution B2: Nested Doubly Linked Lists</h4>
+<p><strong>Approach.</strong> Without brackets, precedence needs two passes. Pass 1 folds every <code>*</code> and <code>/</code> into the running left operand. Pass 2 applies <code>+</code> and <code>-</code> from left to right. Both the outer and inner lists are doubly linked.</p>
+<p><strong>Algorithm.</strong></p>
+<ol>
+<li>Walk the inner list and split tokens into <code>nums[]</code> and <code>ops[]</code>.</li>
+<li>Pass 1: start <code>n2[0] = nums[0]</code>. For each operator, if it is <code>*</code> or <code>/</code>, update <code>n2[last]</code>; otherwise store the operator in <code>o2[]</code> and push the next number.</li>
+<li>Pass 2: apply <code>o2[]</code> to <code>n2[]</code> from left to right.</li>
+<li>Walk the outer list, call <code>solve</code> on each node, and add the results.</li>
+</ol>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">struct Tok { string d; Tok *next = nullptr, *prev = nullptr; };
+struct Expr {                              // OUTER node, owns an inner doubly list
+    Tok *head = nullptr, *tail = nullptr;
+    Expr *next = nullptr, *prev = nullptr;
+    void add(const string&amp; s) {
+        Tok* t = new Tok{s};
+        if (!head) head = tail = t; else { tail-&gt;next = t; t-&gt;prev = tail; tail = t; }
+    }
+};
+
+long long solve(Expr* e) {
+    long long nums[100]; char ops[100]; int n = 0, m = 0;
+    for (Tok* t = e-&gt;head; t; t = t-&gt;next) {
+        if (isdigit((unsigned char)t-&gt;d[0])) nums[n++] = stoll(t-&gt;d); else ops[m++] = t-&gt;d[0];
+    }
+    long long n2[100]; char o2[100]; int cn = 0, co = 0;
+    n2[cn++] = nums[0];
+    for (int i = 0; i &lt; m; i++) {                         // pass 1: * and /
+        if (ops[i] == &#39;*&#39;) n2[cn - 1] *= nums[i + 1];
+        else if (ops[i] == &#39;/&#39;) n2[cn - 1] /= nums[i + 1];
+        else { o2[co++] = ops[i]; n2[cn++] = nums[i + 1]; }
+    }
+    long long r = n2[0];
+    for (int i = 0; i &lt; co; i++) r = (o2[i] == &#39;+&#39;) ? r + n2[i + 1] : r - n2[i + 1];   // pass 2
+    return r;
+}
+
+int main() {
+    Expr *a = new Expr, *b = new Expr;
+    a-&gt;next = b; b-&gt;prev = a;
+    string e1[5] = {&#34;12&#34;,&#34;+&#34;,&#34;13&#34;,&#34;-&#34;,&#34;5&#34;};
+    string e2[5] = {&#34;12&#34;,&#34;/&#34;,&#34;2&#34;,&#34;*&#34;,&#34;3&#34;};
+    for (int i = 0; i &lt; 5; i++) { a-&gt;add(e1[i]); b-&gt;add(e2[i]); }
+    long long total = 0;
+    for (Expr* e = a; e; e = e-&gt;next) total += solve(e);
+    cout &lt;&lt; total &lt;&lt; &#39;\n&#39;;
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">38
+
+</code></pre>
+<p><strong>Complexity.</strong> <code>O(total tokens)</code>.</p>
+<h4>Solution B3: Reverse in Groups of k</h4>
+<p><strong>Approach.</strong> First check that <code>k</code> nodes exist. If not, return the head unchanged. Otherwise recursively process the rest of the list, then reverse this group so that its last node points at the already-processed rest.</p>
+<p><strong>Algorithm.</strong></p>
+<ol>
+<li>Walk <code>p</code> forward <code>k</code> nodes while counting. If fewer than <code>k</code> nodes, return <code>head</code>.</li>
+<li><code>prev = reverseKGroup(p, k)</code> (the processed rest).</li>
+<li>Reverse the <code>k</code> nodes of this group, starting with <code>prev</code> as the tail target.</li>
+<li>Return <code>prev</code>, which is now the group's new head.</li>
+</ol>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">ListNode* reverseKGroup(ListNode* head, int k) {
+    ListNode* p = head;
+    int cnt = 0;
+    while (p &amp;&amp; cnt &lt; k) { p = p-&gt;next; cnt++; }
+    if (cnt &lt; k) return head;
+    ListNode *prev = reverseKGroup(p, k), *cur = head;
+    while (cnt--) { ListNode* nx = cur-&gt;next; cur-&gt;next = prev; prev = cur; cur = nx; }
+    return prev;
+}
+
+int main() {
+    int x[5] = {1, 2, 3, 4, 5};
+    show(reverseKGroup(build(x, 5), 2));
+    show(reverseKGroup(build(x, 5), 3));
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">2 -&gt; 1 -&gt; 4 -&gt; 3 -&gt; 5
+3 -&gt; 2 -&gt; 1 -&gt; 4 -&gt; 5
+
+</code></pre>
+<p><strong>Complexity.</strong> <code>O(n)</code> time, <code>O(n/k)</code> recursion stack.</p>
+<h4>Solution B4: Reorder a List In Place</h4>
+<p><strong>Approach.</strong> Combine three standard pieces: find the middle, reverse the second half, then interleave the two halves. Cut the first half with <code>slow-&gt;next = nullptr</code> before reversing, otherwise the list becomes a cycle.</p>
+<p><strong>Algorithm.</strong></p>
+<ol>
+<li>Slow and fast pointers find the end of the first half.</li>
+<li>Detach the second half and reverse it.</li>
+<li>Alternate nodes: first-half node, second-half node, and so on.</li>
+</ol>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">void reorderList(ListNode* head) {
+    if (!head || !head-&gt;next) return;
+    ListNode *slow = head, *fast = head;
+    while (fast-&gt;next &amp;&amp; fast-&gt;next-&gt;next) { slow = slow-&gt;next; fast = fast-&gt;next-&gt;next; }
+    ListNode* second = slow-&gt;next;
+    slow-&gt;next = nullptr;
+    ListNode* prev = nullptr;
+    while (second) { ListNode* nx = second-&gt;next; second-&gt;next = prev; prev = second; second = nx; }
+    ListNode *a = head, *b = prev;
+    while (b) {
+        ListNode *an = a-&gt;next, *bn = b-&gt;next;
+        a-&gt;next = b; b-&gt;next = an;
+        a = an; b = bn;
+    }
+}
+
+int main() {
+    int x[5] = {1, 2, 3, 4, 5};
+    ListNode* h = build(x, 5);
+    reorderList(h);
+    show(h);
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">1 -&gt; 5 -&gt; 2 -&gt; 4 -&gt; 3
+
+</code></pre>
+<p><strong>Complexity.</strong> <code>O(n)</code> time, <code>O(1)</code> extra space.</p>
+<h4>Solution B5: Detect and Remove a Cycle</h4>
+<p><strong>Approach.</strong> Floyd's tortoise and hare. Let <code>L</code> be the distance from the head to the cycle start, <code>C</code> the cycle length, and <code>x</code> how far past the cycle start the slow pointer is when they meet. Fast has travelled twice as far: <code>2(L + x) = L + x + kC</code>, so <code>L = kC - x</code>. A pointer starting at the head and one starting at the meeting point, both moving one step at a time, therefore meet exactly at the cycle start.</p>
+<p><strong>Algorithm.</strong></p>
+<ol>
+<li>Move <code>s</code> one step and <code>f</code> two steps until they meet (no meeting means no cycle).</li>
+<li>Reset <code>s</code> to the head. Move both one step at a time until they meet. That node is the cycle start.</li>
+<li>To remove the cycle, walk from the start until <code>p-&gt;next == start</code> and set <code>p-&gt;next = nullptr</code>.</li>
+</ol>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">ListNode* detectCycle(ListNode* head) {
+    ListNode *s = head, *f = head;
+    while (f &amp;&amp; f-&gt;next) {
+        s = s-&gt;next; f = f-&gt;next-&gt;next;
+        if (s == f) {
+            s = head;
+            while (s != f) { s = s-&gt;next; f = f-&gt;next; }
+            return s;
+        }
+    }
+    return nullptr;
+}
+void removeCycle(ListNode* head) {
+    ListNode* start = detectCycle(head);
+    if (!start) return;
+    ListNode* p = start;
+    while (p-&gt;next != start) p = p-&gt;next;
+    p-&gt;next = nullptr;
+}
+
+int main() {
+    int x[5] = {1, 2, 3, 4, 5};
+    ListNode* h = build(x, 5);
+    ListNode* n3 = h-&gt;next-&gt;next;
+    ListNode* t = h; while (t-&gt;next) t = t-&gt;next;
+    t-&gt;next = n3;                                   // node 5 points back to node 3
+    cout &lt;&lt; detectCycle(h)-&gt;val &lt;&lt; &#39;\n&#39;;
+    removeCycle(h);
+    show(h);
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">3
+1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5
+
+</code></pre>
+<p><strong>Complexity.</strong> <code>O(n)</code> time, <code>O(1)</code> space.</p>
+<h4>Solution B6: Add Two Numbers (Most Significant Digit First)</h4>
+<p><strong>Approach.</strong> Pushing each list's digits onto an array stack puts the least significant digit on top, so no input list is reversed. Pop both stacks, add with a carry, and put each new digit at the <strong>front</strong> of the result list.</p>
+<p><strong>Algorithm.</strong></p>
+<ol>
+<li>Push all digits of each list onto <code>s1[]</code> and <code>s2[]</code>.</li>
+<li>While either stack has digits or a carry remains: <code>sum = carry + top1 + top2</code>.</li>
+<li>Create a node with <code>sum % 10</code>, link it in front of the result, set <code>carry = sum / 10</code>.</li>
+</ol>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">ListNode* addForward(ListNode* a, ListNode* b) {
+    int s1[200], s2[200], t1 = 0, t2 = 0;          // assumption: at most 200 digits per number
+    for (; a; a = a-&gt;next) s1[t1++] = a-&gt;val;
+    for (; b; b = b-&gt;next) s2[t2++] = b-&gt;val;
+    ListNode* res = nullptr;
+    int carry = 0;
+    while (t1 &gt; 0 || t2 &gt; 0 || carry) {
+        int sum = carry;
+        if (t1 &gt; 0) sum += s1[--t1];
+        if (t2 &gt; 0) sum += s2[--t2];
+        ListNode* n = new ListNode(sum % 10);
+        n-&gt;next = res; res = n;
+        carry = sum / 10;
+    }
+    return res;
+}
+
+int main() {
+    int x[4] = {7, 2, 4, 3}, y[3] = {5, 6, 4};
+    show(addForward(build(x, 4), build(y, 3)));
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">7 -&gt; 8 -&gt; 0 -&gt; 7
+
+</code></pre>
+<p><strong>Complexity.</strong> <code>O(n + m)</code> time and space.</p>
+<h4>Solution B7: Flatten a Multilevel Doubly Linked List</h4>
+<p><strong>Approach.</strong> Walk the list. At each node that has a child, splice the whole child list between the node and its <code>next</code>. Fix the <code>prev</code> pointers at both ends and clear <code>child</code>. The walk then continues through the spliced nodes, which handles children of children automatically.</p>
+<p><strong>Algorithm.</strong></p>
+<ol>
+<li>If <code>cur-&gt;child</code> exists, save <code>nx = cur-&gt;next</code> and <code>c = cur-&gt;child</code>.</li>
+<li>Link <code>cur-&gt;next = c</code>, <code>c-&gt;prev = cur</code>, <code>cur-&gt;child = nullptr</code>.</li>
+<li>Find the tail <code>t</code> of the child list, set <code>t-&gt;next = nx</code>, and if <code>nx</code> exists set <code>nx-&gt;prev = t</code>.</li>
+<li>Move to <code>cur-&gt;next</code> and repeat.</li>
+</ol>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">struct DNode { int val; DNode *prev, *next, *child; };
+
+DNode* flatten(DNode* head) {
+    for (DNode* cur = head; cur; cur = cur-&gt;next) {
+        if (cur-&gt;child) {
+            DNode *nx = cur-&gt;next, *c = cur-&gt;child;
+            cur-&gt;next = c; c-&gt;prev = cur; cur-&gt;child = nullptr;
+            DNode* t = c;
+            while (t-&gt;next) t = t-&gt;next;
+            t-&gt;next = nx;
+            if (nx) nx-&gt;prev = t;
+        }
+    }
+    return head;
+}
+
+int main() {
+    DNode a{1,0,0,0}, b{2,0,0,0}, c{3,0,0,0}, x{10,0,0,0}, y{11,0,0,0};
+    a.next = &amp;b; b.prev = &amp;a; b.next = &amp;c; c.prev = &amp;b;
+    b.child = &amp;x; x.next = &amp;y; y.prev = &amp;x;
+    for (DNode* p = flatten(&amp;a); p; p = p-&gt;next) cout &lt;&lt; p-&gt;val &lt;&lt; &#39; &#39;;
+    cout &lt;&lt; &#39;\n&#39;;
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">1 2 10 11 3 
+
+</code></pre>
+<p><strong>Complexity.</strong> <code>O(n)</code> total nodes (each child's tail is found once, then walked once more).</p>
+<h4>Solution B8: LRU Cache</h4>
+<p><strong>Approach.</strong> A doubly linked list keeps keys in recency order (front = most recent, back = least recent). Removing a node from the middle needs <code>prev</code>, which is why the list is doubly linked. An array indexed by key points straight to the node, so lookup is <code>O(1)</code>. Sentinel <code>head</code> and <code>tail</code> nodes remove all empty-list edge cases.</p>
+<p><strong>Algorithm.</strong></p>
+<ol>
+<li><code>get</code>: if no node for the key, return <code>-1</code>. Otherwise unlink the node, push it at the front, return its value.</li>
+<li><code>put</code> on an existing key: update the value, move the node to the front.</li>
+<li><code>put</code> on a new key when full: unlink <code>tail-&gt;prev</code> (the least recently used), clear its table entry, delete it.</li>
+<li>Create the new node, push it at the front, store it in <code>table[key]</code>.</li>
+</ol>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">class LRUCache {
+    struct N { int k, v; N *prev, *next; };
+    int cap, size;
+    N* table[10001];                               // table[key] -&gt; node or nullptr
+    N *head, *tail;                                // sentinels
+    void unlink(N* n) { n-&gt;prev-&gt;next = n-&gt;next; n-&gt;next-&gt;prev = n-&gt;prev; }
+    void pushFront(N* n) {
+        n-&gt;next = head-&gt;next; n-&gt;prev = head;
+        head-&gt;next-&gt;prev = n; head-&gt;next = n;
+    }
+public:
+    LRUCache(int c) : cap(c), size(0) {
+        for (int i = 0; i &lt;= 10000; i++) table[i] = nullptr;
+        head = new N{0, 0, nullptr, nullptr};
+        tail = new N{0, 0, nullptr, nullptr};
+        head-&gt;next = tail; tail-&gt;prev = head;
+    }
+    int get(int k) {
+        if (!table[k]) return -1;
+        N* n = table[k]; unlink(n); pushFront(n);
+        return n-&gt;v;
+    }
+    void put(int k, int v) {
+        if (table[k]) { N* n = table[k]; n-&gt;v = v; unlink(n); pushFront(n); return; }
+        if (size == cap) {
+            N* lru = tail-&gt;prev; unlink(lru); table[lru-&gt;k] = nullptr; delete lru; size--;
+        }
+        N* n = new N{k, v, nullptr, nullptr};
+        pushFront(n); table[k] = n; size++;
+    }
+};
+
+int main() {
+    LRUCache c(2);
+    c.put(1, 1); c.put(2, 2);
+    cout &lt;&lt; c.get(1) &lt;&lt; &#39; &#39;;
+    c.put(3, 3);
+    cout &lt;&lt; c.get(2) &lt;&lt; &#39; &#39;;
+    c.put(4, 4);
+    cout &lt;&lt; c.get(1) &lt;&lt; &#39; &#39; &lt;&lt; c.get(3) &lt;&lt; &#39; &#39; &lt;&lt; c.get(4) &lt;&lt; &#39;\n&#39;;
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">1 -1 -1 3 4
+
+</code></pre>
+<p><strong>Complexity.</strong> <code>O(1)</code> per operation. The table costs <code>O(10001)</code> space regardless of capacity.</p>
+<h4>Solution B9: Josephus with a Circular Linked List</h4>
+<p><strong>Approach.</strong> Keep a <code>prev</code> pointer behind <code>cur</code> so the eliminated node can be unlinked. When only one node is left, its <code>next</code> points to itself.</p>
+<p><strong>Algorithm.</strong></p>
+<ol>
+<li>Build nodes <code>1..n</code> and link the last node back to the first.</li>
+<li>Start with <code>cur = head</code> and <code>prev = </code> the last node.</li>
+<li>Move forward <code>k - 1</code> times (updating <code>prev</code>), print <code>cur-&gt;id</code>, set <code>prev-&gt;next = cur-&gt;next</code>, delete <code>cur</code>, and continue from <code>prev-&gt;next</code>.</li>
+<li>Stop when <code>cur-&gt;next == cur</code>. That node is the survivor.</li>
+</ol>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">struct CNode { int id; CNode* next; };
+
+int josephus(int n, int k) {
+    CNode *head = new CNode{1, nullptr}, *t = head;
+    for (int i = 2; i &lt;= n; i++) { t-&gt;next = new CNode{i, nullptr}; t = t-&gt;next; }
+    t-&gt;next = head;                                // make it circular
+    CNode *prev = t, *cur = head;
+    while (cur-&gt;next != cur) {
+        for (int s = 1; s &lt; k; s++) { prev = cur; cur = cur-&gt;next; }
+        cout &lt;&lt; cur-&gt;id &lt;&lt; &#39; &#39;;
+        prev-&gt;next = cur-&gt;next;
+        delete cur;
+        cur = prev-&gt;next;
+    }
+    int w = cur-&gt;id;
+    delete cur;
+    return w;
+}
+
+int main() {
+    int w = josephus(5, 2);
+    cout &lt;&lt; &#34;-&gt; winner &#34; &lt;&lt; w &lt;&lt; &#39;\n&#39;;
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">2 4 1 5 -&gt; winner 3
+
+</code></pre>
+<p><strong>Complexity.</strong> <code>O(n * k)</code> time, <code>O(n)</code> space.</p>
+<h4>Solution B10: Sort a Linked List (Merge Sort)</h4>
+<p><strong>Approach.</strong> Merge sort works well on linked lists because merging only relinks nodes and needs no extra space. Split at the middle with slow and fast pointers, sort each half recursively, and merge. Starting <code>fast</code> one node ahead of <code>slow</code> makes <code>slow</code> stop at the end of the first half for even lengths.</p>
+<p><strong>Algorithm.</strong></p>
+<ol>
+<li>If the list has 0 or 1 nodes, return it.</li>
+<li>Find the middle, cut the list (<code>slow-&gt;next = nullptr</code>).</li>
+<li>Recursively sort both halves.</li>
+<li>Merge two sorted lists using a dummy head node.</li>
+</ol>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">ListNode* mergeL(ListNode* a, ListNode* b) {
+    ListNode dummy(0), *t = &amp;dummy;
+    while (a &amp;&amp; b) {
+        if (a-&gt;val &lt;= b-&gt;val) { t-&gt;next = a; a = a-&gt;next; }
+        else { t-&gt;next = b; b = b-&gt;next; }
+        t = t-&gt;next;
+    }
+    t-&gt;next = a ? a : b;
+    return dummy.next;
+}
+ListNode* sortList(ListNode* h) {
+    if (!h || !h-&gt;next) return h;
+    ListNode *slow = h, *fast = h-&gt;next;
+    while (fast &amp;&amp; fast-&gt;next) { slow = slow-&gt;next; fast = fast-&gt;next-&gt;next; }
+    ListNode* mid = slow-&gt;next;
+    slow-&gt;next = nullptr;
+    return mergeL(sortList(h), sortList(mid));
+}
+
+int main() {
+    int x[4] = {4, 2, 1, 3};
+    show(sortList(build(x, 4)));
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">1 -&gt; 2 -&gt; 3 -&gt; 4
+
+</code></pre>
+<p><strong>Complexity.</strong> <code>O(n log n)</code> time, <code>O(log n)</code> recursion stack.</p>
+<h2>Part C: Stack and Queue Using Arrays</h2>
+<p>Use raw arrays with <code>top</code>, <code>front</code> and <code>rear</code> indexes. Do not use <code>std::stack</code>, <code>std::queue</code> or <code>std::vector</code>.</p>
+<h3>Questions</h3>
+<p><strong>C1. Min Stack</strong></p>
+<p>Design a stack on a fixed array that supports <code>push</code>, <code>pop</code>, <code>peek</code> and <code>getMin</code>, where <code>getMin</code> returns the smallest element currently in the stack. <strong>All four operations must be <code>O(1)</code>.</strong> Print a message on overflow (push to a full stack) and underflow (pop from an empty stack).</p>
+<p>Example: push <code>-2</code>, <code>0</code>, <code>-3</code> then <code>getMin()</code> is <code>-3</code>. After one <code>pop()</code>, <code>peek()</code> is <code>0</code> and <code>getMin()</code> is <code>-2</code>.</p>
+<p><strong>C2. Stack with Increment Operation</strong></p>
+<p>Design a stack with a <strong>fixed capacity</strong> that supports:</p>
+<ul>
+<li><code>push(x)</code>: add <code>x</code> if the stack is not full, otherwise ignore it.</li>
+<li><code>pop()</code>: remove and return the top, or <code>-1</code> if empty.</li>
+<li><code>increment(k, val)</code>: add <code>val</code> to the <strong>bottom <code>k</code> elements</strong> (or to all elements if fewer than <code>k</code> exist).</li>
+</ul>
+<p>Every operation must be <code>O(1)</code>, so you cannot loop over <code>k</code> elements in <code>increment</code>.</p>
+<p><strong>C3. Circular Queue</strong></p>
+<p>Implement a circular queue on a fixed array of size <code>k</code> with <code>enQueue</code>, <code>deQueue</code>, <code>Front</code>, <code>Rear</code>, <code>isEmpty</code> and <code>isFull</code>.</p>
+<p>Also answer in words:</p>
+<ol>
+<li>Why does a plain linear array queue waste space?</li>
+<li>Why do <code>front</code> and <code>rear</code> alone make a full queue and an empty queue look identical, and what are two ways to fix it?</li>
+</ol>
+<p>Example, capacity 3: <code>enQueue(1), enQueue(2), enQueue(3)</code> succeed, <code>enQueue(4)</code> fails. <code>Rear()</code> is <code>3</code>, <code>isFull()</code> is true. After <code>deQueue()</code>, <code>enQueue(4)</code> succeeds and <code>Rear()</code> is <code>4</code>.</p>
+<p><strong>C4. Queue Using Two Stacks</strong></p>
+<p>Implement a queue (<code>push</code>, <code>pop</code>, <code>peek</code>, <code>empty</code>) using only <strong>two array-based stacks</strong>. Explain why <code>pop</code> is <strong>amortized <code>O(1)</code></strong> even though a single <code>pop</code> can take <code>O(n)</code>.</p>
+<p><strong>C5. Stack Using One Queue</strong></p>
+<p>Implement a stack (<code>push</code>, <code>pop</code>, <code>top</code>, <code>empty</code>) using <strong>only one array-based queue</strong> (circular, with <code>front</code>, <code>rear</code> and a count). The queue's own operations (enqueue at rear, dequeue at front) are the only way to touch the data.</p>
+<p><strong>C6. Infix to Postfix and Postfix Evaluation</strong></p>
+<ol>
+<li>Convert an infix expression using <code>+ - * / ^</code> and brackets into postfix using an array stack. <code>^</code> is <strong>right-associative</strong>, the other operators are left-associative. Precedence from highest: <code>^</code>, then <code>* /</code>, then <code>+ -</code>.</li>
+<li>Evaluate the postfix expression using a second array stack. All operands are single digits.</li>
+</ol>
+<p>Examples: <code>2+3*(4-1)^2</code> gives postfix <code>2341-2^*+</code> and the value <code>29</code>. <code>2^3^2</code> gives postfix <code>232^^</code>.</p>
+<p><strong>C7. Daily Temperatures (Next Warmer Day)</strong></p>
+<p>For each day's temperature in an array, compute how many days you must wait for a <strong>warmer</strong> temperature. If no warmer day exists, the answer is <code>0</code>. Solve it in <code>O(n)</code> using a stack of indices.</p>
+<p>Example: <code>{73,74,75,71,69,72,76,73}</code> gives <code>{1,1,4,2,1,1,0,0}</code>.</p>
+<p><strong>C8. Largest Rectangle in a Histogram</strong></p>
+<p>Given <code>n</code> bars with non-negative integer heights and width <code>1</code> each, find the area of the largest rectangle that fits inside the histogram. Solve it in <code>O(n)</code> using a stack.</p>
+<p>Examples: <code>{2,1,5,6,2,3}</code> gives <code>10</code>. <code>{2,4}</code> gives <code>4</code>.</p>
+<p><strong>C9. Asteroid Collision</strong></p>
+<p>An array holds asteroids. The absolute value is the size, the sign is the direction (positive moves right, negative moves left). All move at the same speed. When two meet, the smaller one explodes, and if equal in size <strong>both</strong> explode. Asteroids moving in the same direction never meet. Return the asteroids that survive, in order.</p>
+<p>Examples: <code>{5,10,-5}</code> gives <code>{5,10}</code>. <code>{10,2,-5}</code> gives <code>{10}</code>.</p>
+<p><strong>C10. Sliding Window Maximum</strong></p>
+<p>For an array and a window size <code>k</code>, return the maximum of every window of <code>k</code> consecutive elements as the window slides from left to right. Use an <strong>array-based deque of indices</strong> and aim for <code>O(n)</code>.</p>
+<p>Example: <code>{1,3,-1,-3,5,3,6,7}</code> with <code>k = 3</code> gives <code>{3,3,5,5,6,7}</code>.</p>
+<hr>
+<h3>Solutions</h3>
+<h4>Solution C1: Min Stack</h4>
+<p><strong>Approach.</strong> Keep a second array <code>m</code> where <code>m[i]</code> is the minimum of everything from the bottom up to position <code>i</code>. Popping only lowers <code>top</code>, so the current minimum is always <code>m[top]</code>.</p>
+<p><strong>Algorithm.</strong></p>
+<ol>
+<li><code>push</code>: check overflow, increase <code>top</code>, store <code>a[top] = x</code> and <code>m[top] = min(x, m[top - 1])</code> (or <code>x</code> for the first element).</li>
+<li><code>pop</code>: check underflow, decrease <code>top</code>.</li>
+<li><code>peek</code> returns <code>a[top]</code>, <code>getMin</code> returns <code>m[top]</code>.</li>
+</ol>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">class MinStack {
+    int a[1000], m[1000], top = -1;
+public:
+    void push(int x) {
+        if (top == 999) { cout &lt;&lt; &#34;overflow\n&#34;; return; }
+        top++;
+        a[top] = x;
+        m[top] = (top == 0) ? x : min(x, m[top - 1]);
+    }
+    void pop() {
+        if (top == -1) { cout &lt;&lt; &#34;underflow\n&#34;; return; }
+        top--;
+    }
+    int peek() const { return a[top]; }
+    int getMin() const { return m[top]; }
+    bool empty() const { return top == -1; }
+};
+
+int main() {
+    MinStack s;
+    s.push(-2); s.push(0); s.push(-3);
+    cout &lt;&lt; s.getMin() &lt;&lt; &#39; &#39;;
+    s.pop();
+    cout &lt;&lt; s.peek() &lt;&lt; &#39; &#39; &lt;&lt; s.getMin() &lt;&lt; &#39;\n&#39;;
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">-3 0 -2
+
+</code></pre>
+<p><strong>Complexity.</strong> <code>O(1)</code> per operation, <code>O(n)</code> extra space.</p>
+<h4>Solution C2: Stack with Increment</h4>
+<p><strong>Approach.</strong> Use lazy increments. <code>increment(k, val)</code> only records <code>val</code> at position <code>k - 1</code>. When an element is popped, its pending increment is added to the returned value and passed down to the element below it.</p>
+<p><strong>Algorithm.</strong></p>
+<ol>
+<li><code>push</code>: if not full, store the value and set <code>inc[top] = 0</code>.</li>
+<li><code>increment</code>: <code>i = min(k, size) - 1</code>; if <code>i &gt;= 0</code>, <code>inc[i] += val</code>.</li>
+<li><code>pop</code>: return <code>a[top] + inc[top]</code>, add <code>inc[top]</code> to <code>inc[top - 1]</code>, reset <code>inc[top]</code>, decrease <code>top</code>.</li>
+</ol>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">class CustomStack {
+    int *a, *inc, top, cap;
+public:
+    CustomStack(int c) : top(-1), cap(c) { a = new int[c]; inc = new int[c](); }
+    ~CustomStack() { delete[] a; delete[] inc; }
+    CustomStack(const CustomStack&amp;) = delete;
+    CustomStack&amp; operator=(const CustomStack&amp;) = delete;
+    void push(int x) { if (top + 1 &lt; cap) { a[++top] = x; inc[top] = 0; } }
+    int pop() {
+        if (top &lt; 0) return -1;
+        int v = a[top] + inc[top];
+        if (top &gt; 0) inc[top - 1] += inc[top];
+        inc[top] = 0;
+        top--;
+        return v;
+    }
+    void increment(int k, int val) {
+        int i = min(k, top + 1) - 1;
+        if (i &gt;= 0) inc[i] += val;
+    }
+};
+
+int main() {
+    CustomStack s(3);
+    s.push(1); s.push(2);
+    cout &lt;&lt; s.pop() &lt;&lt; &#39; &#39;;
+    s.push(2); s.push(3); s.push(4);          // 4 is rejected, capacity is 3
+    s.increment(5, 100); s.increment(2, 100);
+    cout &lt;&lt; s.pop() &lt;&lt; &#39; &#39; &lt;&lt; s.pop() &lt;&lt; &#39; &#39; &lt;&lt; s.pop() &lt;&lt; &#39; &#39; &lt;&lt; s.pop() &lt;&lt; &#39;\n&#39;;
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">2 103 202 201 -1
+
+</code></pre>
+<p><strong>Complexity.</strong> <code>O(1)</code> per operation.</p>
+<h4>Solution C3: Circular Queue</h4>
+<p><strong>Approach.</strong> A linear queue moves <code>front</code> forward on every dequeue but never reuses the freed slots, so it can report &quot;full&quot; while empty slots exist at the front. A circular queue wraps indexes with <code>% cap</code>. If you track only <code>front</code> and <code>rear</code>, <code>front == rear</code> can mean empty <strong>or</strong> full. Fix it by wasting one slot, or by keeping a counter. This solution keeps a counter <code>cnt</code>.</p>
+<p><strong>Algorithm.</strong></p>
+<ol>
+<li><code>enQueue</code>: if <code>cnt == cap</code> fail, else write at <code>(front + cnt) % cap</code> and increase <code>cnt</code>.</li>
+<li><code>deQueue</code>: if <code>cnt == 0</code> fail, else <code>front = (front + 1) % cap</code> and decrease <code>cnt</code>.</li>
+<li><code>Front</code> is <code>a[front]</code>, <code>Rear</code> is <code>a[(front + cnt - 1) % cap]</code>.</li>
+</ol>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">class MyCircularQueue {
+    int *a, cap, front, cnt;
+public:
+    MyCircularQueue(int k) : cap(k), front(0), cnt(0) { a = new int[k]; }
+    ~MyCircularQueue() { delete[] a; }
+    MyCircularQueue(const MyCircularQueue&amp;) = delete;
+    MyCircularQueue&amp; operator=(const MyCircularQueue&amp;) = delete;
+    bool enQueue(int v) {
+        if (cnt == cap) return false;
+        a[(front + cnt) % cap] = v; cnt++;
+        return true;
+    }
+    bool deQueue() {
+        if (!cnt) return false;
+        front = (front + 1) % cap; cnt--;
+        return true;
+    }
+    int Front() const { return cnt ? a[front] : -1; }
+    int Rear() const { return cnt ? a[(front + cnt - 1) % cap] : -1; }
+    bool isEmpty() const { return cnt == 0; }
+    bool isFull() const { return cnt == cap; }
+};
+
+int main() {
+    MyCircularQueue q(3);
+    cout &lt;&lt; q.enQueue(1) &lt;&lt; q.enQueue(2) &lt;&lt; q.enQueue(3) &lt;&lt; q.enQueue(4) &lt;&lt; &#39; &#39;;
+    cout &lt;&lt; q.Rear() &lt;&lt; &#39; &#39; &lt;&lt; q.isFull() &lt;&lt; &#39; &#39;;
+    q.deQueue();
+    cout &lt;&lt; q.enQueue(4) &lt;&lt; &#39; &#39; &lt;&lt; q.Rear() &lt;&lt; &#39;\n&#39;;
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">1110 3 1 1 4
+
+</code></pre>
+<p><strong>Complexity.</strong> <code>O(1)</code> per operation.</p>
+<h4>Solution C4: Queue Using Two Stacks</h4>
+<p><strong>Approach.</strong> Push always goes onto the <code>in</code> stack. For <code>pop</code> or <code>peek</code>, if the <code>out</code> stack is empty, move everything from <code>in</code> to <code>out</code>, which reverses the order so the oldest element ends on top. Each element is moved at most once, so <code>n</code> operations cost <code>O(n)</code> in total, which is <code>O(1)</code> amortized per operation.</p>
+<p><strong>Algorithm.</strong></p>
+<ol>
+<li><code>push(x)</code>: <code>in[ti++] = x</code>.</li>
+<li><code>shift()</code>: if <code>out</code> is empty, pop everything from <code>in</code> and push it onto <code>out</code>.</li>
+<li><code>pop</code> / <code>peek</code>: call <code>shift()</code>, then use the top of <code>out</code>.</li>
+</ol>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">class MyQueue {
+    int in[1000], out[1000], ti = 0, to = 0;
+    void shift() { if (to == 0) while (ti &gt; 0) out[to++] = in[--ti]; }
+public:
+    void push(int x) { in[ti++] = x; }
+    int pop() { shift(); return out[--to]; }
+    int peek() { shift(); return out[to - 1]; }
+    bool empty() const { return ti == 0 &amp;&amp; to == 0; }
+};
+
+int main() {
+    MyQueue q;
+    q.push(1); q.push(2);
+    cout &lt;&lt; q.peek() &lt;&lt; &#39; &#39; &lt;&lt; q.pop() &lt;&lt; &#39; &#39;;
+    q.push(3);
+    cout &lt;&lt; q.pop() &lt;&lt; &#39; &#39; &lt;&lt; q.pop() &lt;&lt; &#39; &#39; &lt;&lt; q.empty() &lt;&lt; &#39;\n&#39;;
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">1 1 2 3 1
+
+</code></pre>
+<p><strong>Complexity.</strong> Amortized <code>O(1)</code> per operation, worst single <code>pop</code> is <code>O(n)</code>.</p>
+<h4>Solution C5: Stack Using One Queue</h4>
+<p><strong>Approach.</strong> After adding the new element at the rear, rotate the previous <code>n - 1</code> elements behind it (dequeue then enqueue each). The newest element is then at the front, so <code>top</code> is simply the front and <code>pop</code> is a normal dequeue.</p>
+<p><strong>Algorithm.</strong></p>
+<ol>
+<li><code>push(x)</code>: enqueue <code>x</code>, then repeat <code>n - 1</code> times: dequeue the front and enqueue it again.</li>
+<li><code>pop</code>: dequeue.</li>
+<li><code>top</code>: read the front element.</li>
+</ol>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">class MyStack {
+    static const int CAP = 1000;
+    int q[CAP], f = 0, r = 0, n = 0;
+    void enq(int x) { q[r] = x; r = (r + 1) % CAP; n++; }
+    int deq() { int v = q[f]; f = (f + 1) % CAP; n--; return v; }
+public:
+    void push(int x) { enq(x); for (int i = 0; i &lt; n - 1; i++) enq(deq()); }
+    int pop() { return deq(); }
+    int top() const { return q[f]; }
+    bool empty() const { return n == 0; }
+};
+
+int main() {
+    MyStack s;
+    s.push(1); s.push(2); s.push(3);
+    cout &lt;&lt; s.top() &lt;&lt; &#39; &#39; &lt;&lt; s.pop() &lt;&lt; &#39; &#39; &lt;&lt; s.pop() &lt;&lt; &#39; &#39; &lt;&lt; s.empty() &lt;&lt; &#39;\n&#39;;
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">3 3 2 0
+
+</code></pre>
+<p><strong>Complexity.</strong> <code>push</code> is <code>O(n)</code>, <code>pop</code> and <code>top</code> are <code>O(1)</code>.</p>
+<h4>Solution C6: Infix to Postfix and Evaluation</h4>
+<p><strong>Approach.</strong> When a new operator <code>c</code> arrives, pop the stack while its top has higher precedence, or equal precedence and <code>c</code> is left-associative. <code>^</code> is right-associative, so it does <strong>not</strong> pop an equal <code>^</code>. A closing bracket pops until the matching opening bracket. Postfix is then evaluated with a stack of numbers.</p>
+<p><strong>Algorithm.</strong></p>
+<ol>
+<li>Operand: append to the output.</li>
+<li><code>(</code>: push. <code>)</code>: pop to output until <code>(</code>, then discard <code>(</code>.</li>
+<li>Operator: pop by the rule above, then push it.</li>
+<li>At the end pop everything to the output.</li>
+<li>Evaluation: push digits; for an operator pop <code>b</code> then <code>a</code>, push <code>a op b</code>.</li>
+</ol>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">int prec(char c) {
+    if (c == &#39;^&#39;) return 3;
+    if (c == &#39;*&#39; || c == &#39;/&#39;) return 2;
+    if (c == &#39;+&#39; || c == &#39;-&#39;) return 1;
+    return 0;
+}
+string toPostfix(const string&amp; s) {
+    char st[200]; int top = -1;
+    string out;
+    for (int i = 0; i &lt; (int)s.size(); i++) {
+        char c = s[i];
+        if (isalnum((unsigned char)c)) out += c;
+        else if (c == &#39;(&#39;) st[++top] = c;
+        else if (c == &#39;)&#39;) { while (top &gt;= 0 &amp;&amp; st[top] != &#39;(&#39;) out += st[top--]; top--; }
+        else if (c != &#39; &#39;) {
+            while (top &gt;= 0 &amp;&amp; st[top] != &#39;(&#39; &amp;&amp;
+                   (prec(st[top]) &gt; prec(c) || (prec(st[top]) == prec(c) &amp;&amp; c != &#39;^&#39;)))
+                out += st[top--];
+            st[++top] = c;
+        }
+    }
+    while (top &gt;= 0) out += st[top--];
+    return out;
+}
+int evalPostfix(const string&amp; p) {
+    int st[200], top = -1;
+    for (int i = 0; i &lt; (int)p.size(); i++) {
+        char c = p[i];
+        if (isdigit((unsigned char)c)) st[++top] = c - &#39;0&#39;;
+        else {
+            int b = st[top--], a = st[top--];
+            switch (c) {
+                case &#39;+&#39;: st[++top] = a + b; break;
+                case &#39;-&#39;: st[++top] = a - b; break;
+                case &#39;*&#39;: st[++top] = a * b; break;
+                case &#39;/&#39;: st[++top] = a / b; break;
+                case &#39;^&#39;: st[++top] = (int)pow(a, b); break;
+            }
+        }
+    }
+    return st[top];
+}
+
+int main() {
+    string p = toPostfix(&#34;2+3*(4-1)^2&#34;);
+    cout &lt;&lt; p &lt;&lt; &#39; &#39; &lt;&lt; evalPostfix(p) &lt;&lt; &#39;\n&#39;;
+    cout &lt;&lt; toPostfix(&#34;2^3^2&#34;) &lt;&lt; &#39;\n&#39;;
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">2341-2^*+ 29
+232^^
+
+</code></pre>
+<p><strong>Complexity.</strong> <code>O(n)</code> time and space.</p>
+<h4>Solution C7: Daily Temperatures</h4>
+<p><strong>Approach.</strong> The stack holds indices of days still waiting for a warmer day, so temperatures decrease from bottom to top. When a warmer day arrives, it resolves every colder day on top of the stack. Each index is pushed once and popped once, so the total work is <code>O(n)</code>.</p>
+<p><strong>Algorithm.</strong></p>
+<ol>
+<li>For each day <code>i</code>, while the stack is not empty and <code>t[top] &lt; t[i]</code>: pop <code>j</code> and set <code>ans[j] = i - j</code>.</li>
+<li>Push <code>i</code>.</li>
+<li>Days left on the stack keep the answer <code>0</code>.</li>
+</ol>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">void dailyTemperatures(int t[], int n, int ans[]) {
+    int st[1000], top = -1;
+    for (int i = 0; i &lt; n; i++) ans[i] = 0;
+    for (int i = 0; i &lt; n; i++) {
+        while (top &gt;= 0 &amp;&amp; t[st[top]] &lt; t[i]) { int j = st[top--]; ans[j] = i - j; }
+        st[++top] = i;
+    }
+}
+
+int main() {
+    int t[8] = {73, 74, 75, 71, 69, 72, 76, 73}, ans[8];
+    dailyTemperatures(t, 8, ans);
+    for (int i = 0; i &lt; 8; i++) cout &lt;&lt; ans[i] &lt;&lt; &#39; &#39;;
+    cout &lt;&lt; &#39;\n&#39;;
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">1 1 4 2 1 1 0 0 
+
+</code></pre>
+<p><strong>Complexity.</strong> <code>O(n)</code> time, <code>O(n)</code> space.</p>
+<h4>Solution C8: Largest Rectangle in a Histogram</h4>
+<p><strong>Approach.</strong> A bar's best rectangle extends left and right until a shorter bar. A stack of indices with increasing heights finds both boundaries: when a shorter bar arrives, pop and compute the area of the popped bar, using the new stack top as the left boundary and the current index as the right boundary. A virtual bar of height <code>0</code> at position <code>n</code> flushes everything left on the stack.</p>
+<p><strong>Algorithm.</strong></p>
+<ol>
+<li>For <code>i = 0..n</code>, let <code>cur = h[i]</code> (or <code>0</code> when <code>i == n</code>).</li>
+<li>While the stack top has height <code>&gt;= cur</code>: pop it, <code>left = new top or -1</code>, <code>area = height * (i - left - 1)</code>, update the best.</li>
+<li>Push <code>i</code>.</li>
+</ol>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">int largestRect(int h[], int n) {
+    int st[1000], top = -1, best = 0;
+    for (int i = 0; i &lt;= n; i++) {
+        int cur = (i == n) ? 0 : h[i];
+        while (top &gt;= 0 &amp;&amp; h[st[top]] &gt;= cur) {
+            int ht = h[st[top--]];
+            int left = (top &gt;= 0) ? st[top] : -1;
+            best = max(best, ht * (i - left - 1));
+        }
+        st[++top] = i;
+    }
+    return best;
+}
+
+int main() {
+    int a[6] = {2, 1, 5, 6, 2, 3}, b[2] = {2, 4};
+    cout &lt;&lt; largestRect(a, 6) &lt;&lt; &#39; &#39; &lt;&lt; largestRect(b, 2) &lt;&lt; &#39;\n&#39;;
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">10 4
+
+</code></pre>
+<p><strong>Complexity.</strong> <code>O(n)</code> time, <code>O(n)</code> space.</p>
+<h4>Solution C9: Asteroid Collision</h4>
+<p><strong>Approach.</strong> A collision happens only when the stack top moves right and the incoming asteroid moves left. Keep resolving collisions while the incoming asteroid is alive and a collision is still possible. The array <code>st</code> itself is the answer.</p>
+<p><strong>Algorithm.</strong></p>
+<ol>
+<li>For each asteroid <code>x</code>, set <code>alive = true</code>.</li>
+<li>While <code>alive</code>, <code>x &lt; 0</code>, the stack is non-empty and the top is positive: if the top is smaller, pop it; if equal, pop it and set <code>alive = false</code>; if larger, set <code>alive = false</code>.</li>
+<li>If still alive, push <code>x</code>.</li>
+</ol>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">int asteroidCollision(int a[], int n, int st[]) {      // returns number of survivors
+    int top = -1;
+    for (int i = 0; i &lt; n; i++) {
+        int x = a[i];
+        bool alive = true;
+        while (alive &amp;&amp; x &lt; 0 &amp;&amp; top &gt;= 0 &amp;&amp; st[top] &gt; 0) {
+            if (st[top] &lt; -x) top--;                         // top explodes, x continues
+            else if (st[top] == -x) { top--; alive = false; } // both explode
+            else alive = false;                              // x explodes
+        }
+        if (alive) st[++top] = x;
+    }
+    return top + 1;
+}
+
+int main() {
+    int a[3] = {5, 10, -5}, b[3] = {10, 2, -5}, st[100];
+    int m = asteroidCollision(a, 3, st);
+    for (int i = 0; i &lt; m; i++) cout &lt;&lt; st[i] &lt;&lt; &#39; &#39;;
+    cout &lt;&lt; &#39;\n&#39;;
+    m = asteroidCollision(b, 3, st);
+    for (int i = 0; i &lt; m; i++) cout &lt;&lt; st[i] &lt;&lt; &#39; &#39;;
+    cout &lt;&lt; &#39;\n&#39;;
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">5 10 
+10 
+
+</code></pre>
+<p><strong>Complexity.</strong> <code>O(n)</code> time, <code>O(n)</code> space.</p>
+<h4>Solution C10: Sliding Window Maximum</h4>
+<p><strong>Approach.</strong> The deque stores indices whose values decrease from front to back, so the front is always the maximum of the current window. Remove the front when it falls out of the window, and remove smaller values from the back before inserting the new index, because they can never be a maximum again.</p>
+<p><strong>Algorithm.</strong></p>
+<ol>
+<li>If <code>dq[f] &lt;= i - k</code>, drop the front (<code>f++</code>).</li>
+<li>While the back value is <code>&lt;= a[i]</code>, drop the back (<code>r--</code>).</li>
+<li>Insert <code>i</code> at the back.</li>
+<li>Once <code>i &gt;= k - 1</code>, the answer for this window is <code>a[dq[f]]</code>.</li>
+</ol>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">int maxSliding(int a[], int n, int k, int res[]) {     // returns number of windows
+    int dq[1000], f = 0, r = 0, cnt = 0;               // deque is dq[f..r-1]
+    for (int i = 0; i &lt; n; i++) {
+        if (r &gt; f &amp;&amp; dq[f] &lt;= i - k) f++;
+        while (r &gt; f &amp;&amp; a[dq[r - 1]] &lt;= a[i]) r--;
+        dq[r++] = i;
+        if (i &gt;= k - 1) res[cnt++] = a[dq[f]];
+    }
+    return cnt;
+}
+
+int main() {
+    int a[8] = {1, 3, -1, -3, 5, 3, 6, 7}, res[10];
+    int m = maxSliding(a, 8, 3, res);
+    for (int i = 0; i &lt; m; i++) cout &lt;&lt; res[i] &lt;&lt; &#39; &#39;;
+    cout &lt;&lt; &#39;\n&#39;;
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">3 3 5 5 6 7 
+
+</code></pre>
+<p><strong>Complexity.</strong> <code>O(n)</code> time, <code>O(n)</code> space.</p>
+<h2>Part D: Pointers with Arrays, Jagged Arrays and OOP Concepts</h2>
+<h3>Questions</h3>
+<p><strong>D1. Jagged Array: Pascal's Triangle</strong></p>
+<ol>
+<li>Build Pascal's triangle with <code>n</code> rows as a <strong>jagged array</strong>: row <code>i</code> has <code>i + 1</code> columns and is allocated separately with <code>new</code>. Print it, then free all the memory.</li>
+<li>Write <code>int* flatten(int** a, int* len, int rows, int&amp; total)</code> that copies all rows, in order, into <strong>one newly allocated</strong> 1D array. <code>len[i]</code> is the length of row <code>i</code>, and <code>total</code> returns the total number of elements.</li>
+<li>Explain in words the difference between a jagged array and a normal 2D array such as <code>int a[3][3]</code>.</li>
+</ol>
+<p><strong>D2. Output Prediction with Pointers and Arrays</strong></p>
+<p>Predict the exact output of each snippet by hand before running it. Each snippet is independent.</p>
+<pre><code class="language-c++">// Snippet 1
+int a[]={10,20,30,40,50}; int*p=a+1;
+cout&lt;&lt;*p++&lt;&lt;&#34;\n&#34;; cout&lt;&lt;*p&lt;&lt;&#34;\n&#34;; cout&lt;&lt;*(p+2)&lt;&lt;&#34;\n&#34;; cout&lt;&lt;p[-1]&lt;&lt;&#34;\n&#34;;
+
+// Snippet 2
+int a[]={1,2,3,4,5}; int*p=a,*q=a+4;
+cout&lt;&lt;q-p&lt;&lt;&#34;\n&#34;; *q-- = 9; cout&lt;&lt;*q&lt;&lt;&#34; &#34;&lt;&lt;a[4]&lt;&lt;&#34;\n&#34;;
+
+// Snippet 3
+char s[]=&#34;DSA&#34;; char*p=s; while(*p) p++;
+cout&lt;&lt;(p-s)&lt;&lt;&#34; &#34;&lt;&lt;sizeof(s)&lt;&lt;&#34;\n&#34;;
+
+// Snippet 4
+int x=5,y=7; int*p=&amp;x; int**pp=&amp;p; **pp=10; *pp=&amp;y; **pp+=1;
+cout&lt;&lt;x&lt;&lt;&#34; &#34;&lt;&lt;y&lt;&lt;&#34; &#34;&lt;&lt;*p&lt;&lt;&#34;\n&#34;;
+
+// Snippet 5
+int m[2][3]={{1,2,3},{4,5,6}}; int*p=&amp;m[0][0];
+cout&lt;&lt;*(p+4)&lt;&lt;&#34; &#34;&lt;&lt;*(*(m+1)+1)&lt;&lt;&#34; &#34;&lt;&lt;sizeof(m)/sizeof(m[0])&lt;&lt;&#34;\n&#34;;
+
+// Snippet 6 (the trap)
+void f(int a[]){ cout&lt;&lt;sizeof(a)/sizeof(a[0])&lt;&lt;&#34; &#34;; a[0]=99; }
+int a[5]={1,2,3,4,5}; f(a); cout&lt;&lt;a[0]&lt;&lt;&#34; &#34;&lt;&lt;sizeof(a)/sizeof(a[0])&lt;&lt;&#34;\n&#34;;
+</code></pre>
+<p>In snippet 6, explain what <code>sizeof(a)</code> gives <strong>inside</strong> the function and why it differs from <code>sizeof(a)</code> in <code>main</code>.</p>
+<p><strong>D3. Matrix Class and the Rule of Three</strong></p>
+<p>Write a <code>Matrix</code> class that stores its data as a jagged <code>int**</code> (an array of row pointers). It must have:</p>
+<ul>
+<li>a constructor <code>Matrix(rows, cols)</code> that zero-initialises the data,</li>
+<li>a <strong>copy constructor</strong>, a <strong>copy assignment operator</strong> and a <strong>destructor</strong> (deep copy, no leaks),</li>
+<li><code>operator*</code> for matrix multiplication (throw an exception if the dimensions do not match),</li>
+<li><code>operator&lt;&lt;</code> to print the matrix.</li>
+</ul>
+<p>Then explain: what exactly goes wrong if the copy constructor is missing, and what happens if it is deleted but <code>operator*</code> still returns a <code>Matrix</code> by value?</p>
+<p><strong>D4. Card Game with Linked Lists</strong></p>
+<p>Create a <code>Card</code> class with a rank from <code>2</code> to <code>14</code> and a suit from <code>h</code>, <code>d</code>, <code>c</code>, <code>s</code>. Then:</p>
+<ol>
+<li>Generate all 52 unique cards and shuffle them randomly.</li>
+<li>Deal 5 cards to each of two players. Each player's hand is a <strong>linked list</strong>.</li>
+<li>Players take turns placing one card each, starting with Player 1 (the &quot;leader&quot;).</li>
+<li>If both placed cards have the <strong>same suit</strong>, the player with the higher rank becomes the next leader, and both cards are discarded.</li>
+<li>If the suits are <strong>different</strong>, both cards go to the end of the hand of the player who placed first, and that player leads again.</li>
+<li>The first player whose hand becomes empty wins.</li>
+</ol>
+<p>Assumptions to state: the winner is checked after each round; if both hands are empty after the same round, the player who led next wins; the game can loop forever, so stop after 1000 rounds and call it a draw.</p>
+<p><strong>D5. Inheritance and Virtual Functions: Predict the Output</strong></p>
+<p>Predict the <strong>exact output</strong>, including the order of constructor and destructor messages, for this program.</p>
+<pre><code class="language-c++">class A{ public: A(){cout&lt;&lt;&#34;A() &#34;;} virtual ~A(){cout&lt;&lt;&#34;~A &#34;;}
+         virtual void f(){cout&lt;&lt;&#34;A::f &#34;;} void g(){cout&lt;&lt;&#34;A::g &#34;;} };
+class B:public A{ public: B(){cout&lt;&lt;&#34;B() &#34;;} ~B(){cout&lt;&lt;&#34;~B &#34;;}
+         void f() override {cout&lt;&lt;&#34;B::f &#34;;} void g(){cout&lt;&lt;&#34;B::g &#34;;} };
+int main(){ A*p=new B(); p-&gt;f(); p-&gt;g(); delete p; cout&lt;&lt;&#34;\n&#34;;
+            B b; A&amp;r=b; r.f(); r.g(); cout&lt;&lt;&#34;\n&#34;; }
+</code></pre>
+<p>Also explain what changes if <code>~A</code> is <strong>not</strong> virtual, and why <code>f</code> and <code>g</code> behave differently.</p>
+<p><strong>D6. Polynomial Class with Operator Overloading</strong></p>
+<p>Write a <code>Poly</code> class that stores coefficients in a dynamic array (<code>c[i]</code> is the coefficient of <code>x^i</code>). Implement <code>operator+</code>, <code>operator*</code> and <code>operator&lt;&lt;</code>. Include a copy constructor, an assignment operator and a destructor. The output format must hide zero terms and coefficients of 1, so that <code>(x + 1) * (x - 1)</code> prints <code>x^2 - 1</code>.</p>
+<p><strong>D7. Template Stack with Dynamic Growth and Exceptions</strong></p>
+<p>Write <code>template&lt;class T&gt; class Stack</code> backed by a dynamic array. When the array is full, <code>push</code> must <strong>double</strong> the capacity (allocate a bigger array, copy, free the old one). <code>pop</code> and <code>peek</code> on an empty stack must throw <code>underflow_error</code>. Test it with <code>Stack&lt;string&gt;</code>, forcing at least one growth, and catch the exception.</p>
+<p><strong>D8. Spot the Bugs</strong></p>
+<p>Find <strong>all five bugs</strong> in this class, then write the corrected version.</p>
+<pre><code class="language-c++">class Buf{ int*d; int n;
+public:
+  Buf(int n):n(n){ d=new int[n]; }
+  ~Buf(){ delete d; }
+  Buf&amp; operator=(const Buf&amp;o){ delete[] d; n=o.n; d=new int[n];
+                               for(int i=0;i&lt;n;i++) d[i]=o.d[i]; return *this; }
+  int&amp; at(int i){ return d[i]; }
+};
+</code></pre>
+<p><strong>D9. Lower Triangular Matrix in a 1D Array</strong></p>
+<p>Store an <code>n x n</code> lower triangular matrix (all entries above the diagonal are zero) in a <strong>1D array of size <code>n(n+1)/2</code></strong>. Write:</p>
+<ul>
+<li><code>get(i, j)</code> and <code>set(i, j, v)</code> using a formula for the index,</li>
+<li><code>int* row(int i)</code> that returns a pointer to the first stored element of row <code>i</code>,</li>
+<li>a <code>mul</code> function that multiplies two lower triangular matrices and returns another lower triangular matrix, touching only stored elements.</li>
+</ul>
+<p><strong>D10. Pointer Parameters</strong></p>
+<p>Write these three functions using pointers:</p>
+<ol>
+<li><code>void grow(int*&amp; arr, int&amp; cap)</code> doubles the capacity of a dynamic array. Explain why the parameter must be <code>int*&amp;</code> and not <code>int*</code>.</li>
+<li><code>void rotateLeft(int* a, int n, int k)</code> rotates the array left by <code>k</code> positions using <strong>three reversals</strong> done through pointers.</li>
+<li><code>int* findMax(int* b, int* e)</code> returns a pointer to the maximum element in the range <code>[b, e)</code>.</li>
+</ol>
+<hr>
+<h3>Solutions</h3>
+<h4>Solution D1: Jagged Array: Pascal's Triangle</h4>
+<p><strong>Approach.</strong> A normal 2D array like <code>int a[3][3]</code> is one contiguous block where every row has the same length. A jagged array is an array of pointers: each row is allocated separately with its own length, so rows can differ in size and can sit anywhere in memory.</p>
+<p><strong>Algorithm.</strong></p>
+<ol>
+<li>Allocate <code>p = new int*[n]</code> and a length array <code>len</code>.</li>
+<li>For each row <code>i</code>: <code>len[i] = i + 1</code>, allocate <code>p[i]</code>, set the first and last element to 1, and fill the middle with <code>p[i-1][j-1] + p[i-1][j]</code>.</li>
+<li><code>flatten</code>: sum the lengths, allocate one array, copy row by row.</li>
+<li>Free every row with <code>delete[] p[i]</code>, then free <code>p</code>, <code>len</code> and the flat array.</li>
+</ol>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">int* flatten(int** a, int* len, int rows, int&amp; total) {
+    total = 0;
+    for (int i = 0; i &lt; rows; i++) total += len[i];
+    int* out = new int[total];
+    int k = 0;
+    for (int i = 0; i &lt; rows; i++)
+        for (int j = 0; j &lt; len[i]; j++) out[k++] = a[i][j];
+    return out;
+}
+
+int main() {
+    int n = 5;
+    int** p = new int*[n];
+    int* len = new int[n];
+    for (int i = 0; i &lt; n; i++) {
+        len[i] = i + 1;
+        p[i] = new int[len[i]];
+        p[i][0] = p[i][i] = 1;
+        for (int j = 1; j &lt; i; j++) p[i][j] = p[i - 1][j - 1] + p[i - 1][j];
+    }
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; len[i]; j++) cout &lt;&lt; p[i][j] &lt;&lt; &#39; &#39;;
+        cout &lt;&lt; &#39;\n&#39;;
+    }
+    int total;
+    int* flat = flatten(p, len, n, total);
+    for (int i = 0; i &lt; total; i++) cout &lt;&lt; flat[i] &lt;&lt; &#39; &#39;;
+    cout &lt;&lt; &#34;(&#34; &lt;&lt; total &lt;&lt; &#34; values)\n&#34;;
+    for (int i = 0; i &lt; n; i++) delete[] p[i];
+    delete[] p; delete[] len; delete[] flat;
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">1 
+1 1 
+1 2 1 
+1 3 3 1 
+1 4 6 4 1 
+1 1 1 1 2 1 1 3 3 1 1 4 6 4 1 (15 values)
+
+</code></pre>
+<p><strong>Complexity.</strong> <code>O(n^2)</code> time and space.</p>
+<h4>Solution D2: Output Prediction</h4>
+<p><strong>Approach.</strong> Reason with these rules: <code>p++</code> in <code>*p++</code> uses the old address and then moves <code>p</code>; pointer subtraction gives the number of elements between pointers; an array name decays to a pointer when passed to a function; <code>m + 1</code> on a 2D array moves a whole row.</p>
+<p><strong>Walk-through.</strong></p>
+<ol>
+<li><code>*p++</code> prints <code>20</code>, and <code>p</code> now points at <code>30</code>. Then <code>*p</code> is <code>30</code>, <code>*(p+2)</code> is <code>50</code>, <code>p[-1]</code> is <code>20</code>.</li>
+<li><code>q - p</code> is <code>4</code>. <code>*q-- = 9</code> writes <code>9</code> into <code>a[4]</code> and then moves <code>q</code> to <code>a[3]</code>, so it prints <code>4 9</code>.</li>
+<li><code>p</code> stops at the null character, so <code>p - s</code> is <code>3</code>. <code>sizeof(s)</code> is <code>4</code> because the null character is included.</li>
+<li><code>x</code> becomes 10, then <code>p</code> is redirected to <code>y</code>, which becomes 8. It prints <code>10 8 8</code>.</li>
+<li><code>*(p+4)</code> is the 5th element, <code>5</code>. <code>*(*(m+1)+1)</code> is <code>m[1][1]</code>, also <code>5</code>. <code>sizeof(m)/sizeof(m[0])</code> is the row count, <code>2</code>.</li>
+<li>Inside <code>f</code>, <code>a</code> is just an <code>int*</code>, so <code>sizeof(a)</code> is the pointer size (8 bytes on a 64-bit system) and the division gives <code>2</code> (it would be <code>1</code> on a 32-bit system). <code>a[0] = 99</code> changes the caller's array. Back in <code>main</code>, <code>a[0]</code> is <code>99</code> and <code>sizeof(a)/sizeof(a[0])</code> is <code>5</code>.</li>
+</ol>
+<p><strong>Code (verification program).</strong></p>
+<pre><code class="language-cpp">void f(int a[]) { cout &lt;&lt; sizeof(a) / sizeof(a[0]) &lt;&lt; &#34; &#34;; a[0] = 99; }
+
+int main() {
+    { int a[] = {10,20,30,40,50}; int* p = a + 1;
+      cout &lt;&lt; *p++ &lt;&lt; &#34;\n&#34;; cout &lt;&lt; *p &lt;&lt; &#34;\n&#34;; cout &lt;&lt; *(p + 2) &lt;&lt; &#34;\n&#34;; cout &lt;&lt; p[-1] &lt;&lt; &#34;\n&#34;; }
+    { int a[] = {1,2,3,4,5}; int *p = a, *q = a + 4;
+      cout &lt;&lt; q - p &lt;&lt; &#34;\n&#34;; *q-- = 9; cout &lt;&lt; *q &lt;&lt; &#34; &#34; &lt;&lt; a[4] &lt;&lt; &#34;\n&#34;; }
+    { char s[] = &#34;DSA&#34;; char* p = s; while (*p) p++;
+      cout &lt;&lt; (p - s) &lt;&lt; &#34; &#34; &lt;&lt; sizeof(s) &lt;&lt; &#34;\n&#34;; }
+    { int x = 5, y = 7; int* p = &amp;x; int** pp = &amp;p; **pp = 10; *pp = &amp;y; **pp += 1;
+      cout &lt;&lt; x &lt;&lt; &#34; &#34; &lt;&lt; y &lt;&lt; &#34; &#34; &lt;&lt; *p &lt;&lt; &#34;\n&#34;; }
+    { int m[2][3] = {{1,2,3},{4,5,6}}; int* p = &amp;m[0][0];
+      cout &lt;&lt; *(p + 4) &lt;&lt; &#34; &#34; &lt;&lt; *(*(m + 1) + 1) &lt;&lt; &#34; &#34; &lt;&lt; sizeof(m) / sizeof(m[0]) &lt;&lt; &#34;\n&#34;; }
+    { int a[5] = {1,2,3,4,5}; f(a); cout &lt;&lt; a[0] &lt;&lt; &#34; &#34; &lt;&lt; sizeof(a) / sizeof(a[0]) &lt;&lt; &#34;\n&#34;; }
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">20
+30
+50
+20
+4
+4 9
+3 4
+10 8 8
+5 5 2
+2 99 5
+
+</code></pre>
+<p><strong>Complexity.</strong> Not applicable (output tracing).</p>
+<h4>Solution D3: Matrix Class and the Rule of Three</h4>
+<p><strong>Approach.</strong> Without a copy constructor the compiler copies only the <code>d</code> pointer (shallow copy), so two matrices share the same rows and both free them, which crashes at the second destructor. Returning by value from <code>operator*</code> is exactly where a copy can happen (unless the compiler elides it), so deleting the copy constructor makes that code fail to compile on older standards. The fix is a deep copy: allocate new rows and copy the values.</p>
+<p><strong>Algorithm.</strong></p>
+<ol>
+<li><code>alloc()</code> creates <code>r</code> zero-filled rows of <code>c</code> ints. <code>freeAll()</code> releases them.</li>
+<li>Copy constructor: copy <code>r</code>, <code>c</code>, call <code>alloc()</code>, copy all values.</li>
+<li>Assignment: return early on self-assignment, then free, reallocate, copy.</li>
+<li><code>operator*</code>: check <code>c == o.r</code>, then triple loop <code>res[i][j] += d[i][k] * o.d[k][j]</code>.</li>
+</ol>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">class Matrix {
+    int r, c; int** d;
+    void alloc() { d = new int*[r]; for (int i = 0; i &lt; r; i++) d[i] = new int[c](); }
+    void freeAll() { for (int i = 0; i &lt; r; i++) delete[] d[i]; delete[] d; }
+public:
+    Matrix(int rows, int cols) : r(rows), c(cols) { alloc(); }
+    Matrix(const Matrix&amp; o) : r(o.r), c(o.c) {
+        alloc();
+        for (int i = 0; i &lt; r; i++) for (int j = 0; j &lt; c; j++) d[i][j] = o.d[i][j];
+    }
+    Matrix&amp; operator=(const Matrix&amp; o) {
+        if (this == &amp;o) return *this;
+        freeAll(); r = o.r; c = o.c; alloc();
+        for (int i = 0; i &lt; r; i++) for (int j = 0; j &lt; c; j++) d[i][j] = o.d[i][j];
+        return *this;
+    }
+    ~Matrix() { freeAll(); }
+    int&amp; at(int i, int j) { return d[i][j]; }
+    Matrix operator*(const Matrix&amp; o) const {
+        if (c != o.r) throw invalid_argument(&#34;dimension mismatch&#34;);
+        Matrix res(r, o.c);
+        for (int i = 0; i &lt; r; i++)
+            for (int j = 0; j &lt; o.c; j++)
+                for (int k = 0; k &lt; c; k++) res.d[i][j] += d[i][k] * o.d[k][j];
+        return res;
+    }
+    friend ostream&amp; operator&lt;&lt;(ostream&amp; os, const Matrix&amp; m) {
+        for (int i = 0; i &lt; m.r; i++) {
+            for (int j = 0; j &lt; m.c; j++) os &lt;&lt; m.d[i][j] &lt;&lt; &#39; &#39;;
+            os &lt;&lt; &#39;\n&#39;;
+        }
+        return os;
+    }
+};
+
+int main() {
+    Matrix a(2, 3), b(3, 2);
+    int v = 1;
+    for (int i = 0; i &lt; 2; i++) for (int j = 0; j &lt; 3; j++) a.at(i, j) = v++;
+    v = 1;
+    for (int i = 0; i &lt; 3; i++) for (int j = 0; j &lt; 2; j++) b.at(i, j) = v++;
+    Matrix c = a * b;
+    cout &lt;&lt; c;
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">22 28 
+49 64 
+
+</code></pre>
+<p><strong>Complexity.</strong> Multiplication is <code>O(r * c * o.c)</code>.</p>
+<h4>Solution D4: Card Game with Linked Lists</h4>
+<p><strong>Approach.</strong> A Fisher-Yates shuffle of the 52 cards guarantees unique cards with no duplicate checking. Each <code>Hand</code> is a singly linked list with <code>add</code> at the tail and <code>play</code> at the head. The leader index decides who places first.</p>
+<p><strong>Algorithm.</strong></p>
+<ol>
+<li>Build the deck: rank <code>2 + i % 13</code>, suit <code>i / 13</code>. Shuffle from the end: swap <code>deck[i]</code> with <code>deck[rand() % (i + 1)]</code>.</li>
+<li>Deal cards <code>0..4</code> to hand 0 and <code>5..9</code> to hand 1.</li>
+<li>Each round: the leader plays first, the follower plays second.</li>
+<li>Same suit: the higher rank leads next, both cards vanish. Different suits: the leader's hand receives both cards and the leader leads again.</li>
+<li>After each round check for an empty hand. Stop after 1000 rounds.</li>
+</ol>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">class Card {
+public:
+    int rank; char suit;
+    Card(int r = 2, char s = &#39;h&#39;) : rank(r), suit(s) {}
+};
+struct CNode { Card c; CNode* next; CNode(Card cd) : c(cd), next(nullptr) {} };
+
+class Hand {
+    CNode *head = nullptr, *tail = nullptr;
+    int n = 0;
+public:
+    Hand() {}
+    Hand(const Hand&amp;) = delete;
+    Hand&amp; operator=(const Hand&amp;) = delete;
+    void add(Card c) {
+        CNode* x = new CNode(c);
+        if (!tail) head = tail = x; else { tail-&gt;next = x; tail = x; }
+        n++;
+    }
+    Card play() {
+        CNode* x = head;
+        Card c = x-&gt;c;
+        head = head-&gt;next;
+        if (!head) tail = nullptr;
+        delete x; n--;
+        return c;
+    }
+    bool empty() const { return n == 0; }
+    ~Hand() { while (head) play(); }
+};
+
+int main() {
+    srand(time(0));
+    Card deck[52];
+    const char suits[4] = {&#39;h&#39;, &#39;d&#39;, &#39;c&#39;, &#39;s&#39;};
+    for (int i = 0; i &lt; 52; i++) deck[i] = Card(2 + i % 13, suits[i / 13]);
+    for (int i = 51; i &gt; 0; i--) swap(deck[i], deck[rand() % (i + 1)]);   // Fisher-Yates
+
+    Hand h[2];
+    for (int i = 0; i &lt; 5; i++) { h[0].add(deck[i]); h[1].add(deck[5 + i]); }
+
+    int lead = 0, winner = -1;
+    for (int round = 1; round &lt;= 1000 &amp;&amp; winner &lt; 0; round++) {
+        int foll = 1 - lead;
+        Card a = h[lead].play(), b = h[foll].play();
+        cout &lt;&lt; &#34;Round &#34; &lt;&lt; round &lt;&lt; &#34;: P&#34; &lt;&lt; lead + 1 &lt;&lt; &#34; &#34; &lt;&lt; a.rank &lt;&lt; a.suit
+             &lt;&lt; &#34; vs P&#34; &lt;&lt; foll + 1 &lt;&lt; &#34; &#34; &lt;&lt; b.rank &lt;&lt; b.suit &lt;&lt; &#39;\n&#39;;
+        if (a.suit == b.suit) {
+            if (b.rank &gt; a.rank) lead = foll;       // higher rank leads next, cards discarded
+        } else {
+            h[lead].add(a); h[lead].add(b);         // leader keeps both and leads again
+        }
+        bool e0 = h[0].empty(), e1 = h[1].empty();
+        if (e0 &amp;&amp; e1) winner = lead;
+        else if (e0) winner = 0;
+        else if (e1) winner = 1;
+    }
+    if (winner &gt;= 0) cout &lt;&lt; &#34;Winner: Player &#34; &lt;&lt; winner + 1 &lt;&lt; &#34;, loser: Player &#34; &lt;&lt; 2 - winner &lt;&lt; &#39;\n&#39;;
+    else cout &lt;&lt; &#34;Draw (round cap reached)\n&#34;;
+}
+</code></pre>
+<p><strong>Sample output</strong> (first lines of one run; the game is random, so yours will differ).</p>
+<pre><code class="language-text">Round 1: P1 9s vs P2 3h
+Round 2: P1 4c vs P2 14d
+Round 3: P1 4s vs P2 5c
+Round 4: P1 5s vs P2 4d
+Round 5: P1 6c vs P2 13s
+Winner: Player 2, loser: Player 1
+
+</code></pre>
+<p><strong>Complexity.</strong> <code>O(1)</code> per round, at most 1000 rounds.</p>
+<h4>Solution D5: Inheritance and Virtual Functions</h4>
+<p><strong>Approach.</strong> <code>f</code> is virtual, so a call through <code>A*</code> or <code>A&amp;</code> reaches <code>B::f</code>. <code>g</code> is not virtual, so the static (declared) type decides and <code>A::g</code> runs. Construction runs base first, then derived. Destruction runs derived first, then base. The second line's destructors appear after the second newline because <code>b</code> is destroyed when <code>main</code> returns.</p>
+<p><strong>If <code>~A</code> were not virtual:</strong> <code>delete p</code> through an <code>A*</code> would run only <code>~A</code> and skip <code>~B</code>. That is undefined behaviour and leaks anything <code>B</code> owns.</p>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">class A { public: A() { cout &lt;&lt; &#34;A() &#34;; } virtual ~A() { cout &lt;&lt; &#34;~A &#34;; }
+          virtual void f() { cout &lt;&lt; &#34;A::f &#34;; } void g() { cout &lt;&lt; &#34;A::g &#34;; } };
+class B : public A { public: B() { cout &lt;&lt; &#34;B() &#34;; } ~B() { cout &lt;&lt; &#34;~B &#34;; }
+          void f() override { cout &lt;&lt; &#34;B::f &#34;; } void g() { cout &lt;&lt; &#34;B::g &#34;; } };
+
+int main() {
+    A* p = new B(); p-&gt;f(); p-&gt;g(); delete p; cout &lt;&lt; &#34;\n&#34;;
+    B b; A&amp; r = b; r.f(); r.g(); cout &lt;&lt; &#34;\n&#34;;
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">A() B() B::f A::g ~B ~A 
+A() B() B::f A::g 
+~B ~A 
+
+</code></pre>
+<p><strong>Complexity.</strong> Not applicable (output tracing).</p>
+<h4>Solution D6: Polynomial Class</h4>
+<p><strong>Approach.</strong> <code>c[i]</code> holds the coefficient of <code>x^i</code>. Addition adds matching coefficients. Multiplication adds <code>c[i] * o.c[j]</code> into index <code>i + j</code>. The assignment operator uses copy-and-swap, which handles self-assignment and exceptions in one line.</p>
+<p><strong>Algorithm.</strong></p>
+<ol>
+<li><code>operator+</code>: result degree is the larger degree, add both coefficient arrays into it.</li>
+<li><code>operator*</code>: result degree is the sum of degrees, double loop <code>r.c[i + j] += c[i] * o.c[j]</code>.</li>
+<li><code>operator&lt;&lt;</code>: go from the highest degree down, skip zeros, print the sign as <code>+</code> or <code>-</code>, hide a coefficient of 1 unless it is the constant term.</li>
+</ol>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">class Poly {
+    int deg; int* c;
+public:
+    Poly(int d = 0) : deg(d) { c = new int[d + 1](); }
+    Poly(const Poly&amp; o) : deg(o.deg) { c = new int[deg + 1]; copy(o.c, o.c + deg + 1, c); }
+    Poly&amp; operator=(Poly o) { swap(deg, o.deg); swap(c, o.c); return *this; }
+    ~Poly() { delete[] c; }
+    int&amp; operator[](int i) { return c[i]; }
+    Poly operator+(const Poly&amp; o) const {
+        Poly r(max(deg, o.deg));
+        for (int i = 0; i &lt;= deg; i++) r.c[i] += c[i];
+        for (int i = 0; i &lt;= o.deg; i++) r.c[i] += o.c[i];
+        return r;
+    }
+    Poly operator*(const Poly&amp; o) const {
+        Poly r(deg + o.deg);
+        for (int i = 0; i &lt;= deg; i++) for (int j = 0; j &lt;= o.deg; j++) r.c[i + j] += c[i] * o.c[j];
+        return r;
+    }
+    friend ostream&amp; operator&lt;&lt;(ostream&amp; os, const Poly&amp; p) {
+        bool first = true;
+        for (int i = p.deg; i &gt;= 0; i--) {
+            if (!p.c[i]) continue;
+            if (!first) os &lt;&lt; (p.c[i] &gt; 0 ? &#34; + &#34; : &#34; - &#34;);
+            else if (p.c[i] &lt; 0) os &lt;&lt; &#34;-&#34;;
+            int a = abs(p.c[i]);
+            if (a != 1 || i == 0) os &lt;&lt; a;
+            if (i &gt; 0) os &lt;&lt; &#34;x&#34;;
+            if (i &gt; 1) os &lt;&lt; &#34;^&#34; &lt;&lt; i;
+            first = false;
+        }
+        if (first) os &lt;&lt; 0;
+        return os;
+    }
+};
+
+int main() {
+    Poly a(1), b(1);
+    a[1] = 1; a[0] = 1;       // x + 1
+    b[1] = 1; b[0] = -1;      // x - 1
+    cout &lt;&lt; a * b &lt;&lt; &#39;\n&#39;;
+    cout &lt;&lt; a + b &lt;&lt; &#39;\n&#39;;
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">x^2 - 1
+2x
+
+</code></pre>
+<p><strong>Complexity.</strong> Addition <code>O(max degree)</code>, multiplication <code>O(deg1 * deg2)</code>.</p>
+<h4>Solution D7: Template Stack with Growth and Exceptions</h4>
+<p><strong>Approach.</strong> <code>grow</code> allocates an array of double the size, copies the elements, frees the old array and updates <code>cap</code>. Copying of the stack is disabled because a shallow copy of <code>a</code> would be freed twice.</p>
+<p><strong>Algorithm.</strong></p>
+<ol>
+<li><code>push</code>: if <code>top + 1 == cap</code>, call <code>grow()</code>, then store the element.</li>
+<li><code>pop</code> / <code>peek</code>: if <code>top &lt; 0</code>, throw <code>underflow_error</code>; otherwise return the top element.</li>
+<li>The destructor calls <code>delete[] a</code>.</li>
+</ol>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">template &lt;class T&gt;
+class Stack {
+    T* a; int top, cap;
+    void grow() {
+        T* b = new T[cap * 2];
+        for (int i = 0; i &lt;= top; i++) b[i] = a[i];
+        delete[] a; a = b; cap *= 2;
+    }
+public:
+    Stack(int c = 2) : top(-1), cap(c) { a = new T[c]; }
+    Stack(const Stack&amp;) = delete;
+    Stack&amp; operator=(const Stack&amp;) = delete;
+    ~Stack() { delete[] a; }
+    void push(const T&amp; x) { if (top + 1 == cap) grow(); a[++top] = x; }
+    T pop() { if (top &lt; 0) throw underflow_error(&#34;stack empty&#34;); return a[top--]; }
+    T&amp; peek() { if (top &lt; 0) throw underflow_error(&#34;stack empty&#34;); return a[top]; }
+    bool empty() const { return top &lt; 0; }
+};
+
+int main() {
+    Stack&lt;string&gt; s;
+    s.push(&#34;a&#34;); s.push(&#34;b&#34;); s.push(&#34;c&#34;);    // forces a grow from capacity 2
+    cout &lt;&lt; s.pop() &lt;&lt; s.pop() &lt;&lt; s.pop() &lt;&lt; &#39;\n&#39;;
+    try { s.pop(); } catch (const underflow_error&amp; e) { cout &lt;&lt; &#34;caught: &#34; &lt;&lt; e.what() &lt;&lt; &#39;\n&#39;; }
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">cba
+caught: stack empty
+
+</code></pre>
+<p><strong>Complexity.</strong> <code>push</code> is amortized <code>O(1)</code>, <code>pop</code> is <code>O(1)</code>.</p>
+<h4>Solution D8: Spot the Bugs</h4>
+<p><strong>The five bugs.</strong></p>
+<ol>
+<li>There is no copy constructor, so copying a <code>Buf</code> shares <code>d</code> and causes a double free.</li>
+<li><code>delete d</code> must be <code>delete[] d</code> because <code>d</code> was allocated with <code>new[]</code>.</li>
+<li>Self-assignment (<code>b = b</code>) deletes <code>d</code> first and then reads from the freed memory.</li>
+<li>The array is uninitialised, so its contents are garbage (use <code>new int[n]()</code>).</li>
+<li><code>at</code> has no bounds check.</li>
+</ol>
+<p><strong>Algorithm for the fix.</strong></p>
+<ol>
+<li>Value-initialise in the constructor.</li>
+<li>Add a deep-copy constructor.</li>
+<li>Use <code>delete[]</code> in the destructor.</li>
+<li>In <code>operator=</code>, return early on self-assignment and allocate the new array <strong>before</strong> deleting the old one.</li>
+<li>Throw <code>out_of_range</code> in <code>at</code> for an invalid index.</li>
+</ol>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">class Buf {
+    int* d; int n;
+public:
+    Buf(int sz) : n(sz) { d = new int[n](); }                  // fix 4
+    Buf(const Buf&amp; o) : n(o.n) {                                // fix 1
+        d = new int[n];
+        for (int i = 0; i &lt; n; i++) d[i] = o.d[i];
+    }
+    ~Buf() { delete[] d; }                                      // fix 2
+    Buf&amp; operator=(const Buf&amp; o) {
+        if (this == &amp;o) return *this;                           // fix 3
+        int* nd = new int[o.n];
+        for (int i = 0; i &lt; o.n; i++) nd[i] = o.d[i];
+        delete[] d; d = nd; n = o.n;
+        return *this;
+    }
+    int&amp; at(int i) {
+        if (i &lt; 0 || i &gt;= n) throw out_of_range(&#34;Buf::at&#34;);     // fix 5
+        return d[i];
+    }
+};
+
+int main() {
+    Buf a(3), b(3);
+    a.at(0) = 7;
+    b = a; b = b;
+    Buf c(b);
+    cout &lt;&lt; c.at(0) &lt;&lt; &#39;\n&#39;;
+    try { c.at(3); } catch (const out_of_range&amp;) { cout &lt;&lt; &#34;out of range\n&#34;; }
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">7
+out of range
+
+</code></pre>
+<p><strong>Complexity.</strong> Copy and assignment are <code>O(n)</code>, <code>at</code> is <code>O(1)</code>.</p>
+<h4>Solution D9: Lower Triangular Matrix in a 1D Array</h4>
+<p><strong>Approach.</strong> Row <code>i</code> is preceded by <code>1 + 2 + ... + i = i(i+1)/2</code> stored elements, so the entry <code>(i, j)</code> with <code>j &lt;= i</code> lives at index <code>i(i+1)/2 + j</code>. Entries above the diagonal are zero and never stored. In the product, <code>C[i][j]</code> only sums over <code>k</code> from <code>j</code> to <code>i</code>, because every other term multiplies by a zero.</p>
+<p><strong>Algorithm.</strong></p>
+<ol>
+<li><code>row(i)</code> returns <code>a + i * (i + 1) / 2</code>.</li>
+<li><code>set</code> ignores positions above the diagonal; <code>get</code> returns <code>0</code> for them.</li>
+<li><code>mul</code>: for <code>i = 0..n-1</code>, <code>j = 0..i</code>, <code>C[i][j] = sum over k = j..i of A[i][k] * B[k][j]</code>.</li>
+</ol>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">class LowerTri {
+    int n; int* a;
+public:
+    LowerTri(int sz) : n(sz) { a = new int[n * (n + 1) / 2](); }
+    ~LowerTri() { delete[] a; }
+    LowerTri(const LowerTri&amp;) = delete;
+    LowerTri&amp; operator=(const LowerTri&amp;) = delete;
+    int* row(int i) { return a + i * (i + 1) / 2; }
+    void set(int i, int j, int v) { if (j &lt;= i) row(i)[j] = v; }
+    int get(int i, int j) const { return j &lt;= i ? a[i * (i + 1) / 2 + j] : 0; }
+    LowerTri* mul(const LowerTri&amp; o) const {
+        LowerTri* r = new LowerTri(n);
+        for (int i = 0; i &lt; n; i++)
+            for (int j = 0; j &lt;= i; j++) {
+                int s = 0;
+                for (int k = j; k &lt;= i; k++) s += get(i, k) * o.get(k, j);
+                r-&gt;set(i, j, s);
+            }
+        return r;
+    }
+    void print() const {
+        for (int i = 0; i &lt; n; i++) {
+            for (int j = 0; j &lt; n; j++) cout &lt;&lt; get(i, j) &lt;&lt; &#39; &#39;;
+            cout &lt;&lt; &#39;\n&#39;;
+        }
+    }
+};
+
+int main() {
+    LowerTri a(3), b(3);
+    int v = 1;
+    for (int i = 0; i &lt; 3; i++) for (int j = 0; j &lt;= i; j++) { a.set(i, j, v); b.set(i, j, v); v++; }
+    LowerTri* c = a.mul(b);
+    c-&gt;print();
+    delete c;
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">1 0 0 
+8 9 0 
+38 45 36 
+
+</code></pre>
+<p><strong>Complexity.</strong> Storage is <code>n(n+1)/2</code> instead of <code>n^2</code>. Multiplication is <code>O(n^3 / 6)</code>, still <code>O(n^3)</code>.</p>
+<h4>Solution D10: Pointer Parameters</h4>
+<p><strong>Approach.</strong> <code>int*&amp; arr</code> is a reference to the caller's pointer, so assigning <code>arr = b</code> inside <code>grow</code> changes the caller's pointer. With plain <code>int* arr</code> you would only change a local copy and the caller would keep pointing at freed memory. Rotating left by <code>k</code> is: reverse the first <code>k</code> elements, reverse the remaining <code>n - k</code>, then reverse the whole array.</p>
+<p><strong>Algorithm.</strong></p>
+<ol>
+<li><code>grow</code>: allocate <code>2 * cap</code>, copy <code>cap</code> elements, <code>delete[]</code> the old array, set <code>arr = b</code>, double <code>cap</code>.</li>
+<li><code>rotateLeft</code>: reduce <code>k %= n</code>, then three calls of a pointer-based <code>rev(begin, end)</code>.</li>
+<li><code>findMax</code>: keep a pointer <code>m</code> to the best element and scan <code>b + 1</code> up to (not including) <code>e</code>.</li>
+</ol>
+<p><strong>Code.</strong></p>
+<pre><code class="language-cpp">void grow(int*&amp; arr, int&amp; cap) {
+    int* b = new int[cap * 2];
+    for (int i = 0; i &lt; cap; i++) b[i] = arr[i];
+    delete[] arr;
+    arr = b;
+    cap *= 2;
+}
+void rev(int* b, int* e) { while (b &lt; e) { swap(*b, *e); b++; e--; } }   // e is inclusive
+void rotateLeft(int* a, int n, int k) {
+    if (n &lt;= 0) return;
+    k %= n;
+    if (k == 0) return;
+    rev(a, a + k - 1);
+    rev(a + k, a + n - 1);
+    rev(a, a + n - 1);
+}
+int* findMax(int* b, int* e) {
+    int* m = b;
+    for (int* p = b + 1; p &lt; e; p++) if (*p &gt; *m) m = p;
+    return m;
+}
+
+int main() {
+    int cap = 2, n = 0;
+    int* a = new int[cap];
+    for (int i = 1; i &lt;= 10; i++) { if (n == cap) grow(a, cap); a[n++] = i; }
+    rotateLeft(a, n, 3);
+    for (int i = 0; i &lt; n; i++) cout &lt;&lt; a[i] &lt;&lt; &#39; &#39;;
+    cout &lt;&lt; &#34;| max at index &#34; &lt;&lt; findMax(a, a + n) - a &lt;&lt; &#39;\n&#39;;
+    delete[] a;
+}
+</code></pre>
+<p><strong>Sample output.</strong></p>
+<pre><code class="language-text">4 5 6 7 8 9 10 1 2 3 | max at index 6
+
+</code></pre>
+<p><strong>Complexity.</strong> <code>grow</code> is <code>O(cap)</code>, <code>rotateLeft</code> is <code>O(n)</code> time and <code>O(1)</code> space, <code>findMax</code> is <code>O(n)</code>.</p>
+
+</body></html>

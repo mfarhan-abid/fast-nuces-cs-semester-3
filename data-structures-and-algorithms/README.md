@@ -9,11 +9,124 @@ Related project: [ChronoDB](https://github.com/mfarhan-abid/chronodb), a time-tr
 ## Contents
 
 <!-- contents:start -->
+### Exam prep
+
+- [Avl tree](exam-prep/avl-tree.cpp)
+- [Binary search tree operations](exam-prep/binary-search-tree-operations.cpp)
+- [Hash functions](exam-prep/hash-functions.cpp)
+- [Hashing with chaining](exam-prep/hashing-with-chaining.cpp)
+- [Hashing with open addressing](exam-prep/hashing-with-open-addressing.cpp)
+- [Lab final revision guide](exam-prep/lab-final-revision-guide.pdf)
+- [Practice questions with solutions](exam-prep/practice-questions-with-solutions.pdf)
+- [Practice workbook full](exam-prep/practice-workbook-full.html)
+- [Practice workbook](exam-prep/practice-workbook.md)
+- [Records with quick sort](exam-prep/records-with-quick-sort.cpp)
+- [Words with merge sort](exam-prep/words-with-merge-sort.cpp)
+
+### Labs / lab 02
+
+- [Q1](labs/lab-02/q1.cpp)
+- [Q2](labs/lab-02/q2.cpp)
+- [Q3](labs/lab-02/q3.cpp)
+
+### Labs / lab 03
+
+- [Q1](labs/lab-03/q1.cpp)
+- [Q2](labs/lab-03/q2.cpp)
+- [Q3](labs/lab-03/q3.cpp)
+- [Q4](labs/lab-03/q4.cpp)
+
+### Labs / lab 04
+
+- [Q1](labs/lab-04/q1.cpp)
+- [Q2](labs/lab-04/q2.cpp)
+- [Q3](labs/lab-04/q3.cpp)
+
+### Labs / lab 05
+
+- [Q1](labs/lab-05/q1.cpp)
+- [Q2](labs/lab-05/q2.cpp)
+- [Q3](labs/lab-05/q3.cpp)
+- [Q4](labs/lab-05/q4.cpp)
+- [Q5](labs/lab-05/q5.cpp)
+
+### Labs / lab 06
+
+- [Q1](labs/lab-06/q1.cpp)
+- [Q2](labs/lab-06/q2.cpp)
+- [Q3](labs/lab-06/q3.cpp)
+
+### Labs / lab 07
+
+- [Q1](labs/lab-07/q1.cpp)
+- [Q2](labs/lab-07/q2.cpp)
+- [Q3](labs/lab-07/q3.cpp)
+- [Q4](labs/lab-07/q4.cpp)
+
+### Notes
+
+- [Hashing annotated](notes/hashing-annotated.cpp)
+- [Heaps guide](notes/heaps-guide.pdf)
+- [Lab final avl trees](notes/lab-final-avl-trees.pdf)
+- [Lab final heaps](notes/lab-final-heaps.pdf)
+- [Lab final linked lists](notes/lab-final-linked-lists.pdf)
+- [Lab final queues](notes/lab-final-queues.pdf)
+- [Lab final sorting and searching](notes/lab-final-sorting-and-searching.pdf)
+- [Lab final stacks](notes/lab-final-stacks.pdf)
+- [Sorting algorithms explained](notes/sorting-algorithms-explained.html)
+
+### Programs / graphs
+
+- [Algo only traces](programs/graphs/algo-only-traces.cpp)
+- [Algo practice](programs/graphs/algo-practice.cpp)
+- [Dijkstra pq](programs/graphs/dijkstra-pq.cpp)
+- [Graph classes](programs/graphs/graph-classes.cpp)
+- [Graphs advanced](programs/graphs/graphs-advanced.cpp)
+- [Graphs basic](programs/graphs/graphs-basic.cpp)
+- [Graphs output predict](programs/graphs/graphs-output-predict.cpp)
+- [Graphs practice traces](programs/graphs/graphs-practice-traces.cpp)
+- [Graphs practice](programs/graphs/graphs-practice.cpp)
+- [Graphs scenarios](programs/graphs/graphs-scenarios.cpp)
+- [Graphs traces](programs/graphs/graphs-traces.cpp)
+
+### Programs / heaps and hashing
+
+- [Bst to heap conversion](programs/heaps-and-hashing/bst-to-heap-conversion.cpp)
+- [Hashing](programs/heaps-and-hashing/hashing.cpp)
+
+### Programs / linked lists
+
+- [Circular linked list](programs/linked-lists/circular-linked-list.cpp)
+- [Doubly linked list](programs/linked-lists/doubly-linked-list.cpp)
+- [Linked list](programs/linked-lists/linked-list.cpp)
+
+### Programs / recursion
+
+- [Largest forest](programs/recursion/largest-forest.cpp)
+- [Recursive path finding in grid](programs/recursion/recursive-path-finding-in-grid.cpp)
+
 ### Programs / sorting
 
 - [Insertion sort](programs/sorting/insertion-sort.cpp)
+- [Merge sort](programs/sorting/merge-sort.cpp)
 - [Optimised bubble sort](programs/sorting/optimised-bubble-sort.cpp)
+- [Quick sort](programs/sorting/quick-sort.cpp)
+- [Radix sort](programs/sorting/radix-sort.cpp)
 - [Selection sort](programs/sorting/selection-sort.cpp)
+- [Shell sort](programs/sorting/shell-sort.cpp)
+
+### Programs / stacks and queues
+
+- [Circular queues](programs/stacks-and-queues/circular-queues.cpp)
+- [Queue using array](programs/stacks-and-queues/queue-using-array.cpp)
+- [Queue using linked list](programs/stacks-and-queues/queue-using-linked-list.cpp)
+- [Stack using array](programs/stacks-and-queues/stack-using-array.cpp)
+- [Stack using linked list](programs/stacks-and-queues/stack-using-linked-list.cpp)
+
+### Programs / trees
+
+- [Binary search tree](programs/trees/binary-search-tree.cpp)
+- [Simple binary tree](programs/trees/simple-binary-tree.cpp)
 <!-- contents:end -->
 
 [Back to all courses](../README.md)
