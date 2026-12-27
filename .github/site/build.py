@@ -35,6 +35,7 @@ PAGE = """<!doctype html>
 <title>{title}</title>
 <meta name="description" content="{description}">
 <link rel="canonical" href="{url}">
+<meta name="google-site-verification" content="XAsVTQXXXI6zTeRUQdXeThxGygn4yYrGKJY8U43GJdI">
 <link rel="stylesheet" href="{base}style.css">{math}
 </head>
 <body>
