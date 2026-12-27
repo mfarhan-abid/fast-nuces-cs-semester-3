@@ -7,6 +7,10 @@ Related project: [Stack Smash Lab](https://github.com/mfarhan-abid/stack-smash-l
 ## Contents
 
 <!-- contents:start -->
+### Notes
+
+- [Chapter 3 assembly fundamentals](notes/chapter-3-assembly-fundamentals.html)
+
 ### Programs
 
 - [Star patterns](programs/star-patterns.asm.txt)
