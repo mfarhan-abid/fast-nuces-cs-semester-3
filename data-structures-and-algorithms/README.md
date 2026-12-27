@@ -10,7 +10,7 @@ Related project: [ChronoDB](https://github.com/mfarhan-abid/chronodb), a time-tr
 
 | Topic | Learn | Code |
 |---|---|---|
-| Sorting and searching | [Explained](notes/sorting-algorithms-explained.html), [lab final guide](notes/lab-final-sorting-and-searching.pdf) | [Merge](programs/sorting/merge-sort.cpp), [quick](programs/sorting/quick-sort.cpp), [radix](programs/sorting/radix-sort.cpp), [shell](programs/sorting/shell-sort.cpp) |
+| Sorting and searching | [Explained](https://mfarhan-abid.github.io/fast-nuces-cs-semester-3/data-structures-and-algorithms/notes/sorting-algorithms-explained.html), [lab final guide](notes/lab-final-sorting-and-searching.pdf) | [Merge](programs/sorting/merge-sort.cpp), [quick](programs/sorting/quick-sort.cpp), [radix](programs/sorting/radix-sort.cpp), [shell](programs/sorting/shell-sort.cpp) |
 | Linked lists | [Guide](notes/lab-final-linked-lists.pdf) | [Singly](programs/linked-lists/linked-list.cpp), [doubly](programs/linked-lists/doubly-linked-list.cpp), [circular](programs/linked-lists/circular-linked-list.cpp) |
 | Stacks | [Guide](notes/lab-final-stacks.pdf) | [Array](programs/stacks-and-queues/stack-using-array.cpp), [linked list](programs/stacks-and-queues/stack-using-linked-list.cpp) |
 | Queues | [Guide](notes/lab-final-queues.pdf) | [Array](programs/stacks-and-queues/queue-using-array.cpp), [linked list](programs/stacks-and-queues/queue-using-linked-list.cpp), [circular](programs/stacks-and-queues/circular-queues.cpp) |
@@ -46,7 +46,7 @@ Related project: [ChronoDB](https://github.com/mfarhan-abid/chronodb), a time-tr
 - [Hashing with open addressing](exam-prep/hashing-with-open-addressing.cpp)
 - [Lab final revision guide](exam-prep/lab-final-revision-guide.pdf)
 - [Practice questions with solutions](exam-prep/practice-questions-with-solutions.pdf)
-- [Practice workbook full](exam-prep/practice-workbook-full.html)
+- [Practice workbook full](https://mfarhan-abid.github.io/fast-nuces-cs-semester-3/data-structures-and-algorithms/exam-prep/practice-workbook-full.html)
 - [Practice workbook](exam-prep/practice-workbook.md)
 - [Records with quick sort](exam-prep/records-with-quick-sort.cpp)
 - [Words with merge sort](exam-prep/words-with-merge-sort.cpp)
@@ -101,7 +101,7 @@ Related project: [ChronoDB](https://github.com/mfarhan-abid/chronodb), a time-tr
 - [Lab final queues](notes/lab-final-queues.pdf)
 - [Lab final sorting and searching](notes/lab-final-sorting-and-searching.pdf)
 - [Lab final stacks](notes/lab-final-stacks.pdf)
-- [Sorting algorithms explained](notes/sorting-algorithms-explained.html)
+- [Sorting algorithms explained](https://mfarhan-abid.github.io/fast-nuces-cs-semester-3/data-structures-and-algorithms/notes/sorting-algorithms-explained.html)
 
 ### Programs / graphs
 

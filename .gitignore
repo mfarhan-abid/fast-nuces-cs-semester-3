@@ -5,3 +5,4 @@
 *.out
 *.exe
 __pycache__/
+_site/

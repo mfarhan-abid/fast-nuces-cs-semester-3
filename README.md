@@ -2,6 +2,8 @@
 
 Notes, working code and exam practice for the third semester of BS Computer Science at FAST-NUCES Karachi. I made these while taking the courses in Fall 2026, and I'm sharing them so your semester is easier.
 
+**[Read it as a website](https://mfarhan-abid.github.io/fast-nuces-cs-semester-3/)**
+
 If this helps you, a star helps other students find it.
 
 ## Start here
@@ -56,7 +58,7 @@ The [Discrete page](discrete-structures/) lists the rest.
 | Course | Practice |
 |---|---|
 | DSA | [40-question workbook](data-structures-and-algorithms/exam-prep/practice-workbook.md), [questions with solutions](data-structures-and-algorithms/exam-prep/practice-questions-with-solutions.pdf), [graph practice](data-structures-and-algorithms/programs/graphs/graphs-practice.cpp) |
-| COAL | [40 questions](computer-organization-and-assembly/exam-prep/40-practice-questions-with-solutions.html), [lab final practice](computer-organization-and-assembly/exam-prep/lab-final-practice-questions.pdf), [Lab 11 workbook](computer-organization-and-assembly/exam-prep/lab-11-practice-workbook.pdf) |
+| COAL | [40 questions](https://mfarhan-abid.github.io/fast-nuces-cs-semester-3/computer-organization-and-assembly/exam-prep/40-practice-questions-with-solutions.html), [lab final practice](computer-organization-and-assembly/exam-prep/lab-final-practice-questions.pdf), [Lab 11 workbook](computer-organization-and-assembly/exam-prep/lab-11-practice-workbook.pdf) |
 | Discrete | [Logic and proofs](discrete-structures/practice-packs/1-logic-and-proofs.pdf), [graphs and trees](discrete-structures/practice-packs/2-graphs-and-trees.pdf), [counting](discrete-structures/practice-packs/3-counting.pdf), [mixed revision](discrete-structures/practice-packs/6-mixed-revision.md) |
 
 ## Short on time
@@ -89,7 +91,7 @@ For COAL there is a ready-made plan: [day 1](computer-organization-and-assembly/
 
 ## Opening the files
 
-GitHub shows PDF, Markdown and code files in the browser. For `.html` files, use the download button and open the file on your computer. Files ending in `.asm.txt` are assembly programs: copy the code into your Visual Studio project.
+The [website](https://mfarhan-abid.github.io/fast-nuces-cs-semester-3/) is the easiest way to read the notes, especially on a phone. Links to code open on GitHub. Files ending in `.asm.txt` are assembly programs: copy the code into your Visual Studio project.
 
 ## About this material
 
